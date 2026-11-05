@@ -624,13 +624,15 @@ def test_replay_parsing_integration():
     friendly_turns = replay.friendly_turns
     assert len(friendly_turns) > 0
 
-    first_turn = friendly_turns[0]
-    assert first_turn.turn_number >= 1
-    assert len(first_turn.actions) > 0
+    assert friendly_turns[0].turn_number >= 1
+    # Passing on the first turn is valid; use an action-bearing turn for the
+    # prompt/completion check below instead of assuming the first has actions.
+    action_turn = next((turn for turn in friendly_turns if turn.actions), None)
+    assert action_turn is not None
 
     # Format verification
-    prompt = format_turn_prompt(first_turn, replay.metadata.player_hero, replay.metadata.opponent_hero)
-    completion = format_turn_completion(first_turn.actions)
+    prompt = format_turn_prompt(action_turn, replay.metadata.player_hero, replay.metadata.opponent_hero)
+    completion = format_turn_completion(action_turn.actions)
 
     assert "### Ход" in prompt
     assert "Ваш герой" in prompt

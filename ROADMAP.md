@@ -22,6 +22,9 @@
 - [x] 🟢 **2.3. Turn Dataset Generator**: Production `src/parser/dataset_generator.py` перегенерировал 3 049 turn records с 11 704 действиями из 549 победных Ranked replay -> `data/processed/train_actions.jsonl`.
 - [x] 🟢 **2.4. Replay Option Oracle**: Парсятся `DebugPrintOptions`, `SendOption` и `CHANGE_ENTITY`; state tracker сохраняет pre-action snapshot, полный `error=NONE` candidate set и выбранный tuple с entity/target/sub-option/position IDs.
 - [x] 🟢 **2.5. Next-action schema v2**: `src/parser/next_action_dataset.py` создал 12 840 accepted и 1 862 quarantine из 14 702 option decisions (87.3351% coverage); accepted gate violations — 0.
+- [x] 🟢 **2.6. Firestone adapter, этапы 0–2** (review-корпус, не для обучения): `src/parser/firestone_adapter.py` + калибровка `src/parser/firestone_calibrate.py` на 1 615 HDT-играх (POWER `INVALID` 0; вывод выбора без таргетов 15 837 совпадений, 0 расхождений). 1 758 реплеев top-100 hsguru → 3 258 решений из 976 игр, аудит 0 ошибок. Детали: `docs/FIRESTONE_ADAPTER_2026-11-05.md`.
+- [ ] ⚪ **2.7. Firestone, этап 3: легальность таргетов**: атаки по состоянию стола и таргетные розыгрыши с калибровкой на HDT target errors; источник требований карт к целям — решение пользователя (HDT или внешний CardDefs). План: `plans/2026-11-05-firestone-stage3-targets.md`.
+- [ ] ⚪ **2.8. Firestone, этап 4: корпуса без легальности опций**: муллиганы и discover (`Choices`/`ChosenEntities`), статистика колод и матчапов из `meta.json`, последовательности розыгрышей соперника.
 
 ---
 

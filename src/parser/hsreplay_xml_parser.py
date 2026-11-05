@@ -220,14 +220,14 @@ def parse_hsreplay_xml_events(game_element: ET.Element, name_to_id: Optional[Dic
                     data={"entity_id": eid, "tag": t_name, "value": t_val},
                 )
 
-        elif tag_name == "ShowEntity":
+        elif tag_name in ("ShowEntity", "ChangeEntity"):
             eid = _to_entity_id(elem.attrib.get("entity") or elem.attrib.get("id", "0"), name_to_id)
             cid = elem.attrib.get("cardID", "")
             if eid is None:
                 continue
 
             yield PowerEvent(
-                event_type="SHOW_ENTITY",
+                event_type="SHOW_ENTITY" if tag_name == "ShowEntity" else "CHANGE_ENTITY",
                 data={"entity": {"id": eid}, "card_id": cid},
             )
             for t in elem.findall("Tag"):
