@@ -31,6 +31,11 @@ def test_clean_card_text():
     raw3 = "<i>Уничтожает</i> выбранное существо_."
     assert clean_card_text(raw3) == "Уничтожает выбранное существо."
 
+    # "_" is a layout space in CardDefs, not a marker to delete.
+    assert clean_card_text("Deal $3 damage to a_character and <b>Freeze</b> it.") == (
+        "Deal 3 damage to a character and Freeze it.")
+    assert clean_card_text("Silence an enemy_minion.") == "Silence an enemy minion."
+
 
 def test_card_model_properties_and_serialization():
     card = Card(
