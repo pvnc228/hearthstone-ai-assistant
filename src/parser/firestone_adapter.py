@@ -3,7 +3,9 @@
 Firestone's converter maps NONE and INVALID to -1 and drops target errors.
 HDT calibration (firestone_calibrate) measures where INVALID really occurs;
 POWER options with -1 are admitted as legal only while that calibration shows
-zero POWER INVALID. Packets with any target stay quarantined (errors lost).
+zero POWER INVALID. Attack targets are recomputed from state (attack_target_legal,
+calibrated on HDT target errors); packets with any other targeted option stay quarantined.
+END_TURN counts only when the turn ended before the player's TIMEOUT.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'data/raw/sabberstone-firestone'
 OUTPUT = ROOT / 'data/processed/firestone_v2'
 CALIBRATION = OUTPUT / 'calibration_hdt.json'
-ADMITTED_ACTION_TYPES = {'END_TURN', 'PLAY', 'HERO_POWER', 'LOCATION'}
+ADMITTED_ACTION_TYPES = {'END_TURN', 'PLAY', 'HERO_POWER', 'LOCATION', 'ATTACK'}
 
 
 BLOCK_KINDS = {'1': 'ATTACK', '3': 'POWER', '5': 'TRIGGER', '6': 'DEATHS', '7': 'PLAY', '8': 'FATIGUE', '13': 'DECK_ACTION'}
@@ -67,25 +69,107 @@ def xml_items(elements, names=None):
 
 
 def infer_action(items):
-    """Infer the chosen action from normalized items; no legality is implied."""
+    """Infer the chosen action from normalized items; no legality is implied.
+
+    An attack is CARD_TARGET on the attacker (absent when unchanged) followed by its ATTACK block;
+    a CARD_TARGET before any other block is a targeted play and stays unverified.
+    """
+    card_target = None
     for item in items:
         if item[0] == 'tag' and item[2] in NOISE_TAGS:
             continue
-        if item[0] == 'tag' and item[2] == 'STEP' and item[3] == 'MAIN_END' and item[1] == 1:
+        if item[0] == 'tag' and item[2] == 'STEP' and item[3] == 'MAIN_END' and item[1] == 1 and card_target is None:
             return {'kind': 'END_TURN'}, ''
-        if item[0] == 'tag' and item[2] in TARGET_TAGS:
-            return None, 'targeted_action_unverified'
+        if item[0] == 'tag' and item[2] in TARGET_TAGS and card_target is None and str(item[3]).isdigit():
+            card_target = (item[1], int(item[3]))
+            continue
         if item[0] == 'block':
             _, kind, entity, target, sub_option, tags = item
+            if kind == 'ATTACK':
+                if card_target is not None and (card_target[0] != entity or target not in (None, card_target[1])):
+                    return None, 'attack_target_unverified'
+                defender = card_target[1] if card_target is not None else target
+                if not entity or not defender or str(sub_option) not in ('-1', ''):
+                    return None, 'attack_target_unverified'
+                return {'kind': 'ATTACK', 'entity': entity, 'target': defender, 'zone_position': 0}, ''
             if kind != 'PLAY':
-                return None, 'action_block_unverified:' + str(kind)
+                return None, ('targeted_action_unverified' if card_target is not None
+                              else 'action_block_unverified:' + str(kind))
+            if card_target is not None:
+                # A targeted play: CARD_TARGET on the played card, then its PLAY block.
+                if card_target[0] != entity or target not in (None, card_target[1]):
+                    return None, 'targeted_action_unverified'
+                target = card_target[1]
             if str(sub_option) not in ('-1', ''):
                 return None, 'suboption_unverified'
             position = next((int(v) for e, t, v in tags
                              if e == entity and t == 'ZONE_POSITION' and str(v).isdigit() and int(v) > 0), 0)
             return {'kind': 'PLAY', 'entity': entity, 'target': target, 'zone_position': position}, ''
+        if card_target is not None:
+            return None, 'targeted_action_unverified'
         return None, 'unexpected_event_before_action'
-    return None, 'no_action_found'
+    return None, 'targeted_action_unverified' if card_target is not None else 'no_action_found'
+
+
+def seconds(ts):
+    """'HH:MM:SS.ffffff' (Firestone ts, Power.log prefix) -> seconds of day; None if absent."""
+    try:
+        h, m, s = ts.split(':')
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    except (AttributeError, ValueError):
+        return None
+
+
+def end_turn_timer(start, end, timeout):
+    """'before' when STEP=MAIN_END came before the player's TIMEOUT ran out.
+
+    The server also ends a turn on timeout; such packets look like END_TURN but were not chosen.
+    HDT: every timer-ended turn has elapsed - TIMEOUT >= +2.29 s (firestone_calibrate).
+    """
+    if start is None or end is None or timeout is None:
+        return 'unknown', None
+    elapsed = (end - start) % 86400
+    return ('before' if elapsed < timeout else 'after'), elapsed
+
+
+def _main_end_ts(children, index):
+    """ts of the first STEP=MAIN_END tag after an Options packet, before the next one."""
+    for element in children[index + 1:]:
+        if element.tag == 'Options':
+            return None
+        if element.tag == 'TagChange' and element.get('tag') == '19' and element.get('value') == '12':
+            return seconds(element.get('ts'))
+    return None
+
+
+def _main_action_ts(element, names=None, current=None):
+    """Turn start: ts of the last STEP=MAIN_ACTION on the game entity inside element, else current."""
+    for tag in element.iter('TagChange'):
+        if tag.get('tag') == '19' and tag.get('value') == '10' and _to_entity_id(tag.get('entity'), names) == 1:
+            current = seconds(tag.get('ts'))
+    return current
+
+
+def _source_timeout(children, index, player_entity_id):
+    """Last TIMEOUT (tag 7) of a player entity before children[index], straight from the XML."""
+    value = None
+    for element in children[:index]:
+        for tag in element.iter():
+            if tag.tag == 'TagChange' and tag.get('tag') == '7' and tag.get('entity') == player_entity_id:
+                value = tag.get('value')
+            elif (tag.tag == 'Tag' and tag.get('tag') == '7' and element.tag == 'Player'
+                  and element.get('id') == player_entity_id):
+                value = tag.get('value')
+    return int(value) if value is not None and value.isdigit() else None
+
+
+def _int_tag(entity, tag):
+    """Integer tag value, or None when the tag was never set (get_tag would say 0)."""
+    value = entity.tags.get(tag)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def select_option(options, action, positioned):
@@ -127,7 +211,131 @@ def _play_kind(actor):
     return False, False
 
 
-def _selection_gate(options, items, tracker, tainted, main_player_id=None):
+def is_attacker(entity):
+    """A board hero or minion: its option is an attack (abilities come with SubOptions)."""
+    return entity is not None and entity.zone == 'PLAY' and entity.card_type in (3, 4)
+
+
+def attack_target_legal(entities, attacker, target):
+    """Can attacker attack target? None when the state cannot decide (hidden target).
+
+    Recomputed from state because Firestone drops target errors; calibrated against
+    Power.log target errors in firestone_calibrate. The attacker's own legality is the
+    option error, which Firestone keeps.
+    """
+    if target is None:
+        return None
+    if target.controller and target.controller == attacker.controller:
+        return False
+    if not target.card_id:
+        return None
+    if target.zone == 'PLAY' and target.card_type == 39:
+        return None  # HDT: some attackers may hit enemy locations; the enabling state is not identified
+    if target.zone != 'PLAY' or target.card_type not in (3, 4):
+        return False
+    if any(target.get_tag(tag) for tag in ('STEALTH', 'IMMUNE', 'DORMANT', 'UNTOUCHABLE', 'CANT_BE_ATTACKED')):
+        return False
+    if target.card_type == 3 and (attacker.get_tag('CANNOT_ATTACK_HEROES') or (
+            attacker.card_type == 4 and attacker.get_tag('RUSH') and not attacker.get_tag('CHARGE')
+            and not attacker.get_tag('NUM_TURNS_IN_PLAY'))):
+        return False
+    if not attacker.get_tag('IGNORE_TAUNT') and not _taunt_ok(entities, target):
+        return False
+    return True
+
+
+def _taunt_ok(entities, target):
+    # A starship waiting on its launchpad is UNTOUCHABLE and its Taunt does not apply (HDT).
+    def taunting(e):
+        return (e.controller == target.controller and e.zone == 'PLAY' and e.card_type == 4 and e.get_tag('TAUNT')
+                and not any(e.get_tag(tag) for tag in ('STEALTH', 'DORMANT', 'IMMUNE', 'UNTOUCHABLE')))
+    return taunting(target) or not any(taunting(e) for e in entities.values())
+
+
+TARGET_REQUIREMENTS = OUTPUT / 'target_requirements_hdt.json'
+# Requirements the server checks for every targeted play of a source type; calibration
+# rejects a card if one of them ever contradicts its Power.log target errors.
+GENERIC_REQUIREMENTS = ('REQ_ENEMY_TARGET_NOT_IMMUNE', 'REQ_NONSTEALTH_ENEMY_TARGET', 'REQ_TARGET_NOT_UNTOUCHABLE')
+GENERIC_BY_SOURCE = {5: ('REQ_CAN_BE_TARGETED_BY_SPELLS',), 10: ('REQ_CAN_BE_TARGETED_BY_HERO_POWERS',)}
+
+
+def target_features(entities, player_id, target):
+    """The state facts requirement predicates read; None where the state does not say."""
+    if target is None:
+        return None
+    known = bool(target.card_id)
+    tags = {k for k, v in target.tags.items() if v not in (0, '0', '', None)} if known else None
+    return {'side': None if not target.controller else ('own' if target.controller == player_id else 'enemy'),
+            'zone': target.zone, 'known': known, 'card_type': target.card_type if known else None,
+            'tags': tags, 'damage': target.get_tag('DAMAGE'), 'atk': target.get_tag('ATK'),
+            'school': target.get_tag('SPELL_SCHOOL') if known else None,
+            'taunt_ok': _taunt_ok(entities, target) if known else None}
+
+
+_REQUIREMENT_CHECKS = {
+    'REQ_MINION_TARGET': lambda f, p: f['card_type'] == 4,
+    'REQ_HERO_OR_MINION_TARGET': lambda f, p: f['card_type'] in (3, 4),
+    'REQ_TARGET_NOT_UNTOUCHABLE': lambda f, p: 'UNTOUCHABLE' not in f['tags'],
+    # HDT: the server reads these tags; ELUSIVE alone does not block (10 own ELUSIVE targets were legal).
+    'REQ_CAN_BE_TARGETED_BY_SPELLS': lambda f, p: 'CANT_BE_TARGETED_BY_SPELLS' not in f['tags'],
+    'REQ_CAN_BE_TARGETED_BY_HERO_POWERS': lambda f, p: 'CANT_BE_TARGETED_BY_HERO_POWERS' not in f['tags'],
+    'REQ_DAMAGED_TARGET': lambda f, p: f['damage'] > 0,
+    'REQ_UNDAMAGED_TARGET': lambda f, p: f['damage'] == 0,
+    'REQ_TARGET_MIN_ATTACK': lambda f, p: f['atk'] >= int(p),
+    'REQ_TARGET_WITH_SPELL_SCHOOL': lambda f, p: f['school'] == int(p),
+    'REQ_TARGET_MUST_HAVE_TAG': lambda f, p: str(p) in f['tags'],
+    'REQ_TARGET_WITH_DEATHRATTLE': lambda f, p: 'DEATHRATTLE' in f['tags'],
+    'REQ_MUST_TARGET_TAUNTER': lambda f, p: 'TAUNT' in f['tags'],
+    'REQ_TARGET_TAUNTER': lambda f, p: f['taunt_ok'],
+}
+SUPPORTED_REQUIREMENTS = frozenset(_REQUIREMENT_CHECKS) | {
+    'REQ_FRIENDLY_TARGET', 'REQ_ENEMY_TARGET', 'REQ_TARGET_NOT_IN_PLAY',
+    'REQ_ENEMY_TARGET_NOT_IMMUNE', 'REQ_NONSTEALTH_ENEMY_TARGET'}
+
+
+def requirement_holds(code, param, f):
+    """Does target state f satisfy one PlayReq? None when undecidable or the code is unsupported."""
+    side, tags = f['side'], f['tags']
+    if code == 'REQ_FRIENDLY_TARGET':
+        return None if side is None else side == 'own'
+    if code == 'REQ_ENEMY_TARGET':
+        return None if side is None else side == 'enemy'
+    if code == 'REQ_TARGET_NOT_IN_PLAY':   # cards that pick a card in hand refuse board targets
+        return f['zone'] != 'PLAY'
+    if not f['known'] or code not in SUPPORTED_REQUIREMENTS:
+        return None
+    if code in ('REQ_ENEMY_TARGET_NOT_IMMUNE', 'REQ_NONSTEALTH_ENEMY_TARGET'):
+        flag = 'IMMUNE' if code == 'REQ_ENEMY_TARGET_NOT_IMMUNE' else 'STEALTH'
+        return flag not in tags or (side == 'own' if side else None)
+    try:
+        return bool(_REQUIREMENT_CHECKS[code](f, param))
+    except (TypeError, ValueError):
+        return None
+
+
+def play_requirements(mined, source_type):
+    """A card's mined (code, param) requirements plus the generic ones for its source type."""
+    generic = GENERIC_REQUIREMENTS + GENERIC_BY_SOURCE.get(source_type, ())
+    return sorted({(code, param) for code, param in mined} | {(code, '') for code in generic})
+
+
+def play_target_legal(requirements, f):
+    """All requirements hold: False if any fails, None if none fails but one is undecidable.
+
+    Off-board targets are judged only for cards that pick from hand (REQ_TARGET_NOT_IN_PLAY):
+    HDT lists own hand cards as NONE for board-targeting cards too, with no rule found.
+    """
+    if f is None:
+        return None
+    if f['zone'] != 'PLAY' and not any(code == 'REQ_TARGET_NOT_IN_PLAY' for code, _ in requirements):
+        return None
+    verdicts = [requirement_holds(code, param, f) for code, param in requirements]
+    if False in verdicts:
+        return False
+    return None if None in verdicts else True
+
+
+def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_clock=(None, None), requirements=None):
     if tainted:
         return None, 'unsupported_prior_entity_event'
     action, reason = infer_action(items)
@@ -139,8 +347,8 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None):
     possible = [o for o in options.findall('Option') if o.get('type') == '3' and o.get('error') == '-1']
     if len(ends) != 1 or ends[0].get('entity') != '0' or ends[0].get('error') != '-1':
         return None, 'end_turn_unverified'
-    if options.findall('.//Target'):
-        return None, 'target_errors_missing'
+    if any(not t.get('entity', '').isdigit() for t in options.findall('.//Target')):
+        return None, 'malformed_target'
     if any(o.get('type') not in ('2', '3') or o.get('error') is None for o in options.findall('Option')):
         return None, 'unknown_option_semantics'
     if len({o.get('index') for o in options.findall('Option')}) != len(options.findall('Option')):
@@ -153,6 +361,13 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None):
     player_entity = tracker.entities.get(p.entity_id)
     if not player_entity or player_entity.get_tag('CURRENT_PLAYER') != 1 or 'RESOURCES' not in player_entity.tags:
         return None, 'active_player_or_mana_unverified'
+    timer = None
+    if action['kind'] == 'END_TURN':
+        timeout = _int_tag(player_entity, 'TIMEOUT')
+        verdict, elapsed = end_turn_timer(*turn_clock, timeout)
+        if verdict != 'before':
+            return None, 'end_turn_timer_unverified'
+        timer = {'elapsed_s': round(elapsed, 3), 'timeout_s': timeout}
     for option in possible:
         owner = tracker.entities.get(int(option.get('entity', '0')))
         if not owner or owner.controller != tracker.active_player_id:
@@ -166,6 +381,30 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None):
         if ent.zone == 'SECRET' and ent.controller != tracker.active_player_id:
             continue
         return None, 'hidden_board_entity'
+    # Firestone lost the target errors. Attacks get them back from the calibrated attack rule,
+    # targeted plays from the card's HDT-mined requirements (admitted cards only).
+    legal_targets = {}
+    for option in possible:
+        targets = [int(t.get('entity')) for t in option.findall('Target')]
+        if not targets:
+            continue
+        source = tracker.entities.get(int(option.get('entity', '0')))
+        if is_attacker(source):
+            verdicts = {t: attack_target_legal(tracker.entities, source, tracker.entities.get(t)) for t in targets}
+            if None in verdicts.values():
+                return None, 'attack_target_undecidable'
+        else:
+            entry = (requirements or {}).get(source.card_id) if source is not None and source.card_id else None
+            if not entry or not entry['admitted'] or source.card_type not in entry['source_types']:
+                return None, 'target_requirements_unverified'
+            mined = play_requirements([tuple(r) for r in entry['requirements']], source.card_type)
+            verdicts = {t: play_target_legal(mined, target_features(tracker.entities, tracker.active_player_id,
+                                                                    tracker.entities.get(t))) for t in targets}
+            if None in verdicts.values():
+                return None, 'play_target_undecidable'
+            if not any(verdicts.values()):
+                return None, 'targeted_play_without_legal_target'   # the card may then be playable untargeted
+        legal_targets[int(option.get('index'))] = verdicts
     if action['kind'] == 'PLAY':
         actor = tracker.entities.get(action['entity'])
         if actor is None:
@@ -175,11 +414,18 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None):
             return None, 'action_type_unverified'
         if not actor.card_id or 'COST' not in actor.tags:
             return None, 'card_or_dynamic_cost_unverified'
+    elif action['kind'] == 'ATTACK':
+        if not is_attacker(tracker.entities.get(action['entity'])):
+            return None, 'action_type_unverified'
+        positioned = False
     else:
         positioned = False
     selection, reason = select_option(options, action, positioned)
     if reason:
         return None, reason
+    if action.get('target') is not None and not legal_targets.get(selection['option_id'], {}).get(action['target']):
+        return None, 'selection_illegal_by_rule'
+    selection['legal_targets'] = legal_targets
     for ent in tracker.entities.values():
         if ent.controller == tracker.active_player_id and ent.zone == 'HAND' and (not ent.card_id or 'COST' not in ent.tags):
             return None, 'hand_visibility_or_cost_unverified'
@@ -192,6 +438,8 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None):
         if len(powers) != 1 or not powers[0].card_id or 'COST' not in powers[0].tags:
             return None, 'hero_power_unverified'
         player.hero_power_entity_id = powers[0].entity_id
+    if timer:
+        selection['end_turn_timer'] = timer
     return selection, ''
 
 
@@ -205,6 +453,11 @@ def _decision(options, selection, tracker):
             'main_entity': {'id': int(o.get('entity', '0'))},
             'error': 'NONE' if o.get('error') == '-1' else 'REJECTED',
         }))
+        verdicts = selection.get('legal_targets', {}).get(int(o.attrib['index']), {})
+        for target in o.findall('Target'):
+            tid = int(target.get('entity'))
+            tracker.process_event(PowerEvent('OPTION_TARGET', {
+                'entity': {'id': tid}, 'error': 'NONE' if verdicts.get(tid) else 'ATTACK_RULE_ILLEGAL'}))
     tracker._record_option_decision({
         'selected_option': selection['option_id'], 'selected_sub_option': -1,
         'selected_target': selection['target_id'] or 0, 'selected_position': selection['position'],
@@ -253,7 +506,7 @@ def _process_node(element, tracker, names):
     return False
 
 
-def adapt(path, card_db):
+def adapt(path, card_db, requirements=None):
     """Yield accepted schema-v2 records or small quarantine records for one game."""
     with zipfile.ZipFile(path) as archive:
         root = ET.fromstring(archive.read('replay.xml'))
@@ -270,6 +523,7 @@ def adapt(path, card_db):
     tainted = False
     game_id = 'firestone:' + path.name.removesuffix('.xml.zip')
     sequence = 0
+    turn_start = None
     for index, element in enumerate(children):
         if element.tag == 'Options':
             sequence += 1
@@ -282,15 +536,22 @@ def adapt(path, card_db):
                                      'build_number': metadata.get('buildNumber')}}
             try:
                 items = xml_items(children[index + 1:], names)
-                selection, reason = _selection_gate(element, items, tracker, tainted, main_player_id)
+                turn_clock = (turn_start, _main_end_ts(children, index))
+                selection, reason = _selection_gate(element, items, tracker, tainted, main_player_id, turn_clock,
+                                                    requirements)
+                if not reason and 'end_turn_timer' in selection:
+                    record['provenance']['end_turn_timer'] = selection['end_turn_timer']
                 if not reason:
                     decision = _decision(element, selection, tracker)
                     if decision is None:
                         reason = 'snapshot_unavailable'
                     else:
                         validation = validate_option_decision(decision)
+                        legal_targets = selection['legal_targets']
+                        # An attacker with no legal target yields no candidate.
                         possible = {int(o.attrib['index']) for o in element.findall('Option')
-                                    if o.get('type') == '3' and o.get('error') == '-1'}
+                                    if o.get('type') == '3' and o.get('error') == '-1'
+                                    and (not o.findall('Target') or any(legal_targets[int(o.attrib['index'])].values()))}
                         if not validation.accepted:
                             reason = validation.reason
                         elif len(decision.candidates) < 2:
@@ -303,8 +564,11 @@ def adapt(path, card_db):
                             chosen = next(c for c in decision.candidates if c.candidate_id == validation.chosen_candidate_id)
                             candidates = [_candidate_dict(c) for c in decision.candidates]
                             for candidate in candidates:
-                                candidate['legality'] = ('firestone_end_turn' if candidate['type'] == 'END_TURN'
-                                                         else 'firestone_minus1_hdt_calibrated')
+                                candidate['legality'] = (
+                                    'firestone_end_turn' if candidate['type'] == 'END_TURN'
+                                    else 'firestone_minus1_attack_rule_hdt_calibrated' if candidate['type'] == 'ATTACK'
+                                    else 'firestone_minus1_card_requirements_hdt_mined' if candidate['target_id'] is not None
+                                    else 'firestone_minus1_hdt_calibrated')
                             record.update({'turn_number': decision.snapshot.turn_number,
                                            'state': _state_dict(decision), 'candidates': candidates,
                                            'gold_action': _gold_dict(decision, chosen),
@@ -316,6 +580,7 @@ def adapt(path, card_db):
                 record['reason'] = 'malformed_decision:' + type(exc).__name__
                 yield record
         else:
+            turn_start = _main_action_ts(element, names, turn_start)
             tainted = _process_node(element, tracker, names) or tainted
 
 
@@ -340,7 +605,9 @@ def audit_candidates(dataset, source):
                 if not {c['type'] for c in candidates} <= ADMITTED_ACTION_TYPES:
                     errors['candidate_types'] += 1
                 positioned = action['type'] == 'PLAY' and action.get('card_type') in (4, 39)
-                if (action['target_id'] is not None or (action['position'] >= 1) != positioned
+                targeted_ok = action['target_id'] is not None if action['type'] == 'ATTACK' else (
+                    action['target_id'] is None or action['type'] != 'END_TURN')
+                if (not targeted_ok or (action['position'] >= 1) != positioned
                         or (action['type'] != 'END_TURN' and action['controller_id'] != r['state']['active_player_id'])):
                     errors['action_identity'] += 1
                 if any(action.get(k) != r['gold_action'].get(k) for k in ('option_id', 'sub_option_id', 'target_id', 'position', 'type')):
@@ -357,17 +624,35 @@ def audit_candidates(dataset, source):
                 selection = None
                 if not reason:
                     selection, reason = select_option(children[i], inferred, positioned)
-                possible = {int(o.get('index')): o.get('entity') for o in children[i].findall('Option')
-                            if o.get('type') == '3' and o.get('error') == '-1'}
+                options = {int(o.get('index')): o for o in children[i].findall('Option')
+                           if o.get('type') == '3' and o.get('error') == '-1'}
+                possible = {k: o.get('entity') for k, o in options.items()}
+                listed = {k: [int(t.get('entity')) for t in o.findall('Target')] for k, o in options.items()}
                 ends = [o for o in children[i].findall('Option') if o.get('type') == '2']
+                chosen_options = {c['option_id'] for c in candidates if c['type'] != 'END_TURN'}
                 if (reason or selection['option_id'] != action['option_id'] or selection['position'] != action['position']
-                    or len(ends) != 1 or children[i].find('.//Target') is not None
-                    or set(possible) != {c['option_id'] for c in candidates if c['type'] != 'END_TURN'}
+                    or selection['target_id'] != action['target_id'] or len(ends) != 1
+                    or not {k for k in options if not listed[k]} <= chosen_options <= set(options)
                     or (action['type'] != 'END_TURN' and possible.get(action['option_id']) != str(action['entity_id']))):
                     errors['source_selection_mismatch'] += 1
-                main = [int(p.get('playerID')) for p in game.findall('Player') if p.get('isMainPlayer', '').lower() == 'true']
+                # Every candidate target must be listed by its source option; untargeted options get none.
+                if any((c['target_id'] is not None) != bool(listed.get(c['option_id']))
+                       or (c['target_id'] is not None and c['target_id'] not in listed[c['option_id']])
+                       for c in candidates if c['type'] != 'END_TURN'):
+                    errors['source_target_mismatch'] += 1
+                players = [p for p in game.findall('Player') if p.get('isMainPlayer', '').lower() == 'true']
+                main = [int(p.get('playerID')) for p in players]
                 if main != [r['state']['active_player_id']]:
                     errors['source_perspective_mismatch'] += 1
+                if action['type'] == 'END_TURN':
+                    timer = r['provenance']['end_turn_timer']
+                    start = None
+                    for element in children[:i]:
+                        start = _main_action_ts(element, None, start)
+                    verdict, elapsed = end_turn_timer(start, _main_end_ts(children, i), timer['timeout_s'])
+                    if (verdict != 'before' or abs(elapsed - timer['elapsed_s']) > 0.001
+                            or _source_timeout(children, i, players[0].get('id')) != timer['timeout_s']):
+                        errors['end_turn_timer_mismatch'] += 1
             except (ValueError, KeyError, TypeError, IndexError, OSError, ET.ParseError, zipfile.BadZipFile):
                 errors['invalid_record'] += 1
     return dict(errors)
@@ -385,15 +670,63 @@ def require_calibration(path):
                  for label in ('END_TURN', 'PLAY', 'PLAY_positioned')}
     if any(not match or mismatch for match, mismatch in inference.values()):
         raise RuntimeError(f'HDT calibration does not support selection inference: {inference}')
+    # END_TURN is admitted only before TIMEOUT: no unchosen (timer-ended) turn may end that early,
+    # and timer-ended turns must actually have been observed.
+    timer = {cls: {v: counts.get(f'end_turn_timer:{cls}:{v}', 0) for v in ('before', 'after', 'unknown')}
+             for cls in ('send_end_turn', 'send_other', 'no_send')}
+    if (not timer['send_end_turn']['before'] or timer['send_other']['before'] or timer['no_send']['before']
+            or not timer['send_other']['after'] + timer['no_send']['after']):
+        raise RuntimeError(f'HDT calibration does not support the END_TURN timer rule: {timer}')
+    # Attack targets are recomputed by attack_target_legal: it must never contradict a Power.log
+    # target error on any decidable attack option, and attack inference must match SendOption.
+    attack = {'options_agree': counts.get('attack:options:agree', 0),
+              'options_disagree': counts.get('attack:options:disagree', 0),
+              'options_undecidable': counts.get('attack:options:undecidable', 0),
+              'targets_disagree': sum(v for k, v in counts.items() if k.startswith('attack:target:') and k.endswith(':disagree')),
+              'inference_match': counts.get('infer:targeted:ATTACK:match', 0),
+              'inference_mismatch': counts.get('infer:targeted:ATTACK:mismatch', 0)}
+    if (not attack['options_agree'] or attack['options_disagree'] or attack['targets_disagree']
+            or not attack['inference_match'] or attack['inference_mismatch']):
+        raise RuntimeError(f'HDT calibration does not support the attack rule: {attack}')
+    # Targeted plays: inference must match SendOption (target included).
+    play = {label: (counts.get(f'infer:targeted:{label}:match', 0), counts.get(f'infer:targeted:{label}:mismatch', 0))
+            for label in ('PLAY_target', 'PLAY_positioned_target')}
+    if any(not match or mismatch for match, mismatch in play.values()):
+        raise RuntimeError(f'HDT calibration does not support targeted-play inference: {play}')
     return {'games_read': counts.get('games_read'), 'power_none': none, 'power_invalid': invalid,
             'end_turn_invalid': counts.get('error:option:END_TURN:INVALID', 0),
-            'untargeted_inference_match_mismatch': inference,
+            'untargeted_inference_match_mismatch': inference, 'end_turn_timer': timer, 'attack': attack,
+            'targeted_play_inference_match_mismatch': play,
+            'target_requirements_sha256': counts.get('targets:requirements_sha256'),
             'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest()}
 
 
-def _build(source, output, calibration=CALIBRATION):
+MIN_REQUIREMENT_GAMES = 3
+
+
+def require_target_requirements(path, expected_sha256):
+    """Load the HDT-mined requirement table that the calibration counts point to.
+
+    Admitted cards must have no disagreement with Power.log target errors, in-sample and on the
+    later-games holdout, and must be seen in enough games.
+    """
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise RuntimeError('Target requirement table does not match the calibration it came from')
+    table = json.loads(raw)
+    for card, entry in table.items():
+        if entry['admitted'] and (entry['disagree'] or entry['holdout_disagree'] or entry['unsupported']
+                                  or not entry['holdout'].get('agree') or entry['games'] < MIN_REQUIREMENT_GAMES):
+            raise RuntimeError(f'Admitted card fails the requirement gate: {card} {entry}')
+    return table
+
+
+def _build(source, output, calibration=CALIBRATION, requirements_path=TARGET_REQUIREMENTS):
     """Write a separate candidate corpus; never overwrite the frozen HDT split."""
     calibration_summary = require_calibration(calibration)
+    requirements = require_target_requirements(requirements_path, calibration_summary['target_requirements_sha256'])
+    calibration_summary['target_requirements'] = {
+        'cards': len(requirements), 'admitted': sum(e['admitted'] for e in requirements.values())}
     output.mkdir(parents=True, exist_ok=True)
     db = CardDatabase(auto_load=True)
     paths = sorted(source.glob('*.xml.zip'))
@@ -415,7 +748,7 @@ def _build(source, output, calibration=CALIBRATION):
         for path in paths:
             game_count = 0
             try:
-                for record in adapt(path, db):
+                for record in adapt(path, db, requirements):
                     reason = record.get('reason')
                     if reason:
                         reasons[reason] += 1
@@ -444,7 +777,9 @@ def _build(source, output, calibration=CALIBRATION):
               'blockers': ['paired_firestone_and_sendoption_not_calibrated', 'source_game_overlap_not_verified',
                            'firestone_legality_provenance_not_supported_by_hdt_validator', 'splits_not_frozen'],
               'note': ('Firestone XML loses NONE vs INVALID and target errors. POWER -1 is admitted as legal '
-                       'on HDT calibration evidence; packets with targets stay quarantined. Review corpus only.')}
+                       'on HDT calibration evidence; attack targets are recomputed by a state rule calibrated on '
+                       'HDT target errors; targeted plays only for cards whose requirements were mined from HDT '
+                       'target errors without disagreement. Review corpus only.')}
     report_tmp = output / ('report.' + token + '.tmp')
     report_tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     os.replace(out_path, output / 'candidate_schema_v2.jsonl')

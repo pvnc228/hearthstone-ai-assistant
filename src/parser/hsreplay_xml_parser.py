@@ -14,8 +14,10 @@ from .replay_reader import GameMetadata, GameReplay
 from .state_tracker import GameStateTracker
 
 # HearthSim / Blizzard GameTag Integer to String Name Mapping
-# Source of truth: HearthSim python-hearthstone hearthstone.enums.GameTag (verified 2026-08)
+# Source of truth: HearthSim python-hearthstone hearthstone.enums.GameTag (verified 2026-08);
+# 7, 217, 240-1211, 1635 added 2026-11-07 from HDT HearthDb.dll 1.59.8 (names match Power.log).
 GAME_TAG_MAP: Dict[int, str] = {
+    7: "TIMEOUT",
     17: "PLAYSTATE",
     19: "STEP",
     20: "TURN",
@@ -37,11 +39,23 @@ GAME_TAG_MAP: Dict[int, str] = {
     191: "STEALTH",
     194: "DIVINE_SHIELD",
     197: "CHARGE",
+    217: "DEATHRATTLE",
     198: "NEXT_STEP",
     202: "CARDTYPE",
     219: "SECRET",
+    240: "IMMUNE",
+    245: "CANT_BE_ATTACKED",
     260: "FROZEN",
+    261: "JUST_PLAYED",
     263: "ZONE_POSITION",
+    271: "NUM_TURNS_IN_PLAY",
+    311: "CANT_BE_TARGETED_BY_SPELLS",
+    332: "CANT_BE_TARGETED_BY_HERO_POWERS",
+    413: "CANNOT_ATTACK_HEROES",
+    433: "IGNORE_TAUNT",
+    448: "UNTOUCHABLE",
+    930: "ATTACKABLE_BY_RUSH",
+    1211: "ELUSIVE",
     292: "ARMOR",
     295: "TEMP_RESOURCES",
     296: "OVERLOAD_OWED",
@@ -51,6 +65,7 @@ GAME_TAG_MAP: Dict[int, str] = {
     937: "QUEST",
     1085: "REBORN",
     1518: "DORMANT",
+    1635: "SPELL_SCHOOL",
     1646: "HERO_POWER_ENTITY",
     2353: "LOCATION_COOLDOWN",
 }

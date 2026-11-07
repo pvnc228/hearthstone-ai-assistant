@@ -1,0 +1,5600 @@
+{
+ "AT_048": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "AT_055": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "AV_259": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 30
+  },
+  "unsupported": []
+ },
+ "AV_308": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 50,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_IN_PLAY",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_SPELL_SCHOOL",
+    "7"
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 307
+  },
+  "unsupported": []
+ },
+ "AV_312": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 23,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 169
+  },
+  "unsupported": []
+ },
+ "AV_322": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 9,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_DAMAGED_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 29
+  },
+  "unsupported": []
+ },
+ "AV_324": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 14
+  },
+  "unsupported": []
+ },
+ "BAR_308": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "BAR_319": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "BAR_319t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 21
+  },
+  "unsupported": []
+ },
+ "BAR_910": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 21,
+  "holdout": {
+   "agree": 30
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 139
+  },
+  "unsupported": []
+ },
+ "BAR_916": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 29,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 134
+  },
+  "unsupported": []
+ },
+ "BE_094": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 2
+  },
+  "holdout_disagree": 2,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "BE_553t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 9
+  },
+  "holdout_disagree": 9,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "BT_024": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "BT_252": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 29,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 142
+  },
+  "unsupported": []
+ },
+ "BT_253": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "BT_490": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 23,
+  "holdout": {
+   "agree": 169
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "CATA_200": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 12,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_IN_PLAY",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 48
+  },
+  "unsupported": []
+ },
+ "CATA_306t1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CATA_306t2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "CATA_464t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CATA_489t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "CATA_490": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 328,
+  "holdout": {
+   "agree": 291
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_IN_PLAY",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 518
+  },
+  "unsupported": []
+ },
+ "CATA_496": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 89,
+  "holdout": {
+   "agree": 32
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 430
+  },
+  "unsupported": []
+ },
+ "CATA_585": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_DAMAGED_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CATA_699": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CATA_721": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_IN_PLAY",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 19
+  },
+  "unsupported": []
+ },
+ "CATA_785": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 16
+  },
+  "unsupported": []
+ },
+ "CATA_897": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_IN_PLAY",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 32
+  },
+  "unsupported": []
+ },
+ "CFM_063": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CFM_604": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CFM_630": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CORE_AT_055": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 12
+  },
+  "unsupported": []
+ },
+ "CORE_BAR_541": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 9,
+  "holdout": {
+   "agree": 3
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 43
+  },
+  "unsupported": []
+ },
+ "CORE_BAR_801": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 12
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_BOT_222": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 130,
+  "holdout": {
+   "agree": 261
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 407
+  },
+  "unsupported": []
+ },
+ "CORE_BOT_576": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 3
+  },
+  "holdout_disagree": 3,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_BRM_013": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 16
+  },
+  "unsupported": []
+ },
+ "CORE_BT_072": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "CORE_BT_292": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_BT_801": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CORE_CATA_009": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "CORE_CFM_604": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 14
+  },
+  "holdout_disagree": 14,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_CS1_130": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "CORE_CS2_004": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 11
+  },
+  "unsupported": []
+ },
+ "CORE_CS2_024": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {
+   "agree": 8
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 10
+  },
+  "unsupported": []
+ },
+ "CORE_CS2_029": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 3
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 14
+  },
+  "unsupported": []
+ },
+ "CORE_CS2_072": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 16
+  },
+  "holdout_disagree": 16,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_CS2_076": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 2
+  },
+  "holdout_disagree": 2,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_CS2_188": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_DS1_185": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "CORE_EX1_059": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "CORE_EX1_145": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "CORE_EX1_278": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 59,
+  "holdout": {
+   "agree": 22
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 234
+  },
+  "unsupported": []
+ },
+ "CORE_EX1_302": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 7
+  },
+  "holdout_disagree": 7,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_EX1_391": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 7
+  },
+  "unsupported": []
+ },
+ "CORE_ICC_055": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CORE_RLK_567": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {
+   "agree": 3,
+   "disagree": 6
+  },
+  "holdout_disagree": 6,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "CORE_SCH_512": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "CORE_SW_066": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "CORE_SW_108": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 13,
+  "holdout": {
+   "agree": 9
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 82
+  },
+  "unsupported": []
+ },
+ "CORE_SW_442": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "CORE_UNG_205": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 76,
+  "holdout": {
+   "agree": 14
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 353
+  },
+  "unsupported": []
+ },
+ "CS1_129": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 10
+  },
+  "unsupported": []
+ },
+ "CS1_130": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CS1h_001_H1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 16
+  },
+  "unsupported": []
+ },
+ "CS2_008": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CS2_012": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 7
+  },
+  "unsupported": []
+ },
+ "CS2_029": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "CS2_038": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 8
+  },
+  "unsupported": []
+ },
+ "CS2_039": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 3
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "CS2_041": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "CS2_045": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "CS2_072": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CS2_234": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "CS3_002": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 42,
+  "holdout": {
+   "agree": 113
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 127
+  },
+  "unsupported": []
+ },
+ "DAL_010": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 230
+  },
+  "holdout_disagree": 230,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "DAL_716": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 14
+  },
+  "unsupported": []
+ },
+ "DAL_723": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "DED_004": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   7
+  ],
+  "train": {
+   "undecidable": 27
+  },
+  "unsupported": []
+ },
+ "DED_512": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 97
+  },
+  "unsupported": []
+ },
+ "DED_527": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   7
+  ],
+  "train": {
+   "undecidable": 18
+  },
+  "unsupported": []
+ },
+ "DEEP_025": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "DEEP_032": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 126,
+  "holdout": {
+   "agree": 197
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 513
+  },
+  "unsupported": []
+ },
+ "DEEP_999t1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "DINO_402": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 46,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 68
+  },
+  "unsupported": []
+ },
+ "DINO_403": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "DINO_414": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "DMF_515": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 7
+  },
+  "holdout_disagree": 7,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "DREAM_04": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 11,
+  "holdout": {
+   "agree": 5
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 41
+  },
+  "unsupported": []
+ },
+ "DREAM_05": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 10,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 55
+  },
+  "unsupported": []
+ },
+ "EDR_454": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 17
+  },
+  "holdout_disagree": 17,
+  "requirements": [],
+  "source_types": [
+   39
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "EDR_460": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "EDR_460t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "EDR_468": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "EDR_804": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_MUST_HAVE_TAG",
+    "3881"
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 46
+  },
+  "unsupported": []
+ },
+ "EDR_814": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "EDR_846": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 11
+  },
+  "unsupported": []
+ },
+ "EDR_848": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 31
+  },
+  "unsupported": []
+ },
+ "EDR_860": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "EDR_941": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 34
+  },
+  "unsupported": []
+ },
+ "END_007": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {
+   "agree": 28
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "END_014": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 20
+  },
+  "unsupported": []
+ },
+ "END_020": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "ETC_209": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 10
+  },
+  "unsupported": []
+ },
+ "ETC_338": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 31,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 362
+  },
+  "unsupported": []
+ },
+ "ETC_394": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 31
+  },
+  "unsupported": []
+ },
+ "EX1_002": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MUST_TARGET_TAUNTER",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 8,
+   "undecidable": 14
+  },
+  "unsupported": []
+ },
+ "EX1_005": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_MIN_ATTACK",
+    "7"
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "EX1_014t": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {
+   "agree": 26
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "EX1_124": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "EX1_144": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 53,
+  "holdout": {
+   "agree": 217,
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 249
+  },
+  "unsupported": []
+ },
+ "EX1_173": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "EX1_194": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "EX1_198": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "EX1_279": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "EX1_303": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "EX1_308": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 249,
+  "holdout": {
+   "agree": 219
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1009
+  },
+  "unsupported": []
+ },
+ "EX1_309": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "EX1_334": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "EX1_410": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 12
+  },
+  "unsupported": []
+ },
+ "EX1_537": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 7
+  },
+  "unsupported": []
+ },
+ "EX1_564": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "EX1_581": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "EX1_587": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "EX1_607": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 17
+  },
+  "unsupported": []
+ },
+ "EX1_622": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_MIN_ATTACK",
+    "5"
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "FIR_954": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 8,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 36
+  },
+  "unsupported": []
+ },
+ "FP1_025": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 12
+  },
+  "holdout_disagree": 12,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "GDB_125": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 276
+  },
+  "unsupported": []
+ },
+ "GDB_439": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "GDB_902": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 26
+  },
+  "unsupported": []
+ },
+ "GVG_010": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 16
+  },
+  "unsupported": []
+ },
+ "GVG_108": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 49,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 412
+  },
+  "unsupported": []
+ },
+ "HERO_08cehp": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 9,
+  "holdout": {
+   "agree": 3
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 34
+  },
+  "unsupported": []
+ },
+ "HERO_08lbp": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 8,
+  "holdout": {
+   "agree": 11
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_HERO_POWERS",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 58
+  },
+  "unsupported": []
+ },
+ "HERO_09dbp": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 38,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 524
+  },
+  "unsupported": []
+ },
+ "ICC_903": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 16,
+  "holdout": {
+   "agree": 2
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 99
+  },
+  "unsupported": []
+ },
+ "JAIL_101": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 4
+  },
+  "holdout_disagree": 4,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "JAIL_225": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 11
+  },
+  "holdout_disagree": 11,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "JAIL_441": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "JAIL_515": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 11
+  },
+  "unsupported": []
+ },
+ "JAIL_891": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 7
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "JAIL_997": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 27,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 235
+  },
+  "unsupported": []
+ },
+ "JAIL_998": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 4
+  },
+  "holdout_disagree": 4,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "JAM_005": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_DEATHRATTLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "JAM_013": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 33,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 99
+  },
+  "unsupported": []
+ },
+ "JAM_017": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "JAM_020": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "JAM_022": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 66,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 302
+  },
+  "unsupported": []
+ },
+ "JAM_034": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "undecidable": 98
+  },
+  "unsupported": []
+ },
+ "KAR_076": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "LOOT_017": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 100,
+  "holdout": {
+   "agree": 184
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 287
+  },
+  "unsupported": []
+ },
+ "LOOT_214": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "MAW_001": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 53
+  },
+  "unsupported": []
+ },
+ "MAW_033": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 11
+  },
+  "unsupported": []
+ },
+ "MAW_033t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "MIS_027": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 164,
+  "holdout": {
+   "agree": 244
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1361
+  },
+  "unsupported": []
+ },
+ "MIS_100": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "MIS_709": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "NEW1_003": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_RACE",
+    "15"
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 2
+  },
+  "unsupported": [
+   "REQ_TARGET_WITH_RACE"
+  ]
+ },
+ "NEW1_017": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_TARGET_WITH_RACE",
+    "14"
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "undecidable": 2
+  },
+  "unsupported": [
+   "REQ_TARGET_WITH_RACE"
+  ]
+ },
+ "ONY_010": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "ONY_032": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 14
+  },
+  "unsupported": []
+ },
+ "PART_006": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "PVPDR_YOP_RogueP1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 7
+  },
+  "unsupported": []
+ },
+ "REV_249": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 8
+  },
+  "unsupported": []
+ },
+ "REV_307": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 26
+  },
+  "unsupported": []
+ },
+ "REV_364": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 9
+  },
+  "unsupported": []
+ },
+ "REV_939": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 48,
+  "holdout": {
+   "agree": 228
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 57
+  },
+  "unsupported": []
+ },
+ "RLK_018": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 49
+  },
+  "unsupported": []
+ },
+ "RLK_222": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 12,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 67
+  },
+  "unsupported": []
+ },
+ "RLK_536": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_DEATHRATTLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "RLK_573": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 84,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 571
+  },
+  "unsupported": []
+ },
+ "RLK_867": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "RLK_915": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 10
+  },
+  "unsupported": []
+ },
+ "SCH_248": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {
+   "agree": 3
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 7
+  },
+  "unsupported": []
+ },
+ "SCH_524": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 18,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_DAMAGED_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 48
+  },
+  "unsupported": []
+ },
+ "SW_090": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "SW_108t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 36
+  },
+  "unsupported": []
+ },
+ "SW_412": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {
+   "agree": 1,
+   "disagree": 12
+  },
+  "holdout_disagree": 12,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "SW_441": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 170
+  },
+  "unsupported": []
+ },
+ "SW_442": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 13
+  },
+  "unsupported": []
+ },
+ "TID_001": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 10
+  },
+  "unsupported": []
+ },
+ "TID_920": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "TIME_211t2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   39
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TIME_218": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "TIME_447": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "TIME_600": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 26
+  },
+  "unsupported": []
+ },
+ "TIME_611": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 8
+  },
+  "unsupported": []
+ },
+ "TIME_702": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 11
+  },
+  "unsupported": []
+ },
+ "TIME_712": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "TLC_255": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "undecidable": 24
+  },
+  "unsupported": []
+ },
+ "TLC_365": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TLC_606": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 16
+  },
+  "holdout_disagree": 16,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TLC_630t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 61
+  },
+  "unsupported": []
+ },
+ "TLC_813": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 2
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "TLC_901": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 13
+  },
+  "unsupported": []
+ },
+ "TOY_510": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TOY_519": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "TOY_644": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TOY_829hp": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 52
+  },
+  "unsupported": []
+ },
+ "TOY_894": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TRL_097": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 13
+  },
+  "unsupported": []
+ },
+ "TSC_052t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "TSC_069": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TSC_211": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "TSC_916": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "TSC_933": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TTN_079": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TTN_430": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 99
+  },
+  "unsupported": []
+ },
+ "TTN_454": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 25
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TTN_457": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 8
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TTN_457t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {
+   "agree": 13
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   4
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "TTN_742": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 44
+  },
+  "unsupported": []
+ },
+ "TTN_745": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "TTN_753": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 11,
+   "undecidable": 20
+  },
+  "unsupported": []
+ },
+ "TTN_753t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 9,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 33
+  },
+  "unsupported": []
+ },
+ "TTN_922": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 2
+  },
+  "unsupported": []
+ },
+ "TTN_932": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 33,
+  "holdout": {
+   "agree": 9
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 112
+  },
+  "unsupported": []
+ },
+ "ULD_714": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "UNG_030": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "UNG_064": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "UNG_955": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "VAC_404": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 26,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 101
+  },
+  "unsupported": []
+ },
+ "VAC_404t1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 24,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 116
+  },
+  "unsupported": []
+ },
+ "VAC_404t2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 20,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 84
+  },
+  "unsupported": []
+ },
+ "VAC_523t": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {
+   "agree": 4
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "VAC_939": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 13,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 50
+  },
+  "unsupported": []
+ },
+ "VAC_951": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {
+   "agree": 8
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 14
+  },
+  "unsupported": []
+ },
+ "VAC_951t": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 4,
+  "holdout": {
+   "agree": 4
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 3
+  },
+  "unsupported": []
+ },
+ "VAC_951t2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 8
+  },
+  "unsupported": []
+ },
+ "WC_016": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "WC_017": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {
+   "disagree": 2
+  },
+  "holdout_disagree": 2,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "WON_095": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 75,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 505
+  },
+  "unsupported": []
+ },
+ "WORK_009": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 11,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 80
+  },
+  "unsupported": []
+ },
+ "WORK_014": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 12
+  },
+  "unsupported": []
+ },
+ "WW_001t": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {
+   "agree": 27
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "WW_001t2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {},
+  "unsupported": []
+ },
+ "WW_0700p1": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {
+   "disagree": 1
+  },
+  "holdout_disagree": 1,
+  "requirements": [],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 4
+  },
+  "unsupported": []
+ },
+ "WW_0700p2": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 17
+  },
+  "unsupported": []
+ },
+ "WW_0700p3": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {
+   "disagree": 4
+  },
+  "holdout_disagree": 4,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 1
+  },
+  "unsupported": []
+ },
+ "WW_0700p4": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 5,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 19
+  },
+  "unsupported": []
+ },
+ "WW_0700p5": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 3,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 12
+  },
+  "unsupported": []
+ },
+ "WW_0700p6": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {
+   "agree": 1
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 20
+  },
+  "unsupported": []
+ },
+ "WW_0700p7": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 7,
+  "holdout": {
+   "agree": 5
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   10
+  ],
+  "train": {
+   "agree": 28
+  },
+  "unsupported": []
+ },
+ "WW_331t": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 79,
+  "holdout": {
+   "agree": 262
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 392,
+   "undecidable": 123
+  },
+  "unsupported": []
+ },
+ "WW_393": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 6
+  },
+  "unsupported": []
+ },
+ "WW_410": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 13,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 31
+  },
+  "unsupported": []
+ },
+ "WW_423": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 1,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 22
+  },
+  "unsupported": []
+ },
+ "WW_434": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 2,
+   "undecidable": 31
+  },
+  "unsupported": []
+ },
+ "WW_810": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 2,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 5
+  },
+  "unsupported": []
+ },
+ "WW_820": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 6,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   4
+  ],
+  "train": {
+   "agree": 15
+  },
+  "unsupported": []
+ },
+ "YOD_005ts": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_RACE",
+    "20"
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 4
+  },
+  "unsupported": [
+   "REQ_TARGET_WITH_RACE"
+  ]
+ },
+ "YOG_502": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "holdout": {},
+  "holdout_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "undecidable": 46
+  },
+  "unsupported": []
+ },
+ "YOP_006": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 22,
+  "holdout": {
+   "agree": 42
+  },
+  "holdout_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "train": {
+   "agree": 44
+  },
+  "unsupported": []
+ }
+}

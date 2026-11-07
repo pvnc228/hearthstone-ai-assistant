@@ -1,2 +1,4 @@
 data/processed/train_next_actions.jsonl filter=lfs diff=lfs merge=lfs -text
 data/processed/next_action_train_chatml.jsonl filter=lfs diff=lfs merge=lfs -text
+# Byte-exact: the Firestone build checks its sha256 against calibration_hdt.json.
+data/processed/firestone_v2/target_requirements_hdt.json -text

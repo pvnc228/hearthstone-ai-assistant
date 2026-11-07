@@ -2,18 +2,23 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import xml.etree.ElementTree as ET
 import zipfile
+from collections import Counter
 from types import SimpleNamespace
 
 import pytest
 
 from src.parser.firestone_adapter import (
-    _play_kind, _process_node, _selection_gate, audit_candidates, infer_action,
-    require_calibration, select_option, xml_items,
+    _main_action_ts, _main_end_ts, _play_kind, _process_node, _selection_gate, attack_target_legal,
+    audit_candidates, end_turn_timer, infer_action, play_requirements, play_target_legal, require_calibration,
+    require_target_requirements, requirement_holds, select_option, target_features, xml_items,
 )
+from src.parser.firestone_calibrate import _turn_step, holdout_games, mine_requirements
 from src.parser.hsreplay_xml_parser import parse_hsreplay_xml_events
+from src.parser.log_parser import PowerEvent
 from src.parser.state_tracker import Entity
 
 
@@ -47,9 +52,27 @@ def test_infers_play_with_board_position_from_zone_position() -> None:
     assert infer_action(items) == (_play(zone_position=2), '')
 
 
-def test_attack_and_targeted_actions_stay_unverified() -> None:
+def test_infers_targeted_play_from_card_target_and_play_block() -> None:
     assert infer_action(_items('<TagChange entity="1" tag="267" value="44" />'))[1] == 'targeted_action_unverified'
-    assert infer_action(_items('<Block type="1" entity="30" target="44" />'))[1] == 'action_block_unverified:ATTACK'
+    assert infer_action(_items('<TagChange entity="30" tag="267" value="44" />',
+                               '<Block type="7" entity="30" />')) == (_play(target=44), '')
+    assert infer_action(_items('<TagChange entity="31" tag="267" value="44" />',
+                               '<Block type="7" entity="30" />'))[1] == 'targeted_action_unverified'
+    assert infer_action(_items('<TagChange entity="30" tag="267" value="44" />',
+                               '<Block type="7" entity="30" target="45" />'))[1] == 'targeted_action_unverified'
+    assert infer_action(_items('<TagChange entity="30" tag="267" value="44" />',
+                               '<Block type="5" entity="30" />'))[1] == 'targeted_action_unverified'
+
+
+def test_infers_attack_from_card_target_and_attack_block() -> None:
+    attack = {'kind': 'ATTACK', 'entity': 30, 'target': 44, 'zone_position': 0}
+    assert infer_action(_items('<TagChange entity="1" tag="1196" value="0" />', '<TagChange entity="30" tag="267" value="44" />',
+                               '<Block type="1" entity="30" target="44" />')) == (attack, '')
+    # CARD_TARGET is not re-sent when unchanged: the block target alone names the defender.
+    assert infer_action(_items('<Block type="1" entity="30" target="44" />')) == (attack, '')
+    assert infer_action(_items('<TagChange entity="31" tag="267" value="44" />',
+                               '<Block type="1" entity="30" target="44" />'))[1] == 'attack_target_unverified'
+    assert infer_action(_items('<Block type="1" entity="30" />'))[1] == 'attack_target_unverified'
 
 
 def test_unexpected_event_before_action_is_not_skipped() -> None:
@@ -135,17 +158,253 @@ def test_several_minus1_alternatives_pass_to_state_checks():
     assert _selection_gate(options, _items('<Block type="7" entity="30" />'), tracker, False, 1) == (None, 'active_player_unknown')
 
 
-def test_rejects_alternative_with_lost_target_errors():
+def test_rejects_targeted_play_without_admitted_requirements():
+    # A targeted spell gets its target errors back only from an admitted HDT-mined card entry.
     options = _xml('<Options id="1"><Option index="0" type="2" entity="0" error="-1" />'
                    '<Option index="1" type="3" entity="30" error="-1"><Target index="0" entity="42" /></Option></Options>')
-    assert _selection_gate(options, _items('<Block type="7" entity="30" target="42" />'), None, False) == (
-        None, 'target_errors_missing')
+    assert _selection_gate(options, _items('<Block type="7" entity="30" target="42" />'), _board_tracker(6), False, 1) == (
+        None, 'target_requirements_unverified')
 
 
 def test_opponent_turn_is_not_misattributed_to_main_player():
     tracker = SimpleNamespace(current_turn=2, active_player_id=2, players={2: object()})
     assert _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), tracker, False, 1) == (
         None, 'main_player_unverified_or_inactive')
+
+
+# --- END_TURN vs. turn timer ---
+
+def test_end_turn_timer_requires_main_end_before_timeout():
+    assert end_turn_timer(100.0, 160.0, 75) == ('before', 60.0)
+    assert end_turn_timer(100.0, 175.0, 75)[0] == 'after'
+    assert end_turn_timer(86390.0, 20.0, 75) == ('before', 30.0)   # across midnight
+    assert end_turn_timer(None, 20.0, 75)[0] == 'unknown'
+    assert end_turn_timer(1.0, 20.0, None)[0] == 'unknown'
+
+
+def test_turn_clock_is_read_from_step_tags():
+    children = [_xml('<Block type="5" entity="1"><TagChange ts="10:00:00.5" entity="1" tag="19" value="10"/></Block>'),
+                _xml(END_AND_SPELL),
+                _xml('<TagChange ts="10:00:40.0" entity="2" tag="7" value="75"/>'),
+                _xml('<TagChange ts="10:01:00.5" entity="1" tag="19" value="12"/>'),
+                _xml('<Options id="2"/>'),
+                _xml('<TagChange ts="10:02:00.0" entity="1" tag="19" value="12"/>')]
+    assert _main_action_ts(children[0], None, 5.0) == 36000.5
+    assert _main_action_ts(children[2], None, 5.0) == 5.0
+    assert _main_end_ts(children, 1) == 36060.5
+    assert _main_end_ts(children, 3) is None   # stops at the next Options packet
+
+
+def _end_turn_tracker(timeout):
+    tracker = _board_tracker(6)
+    if timeout is not None:
+        tracker.entities[2].tags['TIMEOUT'] = str(timeout)
+    return tracker
+
+
+@pytest.mark.parametrize('timeout, clock, expected', [
+    (75, (0.0, 80.0), 'end_turn_timer_unverified'),   # timer ran out: not a chosen END_TURN
+    (None, (0.0, 30.0), 'end_turn_timer_unverified'),
+    (75, (None, 30.0), 'end_turn_timer_unverified'),
+    (75, (0.0, 30.0), 'hero_state_unverified'),       # passes the timer check
+])
+def test_end_turn_gate_checks_timer(timeout, clock, expected):
+    items = _items('<TagChange entity="1" tag="19" value="12" />')
+    assert _selection_gate(_xml(END_AND_SPELL), items, _end_turn_tracker(timeout), False, 1, clock) == (None, expected)
+
+
+def _ev(tag, value, entity, ts='10:00:00.0'):
+    return PowerEvent('TAG_CHANGE', {'entity': entity, 'tag': tag, 'value': value},
+                      f'D {ts} GameState.DebugPrintPower() - TAG_CHANGE')
+
+
+def test_calibration_classifies_turn_end_against_timeout():
+    counts, state = Counter(), {'start': None, 'packet': None, 'timeouts': {}, 'current': None}
+    game = {'name': 'GameEntity'}
+    _turn_step(_ev('TIMEOUT', '75', {'id': 2}), state, None, counts)
+    _turn_step(_ev('CURRENT_PLAYER', '1', {'name': 'Me#1'}), state, None, counts)
+    _turn_step(_ev('STEP', 'MAIN_ACTION', game, '10:00:00.0'), state, None, counts)
+    state['packet'] = 'open'
+    _turn_step(_ev('STEP', 'MAIN_END', game, '10:01:20.0'), state, None, counts)
+    assert counts == {'end_turn_timer:no_send:after': 1}
+
+    pending = (_xml(END_AND_SPELL), {'selected_option': 0}, [], None, {'timer': None})
+    _turn_step(_ev('STEP', 'MAIN_ACTION', game, '10:02:00.0'), state, pending, counts)
+    state['packet'] = 'sent'
+    _turn_step(_ev('STEP', 'MAIN_END', game, '10:02:30.0'), state, pending, counts)
+    assert counts['end_turn_timer:send_end_turn:before'] == 1 and pending[4]['timer'] == 'before'
+    _turn_step(_ev('STEP', 'MAIN_END', game, '10:03:30.0'), state, pending, counts)   # opponent's turn end
+    assert sum(counts.values()) == 2
+
+
+# --- attack-target legality ---
+
+def _ent(eid, card='C', **tags):
+    return Entity(entity_id=eid, card_id=card, tags={'ZONE': 'PLAY', 'CARDTYPE': 4, 'CONTROLLER': 2, **tags})
+
+
+ATTACKER = _ent(30, CONTROLLER=1, NUM_TURNS_IN_PLAY=1)
+HERO = _ent(64, 'HERO', CARDTYPE=3)
+
+
+def _legal(target, *others, attacker=ATTACKER):
+    entities = {e.entity_id: e for e in (attacker, target, *others)}
+    return attack_target_legal(entities, attacker, target)
+
+
+def test_attack_rule_enemy_side_and_hidden_targets():
+    assert _legal(_ent(31, CONTROLLER=1)) is False                  # REQ_ENEMY_TARGET
+    assert _legal(_ent(31, '', CONTROLLER=1)) is False
+    assert _legal(_ent(41, '')) is None                              # hidden enemy entity
+    assert _legal(_ent(41, ZONE='HAND')) is False
+    assert _legal(_ent(41, CARDTYPE=39)) is None                     # enemy location: not decidable
+    assert _legal(_ent(41)) is True and _legal(HERO) is True
+
+
+@pytest.mark.parametrize('tag', ['STEALTH', 'IMMUNE', 'DORMANT', 'UNTOUCHABLE', 'CANT_BE_ATTACKED'])
+def test_attack_rule_untargetable_states(tag):
+    assert _legal(_ent(41, **{tag: 1})) is False
+
+
+def test_attack_rule_taunt():
+    taunt = _ent(42, TAUNT=1)
+    assert _legal(HERO, taunt) is False and _legal(_ent(41), taunt) is False and _legal(taunt) is True
+    assert _legal(HERO, _ent(42, TAUNT=1, STEALTH=1)) is True
+    assert _legal(HERO, _ent(42, TAUNT=1, UNTOUCHABLE=1)) is True       # starship on its launchpad
+    assert _legal(HERO, _ent(42, TAUNT=1, CONTROLLER=1)) is True        # own taunt does not block
+    assert _legal(HERO, taunt, attacker=_ent(30, CONTROLLER=1, IGNORE_TAUNT=1)) is True
+
+
+def test_attack_rule_rush_and_cannot_attack_heroes():
+    fresh_rush = _ent(30, CONTROLLER=1, RUSH=1, NUM_TURNS_IN_PLAY=0)
+    assert _legal(HERO, attacker=fresh_rush) is False and _legal(_ent(41), attacker=fresh_rush) is True
+    assert _legal(HERO, attacker=_ent(30, CONTROLLER=1, RUSH=1, CHARGE=1)) is True
+    assert _legal(HERO, attacker=_ent(30, CONTROLLER=1, RUSH=1, NUM_TURNS_IN_PLAY=1)) is True
+    assert _legal(HERO, attacker=_ent(30, CONTROLLER=1, CANNOT_ATTACK_HEROES=1, NUM_TURNS_IN_PLAY=2)) is False
+
+
+ATTACK_OPTIONS = ('<Options id="1"><Option index="0" type="2" entity="0" error="-1" />'
+                  '<Option index="1" type="3" entity="50" error="-1"><Target index="0" entity="64" />'
+                  '<Target index="1" entity="42" /><Target index="2" entity="51" /></Option></Options>')
+
+
+def _attack_tracker(*extra):
+    tracker = _board_tracker(6)
+    for e in (_ent(50, CONTROLLER=1, NUM_TURNS_IN_PLAY=1), _ent(51, CONTROLLER=1), HERO, *extra):
+        tracker.entities[e.entity_id] = e
+    return tracker
+
+
+def test_attack_gate_checks_the_chosen_target():
+    attack_hero = _items('<Block type="1" entity="50" target="64" />')
+    tracker = _attack_tracker(_ent(42, TAUNT=1))
+    assert _selection_gate(_xml(ATTACK_OPTIONS), attack_hero, tracker, False, 1) == (None, 'selection_illegal_by_rule')
+    tracker = _attack_tracker(_ent(42))
+    assert _selection_gate(_xml(ATTACK_OPTIONS), attack_hero, tracker, False, 1) == (None, 'hero_state_unverified')
+    tracker = _attack_tracker(_ent(42, CARDTYPE=39))
+    assert _selection_gate(_xml(ATTACK_OPTIONS), attack_hero, tracker, False, 1) == (None, 'attack_target_undecidable')
+
+
+# --- targeted plays: HDT-mined card requirements ---
+
+def _features(target, *others):
+    entities = {e.entity_id: e for e in (target, *others)}
+    return target_features(entities, 1, target)
+
+
+def test_requirement_predicates_read_tracked_state():
+    own, enemy = _ent(43, CONTROLLER=1), _ent(42)
+    assert requirement_holds('REQ_ENEMY_TARGET', '0', _features(enemy)) is True
+    assert requirement_holds('REQ_ENEMY_TARGET', '0', _features(own)) is False
+    assert requirement_holds('REQ_FRIENDLY_TARGET', '0', _features(own)) is True
+    assert requirement_holds('REQ_MINION_TARGET', '0', _features(HERO)) is False
+    assert requirement_holds('REQ_TARGET_NOT_IN_PLAY', '0', _features(_ent(44, ZONE='HAND'))) is True
+    assert requirement_holds('REQ_TARGET_WITH_SPELL_SCHOOL', '7', _features(_ent(44, SPELL_SCHOOL=7))) is True
+    assert requirement_holds('REQ_TARGET_MUST_HAVE_TAG', '3881', _features(_ent(44, **{'3881': 1}))) is True
+    assert requirement_holds('REQ_DAMAGED_TARGET', '0', _features(_ent(44, DAMAGE=2))) is True
+    assert requirement_holds('REQ_TARGET_TAUNTER', '0', _features(enemy, _ent(45, TAUNT=1))) is False
+    assert requirement_holds('REQ_MINION_TARGET', '0', _features(_ent(46, ''))) is None      # hidden card
+    assert requirement_holds('REQ_TARGET_WITH_RACE', '24', _features(enemy)) is None         # unsupported code
+    # Generic requirements: spells respect CANT_BE_TARGETED_BY_SPELLS (ELUSIVE alone does not block
+    # on HDT), nobody targets enemy stealth.
+    spell = play_requirements([], 5)
+    assert play_target_legal(spell, _features(_ent(44, CANT_BE_TARGETED_BY_SPELLS=1))) is False
+    assert play_target_legal(spell, _features(_ent(44, ELUSIVE=1))) is True
+    assert play_target_legal(spell, _features(_ent(44, STEALTH=1))) is False
+    assert play_target_legal(spell, _features(_ent(44, STEALTH=1, CONTROLLER=1))) is True
+    assert play_target_legal(play_requirements([], 4), _features(_ent(44, CANT_BE_TARGETED_BY_SPELLS=1))) is True
+    # Hand targets are judged only for cards that pick from hand.
+    in_hand = _features(_ent(44, ZONE='HAND', CONTROLLER=1))
+    assert play_target_legal(play_requirements([('REQ_ENEMY_TARGET', '0')], 5), in_hand) is None
+    picker = play_requirements([('REQ_TARGET_NOT_IN_PLAY', '0'), ('REQ_FRIENDLY_TARGET', '0')], 5)
+    assert play_target_legal(picker, in_hand) is True
+    assert play_target_legal(picker, _features(_ent(43, CONTROLLER=1))) is False
+
+
+SPELL_OPTIONS = ('<Options id="1"><Option index="0" type="2" entity="0" error="-1" />'
+                 '<Option index="1" type="3" entity="30" error="-1"><Target index="0" entity="42" />'
+                 '<Target index="1" entity="43" /></Option></Options>')
+ENEMY_ONLY = {'SPELL': {'admitted': True, 'source_types': [5], 'requirements': [['REQ_ENEMY_TARGET', '0']]}}
+
+
+def _spell_tracker():
+    tracker = _board_tracker(6)
+    for e in (_ent(42), _ent(43, CONTROLLER=1)):
+        tracker.entities[e.entity_id] = e
+    return tracker
+
+
+@pytest.mark.parametrize('target,requirements,expected', [
+    (42, ENEMY_ONLY, 'hero_state_unverified'),              # legal target: passes to the next check
+    (43, ENEMY_ONLY, 'selection_illegal_by_rule'),
+    (42, {'SPELL': {**ENEMY_ONLY['SPELL'], 'admitted': False}}, 'target_requirements_unverified'),
+    (42, {'SPELL': {**ENEMY_ONLY['SPELL'], 'source_types': [4]}}, 'target_requirements_unverified'),
+    (42, {'SPELL': {**ENEMY_ONLY['SPELL'], 'requirements': [['REQ_TARGET_WITH_RACE', '24']]}}, 'play_target_undecidable'),
+    (42, {'SPELL': {**ENEMY_ONLY['SPELL'], 'requirements': [['REQ_DAMAGED_TARGET', '0']]}},
+     'targeted_play_without_legal_target'),
+])
+def test_targeted_play_gate_uses_mined_requirements(target, requirements, expected):
+    items = _items(f'<TagChange entity="30" tag="267" value="{target}" />', '<Block type="7" entity="30" />')
+    assert _selection_gate(_xml(SPELL_OPTIONS), items, _spell_tracker(), False, 1, requirements=requirements) == (None, expected)
+
+
+def test_holdout_is_the_latest_games_by_name_stamp():
+    names = ['a 2359-311225.hdtreplay', 'b 0001-010126.hdtreplay', 'c 1200-150726.hdtreplay',
+             'd 0900-181026.hdtreplay', 'e 0800-181026.hdtreplay', 'unstamped.hdtreplay']
+    assert holdout_games(names, 0.4) == {'d 0900-181026.hdtreplay', 'e 0800-181026.hdtreplay'}
+
+
+def test_mining_admits_only_cards_without_disagreement():
+    own, enemy, hero = _ent(43, CONTROLLER=1), _ent(42), _ent(64, 'HERO', CARDTYPE=3)
+    f = {e.entity_id: _features(e) for e in (own, enemy, hero)}
+    plays = []
+    for game in ('g1', 'g2', 'g3', 'g4'):
+        plays.append(('X', 5, game, [('REQ_ENEMY_TARGET', '0', f[43]), ('NONE', '0', f[42])]))
+        plays.append(('Y', 5, game, [('REQ_ENEMY_TARGET', '0', f[43]), ('NONE', '0', f[42])]))
+        plays.append(('Z', 5, game, [('REQ_TARGET_WITH_RACE', '24', f[43]), ('NONE', '0', f[42])]))
+    plays.append(('X', 5, 'g4', [('NONE', '0', f[64])]))
+    plays.append(('Y', 5, 'g4', [('REQ_MINION_TARGET', '0', f[64])]))   # a requirement first seen on the holdout
+    table = mine_requirements(plays, holdout={'g4'})
+    assert table['X']['requirements'] == [['REQ_ENEMY_TARGET', '0']] and table['X']['admitted']
+    assert table['X']['games'] == 4 and table['X']['holdout'] == {'agree': 2}
+    assert table['Y']['holdout_disagree'] == 1 and not table['Y']['admitted']
+    assert table['Z']['unsupported'] == ['REQ_TARGET_WITH_RACE'] and not table['Z']['admitted']
+    assert not mine_requirements(plays, holdout=set())['X']['admitted']           # no holdout evidence
+
+
+def test_requirement_table_must_match_calibration(tmp_path):
+    entry = {'admitted': True, 'disagree': 0, 'holdout_disagree': 0, 'unsupported': [], 'games': 3,
+             'holdout': {'agree': 1}, 'requirements': [], 'source_types': [5]}
+    path = tmp_path / 'req.json'
+    path.write_text(json.dumps({'X': entry}), encoding='utf-8')
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert require_target_requirements(path, sha)['X']['admitted']
+    with pytest.raises(RuntimeError):
+        require_target_requirements(path, '0' * 64)
+    for bad in ({'disagree': 1}, {'holdout_disagree': 1}, {'games': 2}, {'holdout': {}}, {'unsupported': ['REQ_X']}):
+        path.write_text(json.dumps({'X': {**entry, **bad}}), encoding='utf-8')
+        with pytest.raises(RuntimeError):
+            require_target_requirements(path, hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 # --- hidden entities and transforms ---
@@ -201,21 +460,33 @@ def test_build_refuses_without_calibration_evidence(tmp_path):
     with pytest.raises(RuntimeError):
         require_calibration(path)
     good = {'error:option:POWER:NONE': 10, 'games_read': 1, 'infer:untargeted:END_TURN:match': 5,
-            'infer:untargeted:PLAY:match': 5, 'infer:untargeted:PLAY_positioned:match': 5}
+            'infer:untargeted:PLAY:match': 5, 'infer:untargeted:PLAY_positioned:match': 5,
+            'end_turn_timer:send_end_turn:before': 5, 'end_turn_timer:no_send:after': 2,
+            'attack:options:agree': 5, 'attack:target:NONE:agree': 5, 'infer:targeted:ATTACK:match': 5,
+            'infer:targeted:PLAY_target:match': 5, 'infer:targeted:PLAY_positioned_target:match': 5}
     path.write_text(json.dumps(good), encoding='utf-8')
     assert require_calibration(path)['power_none'] == 10
-    path.write_text(json.dumps({**good, 'infer:untargeted:PLAY_positioned:mismatch': 1}), encoding='utf-8')
-    with pytest.raises(RuntimeError):
-        require_calibration(path)
+    for bad in ({'infer:untargeted:PLAY_positioned:mismatch': 1},
+                {'end_turn_timer:no_send:before': 1},          # an unchosen turn end would pass the rule
+                {'end_turn_timer:send_other:before': 1},
+                {'end_turn_timer:no_send:after': 0},           # rule never exercised on timer-ended turns
+                {'attack:options:disagree': 1},
+                {'attack:target:REQ_TARGET_TAUNTER:disagree': 1},
+                {'infer:targeted:ATTACK:mismatch': 1},
+                {'infer:targeted:PLAY_target:mismatch': 1},
+                {'infer:targeted:PLAY_positioned_target:match': 0}):
+        path.write_text(json.dumps({**good, **bad}), encoding='utf-8')
+        with pytest.raises(RuntimeError):
+            require_calibration(path)
 
 
-def _audit(tmp_path, xml, candidates, chosen_id):
+def _audit(tmp_path, xml, candidates, chosen_id, provenance=None):
     with zipfile.ZipFile(tmp_path / 'game.xml.zip', 'w') as archive:
         archive.writestr('replay.xml', xml)
     gold = next(c for c in candidates if c['id'] == chosen_id)
     record = {'decision_id': 'firestone:game:option:0001', 'replay_file': 'game.xml.zip',
               'state': {'active_player_id': 1, 'mana': 0}, 'candidates': candidates,
-              'gold_action': gold, 'chosen_candidate_id': chosen_id}
+              'gold_action': gold, 'chosen_candidate_id': chosen_id, 'provenance': provenance or {}}
     dataset = tmp_path / 'records.jsonl'
     dataset.write_text(json.dumps(record) + '\n', encoding='utf-8')
     return audit_candidates(dataset, tmp_path)
@@ -244,12 +515,41 @@ def test_audit_checks_full_candidate_option_set(tmp_path):
     assert _audit(tmp_path, xml, [END, chosen], 2) == {'source_selection_mismatch': 1}
 
 
+def test_audit_checks_attack_targets_against_source(tmp_path):
+    xml = ('<HSReplay><Game><Player id="2" playerID="1" isMainPlayer="true"/>' + ATTACK_OPTIONS.replace(' id="1"', '') +
+           '<TagChange entity="50" tag="267" value="64"/><Block type="1" entity="50" target="64"/></Game></HSReplay>')
+    hit = {**BASE, 'id': 2, 'option_id': 1, 'type': 'ATTACK', 'entity_id': 50, 'target_id': 64}
+    other = {**hit, 'id': 3, 'target_id': 42}
+    assert _audit(tmp_path, xml, [END, hit, other], 2) == {}
+    assert _audit(tmp_path, xml, [END, hit, {**other, 'target_id': 99}], 2) == {'source_target_mismatch': 1}
+    assert _audit(tmp_path, xml, [END, hit, other], 3) == {'source_selection_mismatch': 1}
+    assert _audit(tmp_path, xml, [END, hit, {**other, 'target_id': None}], 2) == {'source_target_mismatch': 1}
+    assert _audit(tmp_path, xml, [END, {**hit, 'target_id': None}, other], 2) != {}
+
+
+def test_audit_accepts_targeted_play_listed_by_source(tmp_path):
+    options = ('<Options><Option index="0" type="2" entity="0" error="-1"/>'
+               '<Option index="1" type="3" entity="30" error="-1"><Target index="0" entity="42"/><Target index="1" entity="43"/></Option>'
+               '<Option index="2" type="3" entity="31" error="-1"/></Options>')
+    xml = ('<HSReplay><Game><Player id="2" playerID="1" isMainPlayer="true"/>' + options +
+           '<TagChange entity="30" tag="267" value="42"/><Block type="7" entity="30"/></Game></HSReplay>')
+    spell = {**BASE, 'id': 2, 'option_id': 1, 'type': 'PLAY', 'entity_id': 30, 'target_id': 42}
+    other = {**BASE, 'id': 3, 'option_id': 2, 'type': 'HERO_POWER', 'entity_id': 31}
+    assert _audit(tmp_path, xml, [END, spell, other], 2) == {}
+    assert _audit(tmp_path, xml, [END, spell, {**spell, 'id': 4, 'target_id': 99}, other], 2) == {'source_target_mismatch': 1}
+
+
 def test_audit_accepts_end_turn_and_positioned_play(tmp_path):
-    end_xml = ('<HSReplay><Game><Player playerID="1" isMainPlayer="true"/>' + OPTIONS3 +
-               '<TagChange entity="1" tag="19" value="12"/></Game></HSReplay>')
+    end_xml = ('<HSReplay><Game><Player id="2" playerID="1" isMainPlayer="true"/>'
+               '<TagChange ts="10:00:00.0" entity="2" tag="7" value="75"/>'
+               '<TagChange ts="10:00:01.0" entity="1" tag="19" value="10"/>' + OPTIONS3 +
+               '<TagChange ts="10:00:31.0" entity="1" tag="19" value="12"/></Game></HSReplay>')
     spell = {**BASE, 'id': 2, 'option_id': 1, 'type': 'PLAY', 'entity_id': 30}
     other = {**BASE, 'id': 3, 'option_id': 2, 'type': 'PLAY', 'entity_id': 31}
-    assert _audit(tmp_path, end_xml, [END, spell, other], 1) == {}
+    timer = {'end_turn_timer': {'elapsed_s': 30.0, 'timeout_s': 75}}
+    assert _audit(tmp_path, end_xml, [END, spell, other], 1, timer) == {}
+    for wrong in ({'elapsed_s': 29.0, 'timeout_s': 75}, {'elapsed_s': 30.0, 'timeout_s': 20}):
+        assert _audit(tmp_path, end_xml, [END, spell, other], 1, {'end_turn_timer': wrong}) == {'end_turn_timer_mismatch': 1}
 
     minion_xml = ('<HSReplay><Game><Player playerID="1" isMainPlayer="true"/>' + OPTIONS3 +
                   '<Block type="7" entity="30"><TagChange entity="30" tag="263" value="2"/></Block></Game></HSReplay>')
