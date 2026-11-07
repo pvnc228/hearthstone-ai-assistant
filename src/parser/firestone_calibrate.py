@@ -5,8 +5,11 @@ Measurements, one pass:
 - the adapter's selection inference (infer_action + select_option) against SendOption;
 - how turns end against the player's TIMEOUT (a chosen END_TURN vs. the turn timer);
 - the adapter's attack-target legality (attack_target_legal) against Power.log target errors;
+- entities in play with no card and only zone/controller/id tags (is_bare_board_entity): what they are
+  revealed as later, and whether any is an option source or target;
 - per-card target requirements of plays (spells, battlecries, hero powers, locations), mined from
-  Power.log target errors on earlier games and checked on a later-games holdout.
+  Power.log target errors and checked leave-one-game-out; the card-text requirement rule
+  (text_requirements) is judged against the same errors, card by card.
 The HDT event stream is normalized into the same items the adapter builds from XML,
 and state comes from the same GameStateTracker.
 """
@@ -15,7 +18,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
@@ -23,7 +25,8 @@ from pathlib import Path
 
 from src.card_db import CardDatabase
 from .firestone_adapter import (MIN_REQUIREMENT_GAMES, SUPPORTED_REQUIREMENTS, TARGET_REQUIREMENTS, attack_target_legal,
-                                end_turn_timer, infer_action, is_attacker, play_requirements, play_target_legal,
+                                card_text_requirements,
+                                end_turn_timer, infer_action, is_attacker, is_bare_board_entity, play_requirements, play_target_legal,
                                 seconds, select_option, target_features)
 from .log_parser import parse_power_log_lines
 from .replay_reader import DEFAULT_REPLAY_DIR, _iter_decoded_log_lines
@@ -45,6 +48,25 @@ def _close_packet(packet, counts):
 def _entity_id(ref):
     ref = ref or {}
     return ref.get('id') or (1 if ref.get('name') == 'GameEntity' else 0)
+
+
+def _bare_board(event, tracker, bare, bare_seen, counts, db):
+    """Count bare board entities per options packet, option references to them and their later reveals."""
+    kind, data = event.event_type, event.data
+    if kind == 'OPTIONS_START':
+        players = {1} | {p.entity_id for p in tracker.players.values()}
+        bare.clear()
+        bare.update(e.entity_id for e in tracker.entities.values() if is_bare_board_entity(e) and e.entity_id not in players)
+        bare_seen.update(bare)
+        counts['hidden_board:observations'] += len(bare)
+    elif kind in ('OPTION', 'OPTION_TARGET', 'OPTION_SUB_OPTION'):
+        if _entity_id(data.get('main_entity') or data.get('entity')) in bare:
+            counts['hidden_board:option_ref'] += 1
+    elif kind in ('FULL_ENTITY', 'SHOW_ENTITY', 'CHANGE_ENTITY') and data.get('card_id'):
+        eid = data.get('entity_id') or _entity_id(data.get('entity'))
+        if eid in bare_seen:
+            card = db.get_by_id(data['card_id'])
+            counts['hidden_board:revealed:' + (card.card_type.name if card else 'unknown_card')] += bare_seen.pop(eid)
 
 
 class _Items:
@@ -170,53 +192,55 @@ def _score_targets(packet, tracker, counts, plays=None, game=None):
             counts[f'attack:target:{terr}:' + ('agree' if ok else 'disagree')] += 1
 
 
-HOLDOUT_SHARE = 0.3
-_REPLAY_TIME = re.compile(r'(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})\.hdtreplay$')
+def _judge(requirements, targets):
+    """'agree', 'disagree' or 'undecidable' for one option's [(target error, param, features)]."""
+    verdicts = [(play_target_legal(requirements, f), err == 'NONE') for err, _, f in targets]
+    if any(v is None for v, _ in verdicts):
+        return 'undecidable'
+    return 'agree' if all(v == actual for v, actual in verdicts) else 'disagree'
 
 
-def holdout_games(names, share=HOLDOUT_SHARE):
-    """The latest `share` of games by the HHMM-DDMMYY stamp in HDT replay names."""
-    stamped = []
-    for name in names:
-        m = _REPLAY_TIME.search(name)
-        if m:
-            hh, mi, dd, mo, yy = m.groups()
-            stamped.append(((yy, mo, dd, hh, mi), name))
-    stamped.sort()
-    return {name for _, name in stamped[len(stamped) - round(len(stamped) * share):]} if stamped else set()
+def mine_requirements(plays, text_rule=None):
+    """Per card: requirements = (code, param) failures over all its games; every option is re-judged with
+    play_target_legal twice: in-sample, and leave-one-game-out (requirements mined from the card's other
+    games only). Admitted: supported codes, no disagreement in either check, and enough games whose options
+    agree in both. Leave-one-game-out rejects any requirement whose failures come from a single game.
 
-
-def mine_requirements(plays, holdout):
-    """Per card: requirements = (code, param) failures seen in non-holdout games; then every option
-    is re-judged with play_target_legal. A card is admitted only with supported codes, no disagreement
-    in-sample or on the holdout, holdout evidence, and enough games with agreeing options."""
+    text_rule(card id) gives the card-text requirements (or None); every option is judged with them too,
+    and a card whose target errors contradict its text (text_disagree) never gets text-derived targets."""
     by_card = defaultdict(list)
     for row in plays:
         by_card[row[0]].append(row)
     table = {}
     for card, rows in sorted(by_card.items()):
-        mined = sorted({(err, str(param)) for _, _, game, targets in rows if game not in holdout
-                        for err, param, _ in targets if err != 'NONE'})
-        stats = {'train': Counter(), 'holdout': Counter()}
+        code_games = defaultdict(set)
+        for _, _, game, targets in rows:
+            for err, param, _ in targets:
+                if err != 'NONE':
+                    code_games[(err, str(param))].add(game)
+        mined = sorted(code_games)
+        stats = {'in_sample': Counter(), 'logo': Counter(), 'text': Counter()}
+        from_text = text_rule(card) if text_rule else None
         games = set()
         for _, source_type, game, targets in rows:
-            requirements = play_requirements(mined, source_type)
-            verdicts = [(play_target_legal(requirements, f), err == 'NONE') for err, _, f in targets]
-            part = stats['holdout' if game in holdout else 'train']
-            if any(v is None for v, _ in verdicts):
-                part['undecidable'] += 1
-            elif all(v == actual for v, actual in verdicts):
-                part['agree'] += 1
+            if from_text is not None:
+                stats['text'][_judge(play_requirements(sorted(from_text), source_type), targets)] += 1
+            without_game = [code for code, seen in code_games.items() if seen - {game}]
+            in_sample = _judge(play_requirements(mined, source_type), targets)
+            logo = _judge(play_requirements(without_game, source_type), targets)
+            stats['in_sample'][in_sample] += 1
+            stats['logo'][logo] += 1
+            if in_sample == logo == 'agree':
                 games.add(game)
-            else:
-                part['disagree'] += 1
         unsupported = sorted({code for code, _ in mined if code not in SUPPORTED_REQUIREMENTS})
         entry = {'requirements': [list(r) for r in mined], 'source_types': sorted({r[1] for r in rows}),
-                 'games': len(games), 'train': dict(stats['train']), 'holdout': dict(stats['holdout']),
-                 'disagree': stats['train']['disagree'], 'holdout_disagree': stats['holdout']['disagree'],
+                 'games': len(games), 'in_sample': dict(stats['in_sample']), 'logo': dict(stats['logo']),
+                 'disagree': stats['in_sample']['disagree'], 'logo_disagree': stats['logo']['disagree'],
+                 'text_requirements': None if from_text is None else [list(r) for r in sorted(from_text)],
+                 'text': dict(stats['text']), 'text_disagree': stats['text']['disagree'],
                  'unsupported': unsupported}
-        entry['admitted'] = (not unsupported and not entry['disagree'] and not entry['holdout_disagree']
-                             and stats['holdout']['agree'] > 0 and len(games) >= MIN_REQUIREMENT_GAMES)
+        entry['admitted'] = (not unsupported and not entry['disagree'] and not entry['logo_disagree']
+                             and len(games) >= MIN_REQUIREMENT_GAMES)
         table[card] = entry
     return table
 
@@ -225,17 +249,20 @@ def _requirement_counts(table):
     counts = Counter({'targets:cards': len(table),
                       'targets:cards_admitted': sum(e['admitted'] for e in table.values())})
     for entry in table.values():
+        if entry['text_requirements'] is not None:
+            counts['targets:text:cards'] += 1
+            counts['targets:text:cards_contradicted'] += bool(entry['text_disagree'])
+            for verdict, n in entry['text'].items():
+                counts[f'targets:text:options:{verdict}'] += n
         status = 'admitted' if entry['admitted'] else 'rejected'
-        for part in ('train', 'holdout'):
+        for part in ('in_sample', 'logo'):
             for verdict, n in entry[part].items():
                 counts[f'targets:options:{status}:{part}:{verdict}'] += n
         if entry['admitted']:
             continue
-        if not entry['train']:      # first seen on the holdout: nothing was mined for it
-            counts['targets:cards_rejected:holdout_only'] += 1
-        elif entry['unsupported']:
+        if entry['unsupported']:
             counts['targets:cards_rejected:unsupported_code'] += 1
-        elif entry['disagree'] or entry['holdout_disagree']:
+        elif entry['disagree'] or entry['logo_disagree']:
             counts['targets:cards_rejected:disagreement'] += 1
         else:
             counts['targets:cards_rejected:too_little_evidence'] += 1
@@ -293,7 +320,6 @@ def calibrate(directory: Path, requirements_output: Path | None = None):
     counts = Counter()
     db = CardDatabase(auto_load=True)
     paths = sorted(directory.glob('*.hdtreplay'))
-    holdout = holdout_games([p.name for p in paths])
     plays = []
     for path in paths:
         try:
@@ -306,6 +332,7 @@ def calibrate(directory: Path, requirements_output: Path | None = None):
                 turn = {'start': None, 'packet': None, 'timeouts': {}, 'current': None}
                 tracker = GameStateTracker(card_db=db)
                 attacks = None
+                bare, bare_seen = set(), Counter()   # bare entities of the open packet; observations awaiting a reveal
                 for event in parse_power_log_lines(_iter_decoded_log_lines(log)):
                     data = event.data
                     # Attack legality is judged on the state the packet was printed against.
@@ -313,6 +340,7 @@ def calibrate(directory: Path, requirements_output: Path | None = None):
                         _score_targets(attacks, tracker, counts, plays, path.name)
                         attacks = None
                     tracker.process_event(event)
+                    _bare_board(event, tracker, bare, bare_seen, counts, db)
                     if event.event_type == 'OPTIONS_START':
                         attacks = []
                     elif event.event_type == 'OPTION' and attacks is not None:
@@ -374,12 +402,12 @@ def calibrate(directory: Path, requirements_output: Path | None = None):
                 if pending is not None:
                     _score(pending, counts, db)
                 _close_packet(packet, counts)
+                counts['hidden_board:never_revealed'] += sum(bare_seen.values())
                 counts['games_read'] += 1
         except (OSError, KeyError, zipfile.BadZipFile, UnicodeError):
             counts['games_failed'] += 1
-    table = mine_requirements(plays, holdout)
+    table = mine_requirements(plays, lambda card: card_text_requirements(db, card))
     counts.update(_requirement_counts(table))
-    counts['targets:holdout_games'] = len(holdout)
     if requirements_output is not None:
         raw = (json.dumps(table, indent=1, sort_keys=True, ensure_ascii=False) + '\n').encode('utf-8')
         requirements_output.write_bytes(raw)

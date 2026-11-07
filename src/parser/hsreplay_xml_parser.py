@@ -123,15 +123,15 @@ STATE_MAP: Dict[int, str] = {
     8: "CONCEDED",
 }
 
-# Zone mapping (HearthSim ZONE enum)
+# Zone mapping (HearthDb.Enums.Zone, HDT 1.59.8)
 ZONE_MAP: Dict[int, str] = {
     1: "PLAY",
     2: "DECK",
     3: "HAND",
     4: "GRAVEYARD",
-    5: "SECRET",
+    5: "REMOVEDFROMGAME",
     6: "SETASIDE",
-    7: "REMOVEDFROMGAME",
+    7: "SECRET",
 }
 
 

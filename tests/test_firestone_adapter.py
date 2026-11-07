@@ -13,13 +13,14 @@ import pytest
 
 from src.parser.firestone_adapter import (
     _main_action_ts, _main_end_ts, _play_kind, _process_node, _selection_gate, attack_target_legal,
-    audit_candidates, end_turn_timer, infer_action, play_requirements, play_target_legal, require_calibration,
-    require_target_requirements, requirement_holds, select_option, target_features, xml_items,
+    audit_candidates, cost_known, end_turn_timer, infer_action, play_requirements, play_target_legal, require_calibration,
+    require_target_requirements, requirement_holds, select_option, target_features, target_rule, text_requirements,
+    xml_items,
 )
-from src.parser.firestone_calibrate import _turn_step, holdout_games, mine_requirements
+from src.parser.firestone_calibrate import _bare_board, _turn_step, mine_requirements
 from src.parser.hsreplay_xml_parser import parse_hsreplay_xml_events
 from src.parser.log_parser import PowerEvent
-from src.parser.state_tracker import Entity
+from src.parser.state_tracker import Entity, GameStateTracker, PlayerState
 
 
 def _xml(xml: str) -> ET.Element:
@@ -36,6 +37,9 @@ def _play(entity=30, target=None, zone_position=0):
 
 END_AND_SPELL = ('<Options id="1"><Option index="0" type="2" entity="0" error="-1" />'
                  '<Option index="1" type="3" entity="30" error="-1" /></Options>')
+# CardDefs costs for the fake card database of tracker fixtures.
+CARD_COSTS = {'SPELL': 1, 'COIN': 0, 'HP0': 0, 'HP2': 2, 'HERO': 0}
+DB = SimpleNamespace(get_by_id=lambda cid: SimpleNamespace(cost=CARD_COSTS[cid]) if cid in CARD_COSTS else None)
 
 
 # --- infer_action: what follows an Options packet ---
@@ -368,43 +372,117 @@ def test_targeted_play_gate_uses_mined_requirements(target, requirements, expect
     assert _selection_gate(_xml(SPELL_OPTIONS), items, _spell_tracker(), False, 1, requirements=requirements) == (None, expected)
 
 
-def test_holdout_is_the_latest_games_by_name_stamp():
-    names = ['a 2359-311225.hdtreplay', 'b 0001-010126.hdtreplay', 'c 1200-150726.hdtreplay',
-             'd 0900-181026.hdtreplay', 'e 0800-181026.hdtreplay', 'unstamped.hdtreplay']
-    assert holdout_games(names, 0.4) == {'d 0900-181026.hdtreplay', 'e 0800-181026.hdtreplay'}
-
-
-def test_mining_admits_only_cards_without_disagreement():
+def test_mining_admits_only_cards_without_leave_one_game_out_disagreement():
     own, enemy, hero = _ent(43, CONTROLLER=1), _ent(42), _ent(64, 'HERO', CARDTYPE=3)
     f = {e.entity_id: _features(e) for e in (own, enemy, hero)}
     plays = []
-    for game in ('g1', 'g2', 'g3', 'g4'):
+    for game in ('g1', 'g2', 'g3'):
         plays.append(('X', 5, game, [('REQ_ENEMY_TARGET', '0', f[43]), ('NONE', '0', f[42])]))
         plays.append(('Y', 5, game, [('REQ_ENEMY_TARGET', '0', f[43]), ('NONE', '0', f[42])]))
         plays.append(('Z', 5, game, [('REQ_TARGET_WITH_RACE', '24', f[43]), ('NONE', '0', f[42])]))
-    plays.append(('X', 5, 'g4', [('NONE', '0', f[64])]))
-    plays.append(('Y', 5, 'g4', [('REQ_MINION_TARGET', '0', f[64])]))   # a requirement first seen on the holdout
-    table = mine_requirements(plays, holdout={'g4'})
+    plays.append(('X', 5, 'g3', [('NONE', '0', f[64])]))
+    plays.append(('Y', 5, 'g3', [('REQ_MINION_TARGET', '0', f[64])]))   # a requirement seen in one game only
+    table = mine_requirements(plays)
     assert table['X']['requirements'] == [['REQ_ENEMY_TARGET', '0']] and table['X']['admitted']
-    assert table['X']['games'] == 4 and table['X']['holdout'] == {'agree': 2}
-    assert table['Y']['holdout_disagree'] == 1 and not table['Y']['admitted']
+    assert table['X']['games'] == 3 and table['X']['logo'] == {'agree': 4} and table['X']['in_sample'] == {'agree': 4}
+    # In-sample the mined set explains every error; judged without its own game, g3 disagrees.
+    assert table['Y']['in_sample'] == {'agree': 4} and table['Y']['logo_disagree'] == 1 and not table['Y']['admitted']
     assert table['Z']['unsupported'] == ['REQ_TARGET_WITH_RACE'] and not table['Z']['admitted']
-    assert not mine_requirements(plays, holdout=set())['X']['admitted']           # no holdout evidence
+    assert not mine_requirements([p for p in plays if p[2] != 'g3'])['X']['admitted']   # fewer than 3 games
 
 
 def test_requirement_table_must_match_calibration(tmp_path):
-    entry = {'admitted': True, 'disagree': 0, 'holdout_disagree': 0, 'unsupported': [], 'games': 3,
-             'holdout': {'agree': 1}, 'requirements': [], 'source_types': [5]}
+    entry = {'admitted': True, 'disagree': 0, 'logo_disagree': 0, 'unsupported': [], 'games': 3,
+             'in_sample': {'agree': 3}, 'logo': {'agree': 3}, 'requirements': [], 'source_types': [5],
+             'text_requirements': None, 'text': {}, 'text_disagree': 0}
     path = tmp_path / 'req.json'
     path.write_text(json.dumps({'X': entry}), encoding='utf-8')
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
     assert require_target_requirements(path, sha)['X']['admitted']
     with pytest.raises(RuntimeError):
         require_target_requirements(path, '0' * 64)
-    for bad in ({'disagree': 1}, {'holdout_disagree': 1}, {'games': 2}, {'holdout': {}}, {'unsupported': ['REQ_X']}):
+    for bad in ({'disagree': 1}, {'logo_disagree': 1}, {'games': 2}, {'unsupported': ['REQ_X']}):
         path.write_text(json.dumps({'X': {**entry, **bad}}), encoding='utf-8')
         with pytest.raises(RuntimeError):
             require_target_requirements(path, hashlib.sha256(path.read_bytes()).hexdigest())
+    # A table built before the card-text check cannot say which cards contradict their text.
+    path.write_text(json.dumps({'X': {k: v for k, v in entry.items() if k != 'text_disagree'}}), encoding='utf-8')
+    with pytest.raises(RuntimeError):
+        require_target_requirements(path, hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+# --- targeted plays: requirements from card text ---
+
+M, H, F, E = 'REQ_MINION_TARGET', 'REQ_HERO_OR_MINION_TARGET', 'REQ_FRIENDLY_TARGET', 'REQ_ENEMY_TARGET'
+
+
+@pytest.mark.parametrize('text,expected', [
+    ('Deal 3 damage to a minion. If it dies, draw a card.', {M}),
+    ('Lifesteal Deal 3 damage to a minion.', {M}),
+    ('Hero Power Deal 1 damage.', {H}),
+    ('Restore #8 Health. Discover a spell.', {H}),
+    ('Deal 2 damage. Deal 1 damage to a random enemy minion.', {H}),     # the random one is not chosen
+    ('Battlecry: Give a friendly minion Windfury.', {M, F}),
+    ('Silence an enemy minion. Outcast: Draw a card.', {M, E}),
+    ('Battlecry: Freeze an enemy.', {E, H}),
+    ('Deal 3 damage to a character and Freeze it.', {H}),
+    ('Deal 2 damage to an undamaged minion.', {M, 'REQ_UNDAMAGED_TARGET'}),
+    ('Give a damaged minion +3 Attack.', {M, 'REQ_DAMAGED_TARGET'}),
+    ('Destroy a minion with 7 or more Attack.', {M, 'REQ_TARGET_MIN_ATTACK'}),
+    # Abstain: requirements the rule cannot express, or an object that is not the chosen target.
+    ('Give a friendly Mech +2 Attack and Rush.', None),
+    ('Destroy a Legendary minion.', None),
+    ('Destroy a non-Legendary minion, then return it to life.', None),
+    ('Destroy a minion with 3 or less Attack.', None),
+    ('Battlecry: Choose a card in your hand to discard.', None),
+    ('Draw a minion. Give it +1/+1.', None),
+    ('Summon two random 4-Cost minions.', None),
+    ('Gain 1 Mana Crystal this turn only.', None),
+    ('{0} {1}', None),
+    ('', None),
+])
+def test_text_requirements_read_the_chosen_object(text, expected):
+    got = text_requirements(text)
+    assert (None if got is None else {code for code, _ in got}) == expected
+    if expected and 'REQ_TARGET_MIN_ATTACK' in expected:
+        assert ('REQ_TARGET_MIN_ATTACK', '7') in got
+
+
+def _text_db(text):
+    return SimpleNamespace(get_by_id=lambda card_id: SimpleNamespace(text_en=text) if card_id == 'SPELL' else None)
+
+
+def test_target_rule_prefers_card_text_unless_hdt_contradicts_it():
+    source = _ent(30, 'SPELL', CARDTYPE=5, ZONE='HAND', CONTROLLER=1)
+    mined = {**ENEMY_ONLY['SPELL'], 'text_disagree': 0}
+    reqs, kind = target_rule(None, source, _text_db('Deal 2 damage to a minion.'))   # card absent from HDT
+    assert kind == 'text' and ('REQ_MINION_TARGET', '') in reqs
+    assert target_rule(mined, source, _text_db('Deal 2 damage to a minion.'))[1] == 'text'
+    reqs, kind = target_rule({**mined, 'text_disagree': 1}, source, _text_db('Deal 2 damage to a minion.'))
+    assert kind == 'mined' and ('REQ_ENEMY_TARGET', '0') in reqs
+    assert target_rule({**mined, 'text_disagree': 1, 'admitted': False}, source, _text_db('Deal 2.')) is None
+    assert target_rule(None, source, _text_db('Destroy a Legendary minion.')) is None      # rule abstains
+
+
+def test_targeted_play_gate_judges_targets_by_card_text():
+    tracker = _spell_tracker()
+    tracker.card_db = _text_db('Silence an enemy minion.')
+    for target, expected in ((42, 'hero_state_unverified'), (43, 'selection_illegal_by_rule')):
+        items = _items(f'<TagChange entity="30" tag="267" value="{target}" />', '<Block type="7" entity="30" />')
+        assert _selection_gate(_xml(SPELL_OPTIONS), items, tracker, False, 1) == (None, expected)
+
+
+def test_mining_records_card_text_contradictions():
+    own, enemy = _ent(43, CONTROLLER=1), _ent(42)
+    f = {e.entity_id: _features(e) for e in (own, enemy)}
+    plays = [('X', 5, 'g1', [('REQ_FRIENDLY_TARGET', '0', f[42]), ('NONE', '0', f[43])]),
+             ('Y', 5, 'g1', [('NONE', '0', f[42]), ('NONE', '0', f[43])])]
+    text = {'X': frozenset({('REQ_FRIENDLY_TARGET', ''), ('REQ_MINION_TARGET', '')}),
+            'Y': frozenset({('REQ_FRIENDLY_TARGET', ''), ('REQ_MINION_TARGET', '')})}
+    table = mine_requirements(plays, text.get)
+    assert table['X']['text'] == {'agree': 1} and table['X']['text_disagree'] == 0
+    assert table['Y']['text'] == {'disagree': 1} and table['Y']['text_disagree'] == 1   # enemy target was legal
+    assert mine_requirements(plays)['X']['text_requirements'] is None
 
 
 # --- hidden entities and transforms ---
@@ -424,7 +502,7 @@ def _board_tracker(hidden_card_type):
     player = Entity(entity_id=2, tags={'CURRENT_PLAYER': 1, 'RESOURCES': 5})
     spell = Entity(entity_id=30, card_id='SPELL', tags={'ZONE': 'HAND', 'CONTROLLER': 1, 'CARDTYPE': 5, 'COST': 1})
     hidden = Entity(entity_id=40, card_id='OLD', tags={'ZONE': 'PLAY', 'CONTROLLER': 2, 'CARDTYPE': hidden_card_type})
-    tracker = SimpleNamespace(current_turn=3, active_player_id=1,
+    tracker = SimpleNamespace(current_turn=3, active_player_id=1, card_db=DB,
                               players={1: SimpleNamespace(entity_id=2, player_id=1, hero_entity_id=None)},
                               entities={2: player, 30: spell, 40: hidden})
     assert not _process_node(_xml('<HideEntity entity="40" zone="1"/>'), tracker, {})
@@ -442,6 +520,94 @@ def test_hidden_board_enchantment_does_not_block_decision():
     # Passes the hidden-entity check and stops at the next (hero) check of this minimal tracker.
     result = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), _board_tracker(6), False, 1)
     assert result == (None, 'hero_state_unverified')
+
+
+def _bare_tracker(**extra):
+    tracker = _board_tracker(6)
+    tracker.entities[41] = Entity(entity_id=41, tags={'ZONE': 'PLAY', 'CONTROLLER': 2, '53': 41, **extra})
+    return tracker
+
+
+def test_bare_board_entity_does_not_block_decision():
+    # Created with only zone, controller and id (an enchantment on a hidden card): passes the hidden-entity check.
+    result = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), _bare_tracker(), False, 1)
+    assert result == (None, 'hero_state_unverified')
+
+
+def test_board_entity_with_more_than_bare_tags_still_blocks():
+    result = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), _bare_tracker(ATK=2), False, 1)
+    assert result == (None, 'hidden_board_entity')
+
+
+# --- untagged zero cost ---
+
+def test_untagged_cost_is_known_only_for_zero_cost_cards():
+    # Firestone XML, like Power.log, omits zero-valued tags: COST is absent on a card that costs 0.
+    def hand(card, **tags):
+        return Entity(entity_id=50, card_id=card, tags={'ZONE': 'HAND', 'CONTROLLER': 1, **tags})
+    assert cost_known(hand('SPELL', COST=3), DB)
+    assert cost_known(hand('COIN'), DB)
+    assert not cost_known(hand('SPELL'), DB)     # nonzero CardDefs cost without a tag stays unverified
+    assert not cost_known(hand('UNKNOWN'), DB)
+    assert not cost_known(hand(''), DB)
+
+
+def _cost_tracker(*hand):
+    tracker = _board_tracker(6)
+    for e in hand:
+        tracker.entities[e.entity_id] = e
+    return tracker
+
+
+@pytest.mark.parametrize('card,expected', [('COIN', 'hero_state_unverified'), ('SPELL', 'hand_visibility_or_cost_unverified')])
+def test_hand_gate_accepts_untagged_zero_cost_card(card, expected):
+    coin = Entity(entity_id=50, card_id=card, tags={'ZONE': 'HAND', 'CONTROLLER': 1, 'CARDTYPE': 5})
+    result = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), _cost_tracker(coin), False, 1)
+    assert result == (None, expected)
+
+
+def test_played_untagged_zero_cost_card_passes_cost_check():
+    tracker = _cost_tracker()
+    tracker.entities[30] = Entity(entity_id=30, card_id='COIN', tags={'ZONE': 'HAND', 'CONTROLLER': 1, 'CARDTYPE': 5})
+    result = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), tracker, False, 1)
+    assert result == (None, 'hero_state_unverified')
+
+
+@pytest.mark.parametrize('power,expected', [('HP0', ''), ('HP2', 'hero_power_unverified')])
+def test_hero_power_gate_accepts_untagged_zero_cost_power(power, expected):
+    tracker = _cost_tracker()
+    tracker.players[1].hero_entity_id = 60
+    tracker.entities[60] = Entity(entity_id=60, card_id='HERO', tags={'ZONE': 'PLAY', 'CONTROLLER': 1, 'CARDTYPE': 3, 'HEALTH': 30})
+    tracker.entities[61] = Entity(entity_id=61, card_id=power, tags={'ZONE': 'PLAY', 'CONTROLLER': 1, 'CARDTYPE': 10})
+    selection, reason = _selection_gate(_xml(END_AND_SPELL), _items('<Block type="7" entity="30" />'), tracker, False, 1)
+    assert reason == expected
+
+
+def test_snapshot_hero_power_cost_falls_back_to_carddefs():
+    tracker = GameStateTracker(card_db=DB)
+    tracker.players[1] = PlayerState(player_id=1, entity_id=2, hero_power_entity_id=61)
+    tracker.entities[61] = Entity(entity_id=61, card_id='HP0', tags={'ZONE': 'PLAY', 'CONTROLLER': 1, 'CARDTYPE': 10})
+    assert tracker.take_turn_snapshot().hero_power['cost'] == 0
+    tracker.entities[61].tags['COST'] = 3
+    assert tracker.take_turn_snapshot().hero_power['cost'] == 3
+
+
+def test_xml_zone_numbers_follow_hearthdb():
+    game = _xml('<Game><TagChange entity="9" tag="49" value="5"/><TagChange entity="9" tag="49" value="7"/></Game>')
+    assert [e.data['value'] for e in parse_hsreplay_xml_events(game, {})] == ['REMOVEDFROMGAME', 'SECRET']
+
+
+def test_calibration_counts_bare_board_entities_and_their_reveals():
+    tracker = SimpleNamespace(players={1: SimpleNamespace(entity_id=2)},
+                              entities={2: Entity(entity_id=2, tags={'ZONE': 'PLAY'}),
+                                        41: Entity(entity_id=41, tags={'ZONE': 'PLAY', 'CONTROLLER': 2, 'ENTITY_ID': 41})})
+    db = SimpleNamespace(get_by_id=lambda cid: SimpleNamespace(card_type=SimpleNamespace(name='ENCHANTMENT')))
+    bare, seen, counts = set(), Counter(), Counter()
+    for event in (PowerEvent('OPTIONS_START', {}), PowerEvent('OPTION_TARGET', {'entity': {'id': 41}}),
+                  PowerEvent('OPTIONS_START', {}), PowerEvent('SHOW_ENTITY', {'entity': {'id': 41}, 'card_id': 'X_e'})):
+        _bare_board(event, tracker, bare, seen, counts, db)
+    assert counts == {'hidden_board:observations': 2, 'hidden_board:option_ref': 1, 'hidden_board:revealed:ENCHANTMENT': 2}
+    assert not seen
 
 
 def test_change_entity_is_replayed_as_transform():
@@ -463,7 +629,8 @@ def test_build_refuses_without_calibration_evidence(tmp_path):
             'infer:untargeted:PLAY:match': 5, 'infer:untargeted:PLAY_positioned:match': 5,
             'end_turn_timer:send_end_turn:before': 5, 'end_turn_timer:no_send:after': 2,
             'attack:options:agree': 5, 'attack:target:NONE:agree': 5, 'infer:targeted:ATTACK:match': 5,
-            'infer:targeted:PLAY_target:match': 5, 'infer:targeted:PLAY_positioned_target:match': 5}
+            'infer:targeted:PLAY_target:match': 5, 'infer:targeted:PLAY_positioned_target:match': 5,
+            'hidden_board:revealed:ENCHANTMENT': 5, 'targets:text:options:agree': 5}
     path.write_text(json.dumps(good), encoding='utf-8')
     assert require_calibration(path)['power_none'] == 10
     for bad in ({'infer:untargeted:PLAY_positioned:mismatch': 1},
@@ -474,7 +641,11 @@ def test_build_refuses_without_calibration_evidence(tmp_path):
                 {'attack:target:REQ_TARGET_TAUNTER:disagree': 1},
                 {'infer:targeted:ATTACK:mismatch': 1},
                 {'infer:targeted:PLAY_target:mismatch': 1},
-                {'infer:targeted:PLAY_positioned_target:match': 0}):
+                {'infer:targeted:PLAY_positioned_target:match': 0},
+                {'hidden_board:revealed:MINION': 1},           # a bare board entity was a real card
+                {'hidden_board:option_ref': 1},
+                {'hidden_board:revealed:ENCHANTMENT': 0},
+                {'targets:text:options:agree': 0}):          # card-text rule never checked on HDT
         path.write_text(json.dumps({**good, **bad}), encoding='utf-8')
         with pytest.raises(RuntimeError):
             require_calibration(path)

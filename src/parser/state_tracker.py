@@ -1079,11 +1079,13 @@ class GameStateTracker:
 
         # Hero power availability: entity exists, not exhausted, and 2 mana free is checked by caller
         f_hp_ent = self.entities.get(f_player.hero_power_entity_id or 0)
+        # Untagged COST: CardDefs cost, as for hand cards (logs omit zero-valued tags); 2 if the card is unknown.
+        hp_info = self.card_db.get_by_id(f_hp_ent.card_id) if f_hp_ent and f_hp_ent.card_id else None
         hero_power_info = {
             "entity_id": f_player.hero_power_entity_id or 0,
             "card_id": f_hp_ent.card_id if f_hp_ent else "",
             "name": f_hp_ent.name if f_hp_ent else "",
-            "cost": max(0, f_hp_ent.cost) if f_hp_ent and f_hp_ent.cost >= 0 else 2,
+            "cost": f_hp_ent.cost if f_hp_ent and f_hp_ent.cost >= 0 else hp_info.cost if hp_info else 2,
             "exhausted": bool(f_hp_ent.is_exhausted) if f_hp_ent else True,
         }
 

@@ -4,7 +4,8 @@ Firestone's converter maps NONE and INVALID to -1 and drops target errors.
 HDT calibration (firestone_calibrate) measures where INVALID really occurs;
 POWER options with -1 are admitted as legal only while that calibration shows
 zero POWER INVALID. Attack targets are recomputed from state (attack_target_legal,
-calibrated on HDT target errors); packets with any other targeted option stay quarantined.
+calibrated on HDT target errors); targeted plays get requirements from the card text or from
+HDT-mined card entries (target_rule); packets with any other targeted option stay quarantined.
 END_TURN counts only when the turn ended before the player's TIMEOUT.
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
@@ -335,6 +337,102 @@ def play_target_legal(requirements, f):
     return None if None in verdicts else True
 
 
+# Card text -> requirements (stage 3f). Phrases whose requirement this rule cannot express, or whose
+# object is not the chosen target, make it abstain.
+_TEXT_ABSTAIN = re.compile(
+    r"in (your|both players') hands?|card in your|from your deck|or less attack|non-legendary|legendary minion"
+    r"|with taunt|deathrattle|bonus effect|\b(mech|demon|beast|murloc|dragon|undead|pirate|elemental|naga|totem"
+    r"|draenei|quilboar)s?\b|choose a different|another minion|other minion|adjacent|its owner|swap"
+    r"|copy of a|\b(draw|discover|summon|recruit|get) (an?|two|three) (random )?(friendly |enemy )?(minion|character)"
+    r"|\{\d\}")
+_TEXT_KEYWORDS = re.compile(r"^(?:(?:hero power|lifesteal|tradeable|shattered|forged|infused|taunt|rush|prepare)[.,]? )+")
+# Damage or healing with no object: any character.
+_TEXT_BARE = re.compile(r"^(?:[a-z ,]*?: )?(?:deal \d+ damage|restore \d+ health|deal damage)[.,]")
+# The first chosen object; "a random ..." is not chosen.
+_TEXT_OBJECT = re.compile(r"(?<!random )\b(?:an?) (friendly |enemy )?(damaged |undamaged )?(minion|character|enemy)\b")
+_TEXT_MIN_ATTACK = re.compile(r"minion with (\d+) or more attack")
+
+
+def text_requirements(text):
+    """Requirements of a targeted play read from its English card text; None when the rule abstains.
+
+    HDT (2026-11-07): wherever it applies, the mined requirements are a subset of these and every
+    target error agrees except two cards with known in-sample state disagreements.
+    """
+    t = re.sub(r'\s+', ' ', (text or '').replace('#', '')).strip().lower()
+    if not t or _TEXT_ABSTAIN.search(t):
+        return None
+    body = _TEXT_KEYWORDS.sub('', t)
+    found = _TEXT_OBJECT.search(body)
+    bare = _TEXT_BARE.match(body)
+    if bare and (found is None or found.start() > bare.end()):
+        return frozenset({('REQ_HERO_OR_MINION_TARGET', '')})
+    if found is None:
+        return None
+    side, damage, noun = (found.group(1) or '').strip(), (found.group(2) or '').strip(), found.group(3)
+    if noun == 'enemy':
+        if side:
+            return None
+        requirements = {('REQ_ENEMY_TARGET', ''), ('REQ_HERO_OR_MINION_TARGET', '')}
+    else:
+        requirements = {('REQ_MINION_TARGET', '') if noun == 'minion' else ('REQ_HERO_OR_MINION_TARGET', '')}
+        if side:
+            requirements.add(('REQ_FRIENDLY_TARGET', '') if side == 'friendly' else ('REQ_ENEMY_TARGET', ''))
+    if damage:
+        requirements.add(('REQ_DAMAGED_TARGET', '') if damage == 'damaged' else ('REQ_UNDAMAGED_TARGET', ''))
+    min_attack = _TEXT_MIN_ATTACK.search(body)
+    if min_attack:
+        requirements.add(('REQ_TARGET_MIN_ATTACK', min_attack.group(1)))
+    return frozenset(requirements)
+
+
+def card_text_requirements(card_db, card_id):
+    card = card_db.get_by_id(card_id) if card_db is not None and card_id else None
+    return text_requirements(getattr(card, 'text_en', '')) if card is not None else None
+
+
+def target_rule(entry, source, card_db):
+    """(requirements, 'text' | 'mined') for a targeted play's source, or None while unverified.
+
+    Card text first, unless the card's HDT target errors contradict it; otherwise an admitted mined entry.
+    """
+    from_text = card_text_requirements(card_db, source.card_id)
+    if from_text is not None and not (entry and entry['text_disagree']):
+        return play_requirements(sorted(from_text), source.card_type), 'text'
+    if entry and entry['admitted'] and source.card_type in entry['source_types']:
+        return play_requirements([tuple(r) for r in entry['requirements']], source.card_type), 'mined'
+    return None
+
+
+# Tags of an entity the server created without telling the viewer its card (ENTITY_ID is tag 53).
+BARE_ENTITY_TAGS = {'ZONE', 'CONTROLLER', 'ENTITY_ID', '53'}
+
+
+def is_bare_board_entity(entity):
+    """In play with no card and no tag beyond zone, controller and id, e.g. an enchantment on a hidden card.
+
+    HDT calibration (hidden_board:*) shows every such entity later revealed is an enchantment and none
+    is ever an option source or target.
+    """
+    return entity.zone == 'PLAY' and not entity.card_id and set(entity.tags) <= BARE_ENTITY_TAGS
+
+
+def cost_known(entity, card_db):
+    """The live cost is known: a COST tag, or none on a card whose CardDefs cost is 0.
+
+    Firestone XML, like Power.log, omits zero-valued tags. Over all 1,758 Firestone games (2026-11-07)
+    a revealed card with CardDefs cost 0 had no COST tag 89,598 times and a nonzero live cost was
+    always tagged (275 reveals); 2,857 of 2,858 plays of such untagged cards spent no mana (the other,
+    OG_114, spends mana by its effect). Untagged cards with a nonzero CardDefs cost stay unverified.
+    """
+    if not entity.card_id:
+        return False
+    if 'COST' in entity.tags:
+        return True
+    card = card_db.get_by_id(entity.card_id)
+    return card is not None and card.cost == 0
+
+
 def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_clock=(None, None), requirements=None):
     if tainted:
         return None, 'unsupported_prior_entity_event'
@@ -376,14 +474,15 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_
     for ent in tracker.entities.values():
         # Hidden enchantments are harmless (their effects live in the host's tags);
         # opponent secrets are hidden by design and only counted.
-        if ent.zone not in ('PLAY', 'SECRET') or ent.card_id or ent.entity_id in player_ids or ent.card_type == 6:
+        if (ent.zone not in ('PLAY', 'SECRET') or ent.card_id or ent.entity_id in player_ids or ent.card_type == 6
+                or is_bare_board_entity(ent)):
             continue
         if ent.zone == 'SECRET' and ent.controller != tracker.active_player_id:
             continue
         return None, 'hidden_board_entity'
     # Firestone lost the target errors. Attacks get them back from the calibrated attack rule,
     # targeted plays from the card's HDT-mined requirements (admitted cards only).
-    legal_targets = {}
+    legal_targets, target_rules = {}, {}
     for option in possible:
         targets = [int(t.get('entity')) for t in option.findall('Target')]
         if not targets:
@@ -394,11 +493,13 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_
             if None in verdicts.values():
                 return None, 'attack_target_undecidable'
         else:
-            entry = (requirements or {}).get(source.card_id) if source is not None and source.card_id else None
-            if not entry or not entry['admitted'] or source.card_type not in entry['source_types']:
+            rule = None
+            if source is not None and source.card_id:
+                rule = target_rule((requirements or {}).get(source.card_id), source, getattr(tracker, 'card_db', None))
+            if rule is None:
                 return None, 'target_requirements_unverified'
-            mined = play_requirements([tuple(r) for r in entry['requirements']], source.card_type)
-            verdicts = {t: play_target_legal(mined, target_features(tracker.entities, tracker.active_player_id,
+            play_reqs, target_rules[int(option.get('index'))] = rule
+            verdicts = {t: play_target_legal(play_reqs, target_features(tracker.entities, tracker.active_player_id,
                                                                     tracker.entities.get(t))) for t in targets}
             if None in verdicts.values():
                 return None, 'play_target_undecidable'
@@ -412,7 +513,7 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_
         positioned, admitted = _play_kind(actor)
         if not admitted:
             return None, 'action_type_unverified'
-        if not actor.card_id or 'COST' not in actor.tags:
+        if not cost_known(actor, tracker.card_db):
             return None, 'card_or_dynamic_cost_unverified'
     elif action['kind'] == 'ATTACK':
         if not is_attacker(tracker.entities.get(action['entity'])):
@@ -426,8 +527,9 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_
     if action.get('target') is not None and not legal_targets.get(selection['option_id'], {}).get(action['target']):
         return None, 'selection_illegal_by_rule'
     selection['legal_targets'] = legal_targets
+    selection['target_rules'] = target_rules
     for ent in tracker.entities.values():
-        if ent.controller == tracker.active_player_id and ent.zone == 'HAND' and (not ent.card_id or 'COST' not in ent.tags):
+        if ent.controller == tracker.active_player_id and ent.zone == 'HAND' and not cost_known(ent, tracker.card_db):
             return None, 'hand_visibility_or_cost_unverified'
     for player in tracker.players.values():
         hero = tracker.entities.get(player.hero_entity_id or 0)
@@ -435,7 +537,7 @@ def _selection_gate(options, items, tracker, tainted, main_player_id=None, turn_
             return None, 'hero_state_unverified'
         powers = [e for e in tracker.entities.values()
                   if e.controller == player.player_id and e.zone == 'PLAY' and e.card_type == 10]
-        if len(powers) != 1 or not powers[0].card_id or 'COST' not in powers[0].tags:
+        if len(powers) != 1 or not cost_known(powers[0], tracker.card_db):
             return None, 'hero_power_unverified'
         player.hero_power_entity_id = powers[0].entity_id
     if timer:
@@ -567,7 +669,10 @@ def adapt(path, card_db, requirements=None):
                                 candidate['legality'] = (
                                     'firestone_end_turn' if candidate['type'] == 'END_TURN'
                                     else 'firestone_minus1_attack_rule_hdt_calibrated' if candidate['type'] == 'ATTACK'
-                                    else 'firestone_minus1_card_requirements_hdt_mined' if candidate['target_id'] is not None
+                                    else ('firestone_minus1_card_text_requirements_hdt_checked'
+                                          if selection['target_rules'][candidate['option_id']] == 'text'
+                                          else 'firestone_minus1_card_requirements_hdt_mined')
+                                    if candidate['target_id'] is not None
                                     else 'firestone_minus1_hdt_calibrated')
                             record.update({'turn_number': decision.snapshot.turn_number,
                                            'state': _state_dict(decision), 'candidates': candidates,
@@ -693,10 +798,21 @@ def require_calibration(path):
             for label in ('PLAY_target', 'PLAY_positioned_target')}
     if any(not match or mismatch for match, mismatch in play.values()):
         raise RuntimeError(f'HDT calibration does not support targeted-play inference: {play}')
+    # Bare board entities (is_bare_board_entity) are skipped by the hidden-entity check: in HDT every
+    # revealed one must be an enchantment, and none may be an option source or target.
+    hidden = {k.removeprefix('hidden_board:'): v for k, v in counts.items() if k.startswith('hidden_board:')}
+    # Card-text requirements: the rule must be checked on HDT cards; contradicted cards are excluded per card.
+    text = {k.removeprefix('targets:text:'): v for k, v in counts.items() if k.startswith('targets:text:')}
+    if not text.get('options:agree'):
+        raise RuntimeError(f'HDT calibration does not check the card-text requirement rule: {text}')
+    if (not hidden.get('revealed:ENCHANTMENT') or hidden.get('option_ref')
+            or any(k.startswith('revealed:') and k != 'revealed:ENCHANTMENT' for k in hidden)):
+        raise RuntimeError(f'HDT calibration does not support skipping bare board entities: {hidden}')
     return {'games_read': counts.get('games_read'), 'power_none': none, 'power_invalid': invalid,
             'end_turn_invalid': counts.get('error:option:END_TURN:INVALID', 0),
             'untargeted_inference_match_mismatch': inference, 'end_turn_timer': timer, 'attack': attack,
-            'targeted_play_inference_match_mismatch': play,
+            'targeted_play_inference_match_mismatch': play, 'bare_board_entities': hidden,
+            'card_text_requirements': text,
             'target_requirements_sha256': counts.get('targets:requirements_sha256'),
             'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest()}
 
@@ -707,16 +823,19 @@ MIN_REQUIREMENT_GAMES = 3
 def require_target_requirements(path, expected_sha256):
     """Load the HDT-mined requirement table that the calibration counts point to.
 
-    Admitted cards must have no disagreement with Power.log target errors, in-sample and on the
-    later-games holdout, and must be seen in enough games.
+    Admitted cards must have no disagreement with Power.log target errors, in-sample and
+    leave-one-game-out, and must be seen in enough games. Every entry must carry its card-text check
+    (text_disagree), which target_rule reads.
     """
     raw = Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise RuntimeError('Target requirement table does not match the calibration it came from')
     table = json.loads(raw)
     for card, entry in table.items():
-        if entry['admitted'] and (entry['disagree'] or entry['holdout_disagree'] or entry['unsupported']
-                                  or not entry['holdout'].get('agree') or entry['games'] < MIN_REQUIREMENT_GAMES):
+        if 'text_disagree' not in entry:
+            raise RuntimeError(f'Requirement table predates the card-text check: {card}')
+        if entry['admitted'] and (entry['disagree'] or entry['logo_disagree'] or entry['unsupported']
+                                  or entry['games'] < MIN_REQUIREMENT_GAMES):
             raise RuntimeError(f'Admitted card fails the requirement gate: {card} {entry}')
     return table
 
@@ -778,8 +897,9 @@ def _build(source, output, calibration=CALIBRATION, requirements_path=TARGET_REQ
                            'firestone_legality_provenance_not_supported_by_hdt_validator', 'splits_not_frozen'],
               'note': ('Firestone XML loses NONE vs INVALID and target errors. POWER -1 is admitted as legal '
                        'on HDT calibration evidence; attack targets are recomputed by a state rule calibrated on '
-                       'HDT target errors; targeted plays only for cards whose requirements were mined from HDT '
-                       'target errors without disagreement. Review corpus only.')}
+                       'HDT target errors; targeted plays use requirements read from the card text (checked card '
+                       'by card against HDT target errors, contradicted cards excluded) or, where the text rule '
+                       'abstains, requirements mined from HDT target errors without disagreement. Review corpus only.')}
     report_tmp = output / ('report.' + token + '.tmp')
     report_tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     os.replace(out_path, output / 'candidate_schema_v2.jsonl')

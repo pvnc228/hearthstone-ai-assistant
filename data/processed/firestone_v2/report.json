@@ -1,59 +1,56 @@
 {
   "source_games": 1758,
   "source_manifest_sha256": "bcd7cb4b6ac5b31159ab0152427dc73321abe7c57b7514884cf4054f07b27ae8",
-  "games_with_candidates": 1146,
+  "games_with_candidates": 1713,
   "candidate_audit_errors": {},
-  "candidate_records": 8471,
-  "quarantined_packets": 52600,
+  "candidate_records": 37985,
+  "quarantined_packets": 23086,
   "quarantine_reasons": {
-    "hidden_board_entity": 24539,
-    "target_requirements_unverified": 8678,
-    "hand_visibility_or_cost_unverified": 6034,
+    "no_alternative": 6283,
     "suboption_unverified": 4135,
-    "no_alternative": 3560,
-    "hero_power_unverified": 1111,
-    "card_or_dynamic_cost_unverified": 1013,
-    "attack_target_undecidable": 772,
+    "target_requirements_unverified": 4105,
+    "attack_target_undecidable": 2504,
+    "tradeable_option_semantics_unproven": 1846,
+    "candidate_mana_cost_mismatch": 1396,
     "action_block_unverified:DECK_ACTION": 742,
     "unexpected_event_before_action": 646,
     "end_turn_timer_unverified": 424,
-    "candidate_mana_cost_mismatch": 355,
-    "tradeable_option_semantics_unproven": 233,
+    "hero_power_unverified": 410,
+    "ambiguous_selection": 134,
+    "candidate_action_type_unverified": 109,
     "targeted_action_unverified": 106,
+    "action_type_unverified": 96,
     "no_action_found": 65,
-    "candidate_action_type_unverified": 55,
     "action_block_unverified:TRIGGER": 46,
-    "ambiguous_selection": 27,
     "main_player_unverified_or_inactive": 22,
-    "action_type_unverified": 20,
     "active_player_or_mana_unverified": 16,
     "owner_mismatch": 1
   },
   "replay_failures": 0,
-  "candidate_sha256": "0c7307584e89e9dacee96d40005a4ca426a8db6b98748e01680dac6d8fe011a4",
-  "quarantine_sha256": "7609c7997b5f3846e5cb57488bb59b01e8d5a9475f408917c81bf22d90984ba0",
+  "candidate_sha256": "067a64a58643d6a2f4e40f8f6e8e4bdc69a4bdb18c175cd32284ba43c11d3b44",
+  "quarantine_sha256": "9d21cc5e7ce4d8175a15a1949dd8b40b7c26c502c73b2b8b6c5ca4f5954afc7a",
   "hdt_calibration": {
-    "games_read": 1630,
-    "power_none": 195676,
+    "games_read": 1643,
+    "power_none": 196605,
     "power_invalid": 0,
-    "end_turn_invalid": 44480,
+    "end_turn_invalid": 44793,
     "untargeted_inference_match_mismatch": {
       "END_TURN": [
-        8088,
+        8144,
         0
       ],
       "PLAY": [
-        5235,
+        5253,
         0
       ],
       "PLAY_positioned": [
-        2546,
+        2570,
         0
       ]
     },
     "end_turn_timer": {
       "send_end_turn": {
-        "before": 8950,
+        "before": 9013,
         "after": 67,
         "unknown": 50
       },
@@ -69,28 +66,40 @@
       }
     },
     "attack": {
-      "options_agree": 41677,
+      "options_agree": 42039,
       "options_disagree": 0,
-      "options_undecidable": 3155,
+      "options_undecidable": 3171,
       "targets_disagree": 0,
-      "inference_match": 10755,
+      "inference_match": 10853,
       "inference_mismatch": 0
     },
     "targeted_play_inference_match_mismatch": {
       "PLAY_target": [
-        1427,
+        1433,
         0
       ],
       "PLAY_positioned_target": [
-        575,
+        576,
         0
       ]
     },
-    "target_requirements_sha256": "6e8c2f2590e42e343619bce62cd97d7bc0280ce0bd607b855d5bd1f551eaf067",
-    "sha256": "6fea24af315652d528a6b6197254d1d0126d282a8dcda1dedef1655a3cb10af9",
+    "bare_board_entities": {
+      "never_revealed": 63609,
+      "observations": 96219,
+      "revealed:ENCHANTMENT": 32610
+    },
+    "card_text_requirements": {
+      "cards": 171,
+      "cards_contradicted": 3,
+      "options:agree": 13156,
+      "options:disagree": 6,
+      "options:undecidable": 174
+    },
+    "target_requirements_sha256": "3aed3f3d9f5a710cf3ef65f42e2860ce4b7e5fbbdd6445b9d22186f2babef886",
+    "sha256": "9a8d3acf8f7606c85a59ddfda0014c40bd0a200e970dd25ba98bd37aa7a6fe2b",
     "target_requirements": {
       "cards": 257,
-      "admitted": 38
+      "admitted": 91
     }
   },
   "training_ready": false,
@@ -100,5 +109,5 @@
     "firestone_legality_provenance_not_supported_by_hdt_validator",
     "splits_not_frozen"
   ],
-  "note": "Firestone XML loses NONE vs INVALID and target errors. POWER -1 is admitted as legal on HDT calibration evidence; attack targets are recomputed by a state rule calibrated on HDT target errors; targeted plays only for cards whose requirements were mined from HDT target errors without disagreement. Review corpus only."
+  "note": "Firestone XML loses NONE vs INVALID and target errors. POWER -1 is admitted as legal on HDT calibration evidence; attack targets are recomputed by a state rule calibrated on HDT target errors; targeted plays use requirements read from the card text (checked card by card against HDT target errors, contradicted cards excluded) or, where the text rule abstains, requirements mined from HDT target errors without disagreement. Review corpus only."
 }

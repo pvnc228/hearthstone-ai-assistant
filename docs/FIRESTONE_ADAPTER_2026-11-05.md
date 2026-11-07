@@ -42,7 +42,7 @@ The build refuses to run unless the calibration shows zero POWER `INVALID` and, 
 
 - **Candidates:** every POWER option with `-1` (`legality: firestone_minus1_hdt_calibrated`) plus END_TURN. Every candidate must be END_TURN, PLAY, HERO_POWER or LOCATION, and the candidate option set must equal the XML `-1` set. Packets where END_TURN is the only option are quarantined (`no_alternative`).
 - **Gold action:** inferred from what follows the packet, as calibrated above. Packets with any `Target` or `SubOption` stay quarantined.
-- **State:** the gold action needs an identified main player, tracked hand costs, heroes and hero powers. `ChangeEntity` is replayed as a transform (`CHANGE_ENTITY`, as in Power.log). A decision is rejected (`hidden_board_entity`) when a non-enchantment entity on the board, or a friendly secret, has no known card at that moment. Only `ResetGame` discards the rest of a game.
+- **State:** the gold action needs an identified main player, tracked hand costs, heroes and hero powers. `ChangeEntity` is replayed as a transform (`CHANGE_ENTITY`, as in Power.log). A decision is rejected (`hidden_board_entity`) when a non-enchantment entity on the board, or a friendly secret, has no known card at that moment. Bare board entities (no card, only `ZONE`, `CONTROLLER`, `ENTITY_ID`) are skipped since stage 3c. Only `ResetGame` discards the rest of a game.
 
 This does not establish optimality of the observed action.
 
@@ -162,7 +162,168 @@ Not verified:
 - `REQ_TARGET_MUST_HAVE_TAG` matches tags by number only, so it works only for tags without a name in `GAME_TAG_MAP`;
 - mined on one account's games; Firestone games are other players' games, and their reconstructed states still lack a paired check against Power.log.
 
+## Stage 3c (2026-11-07): hidden board entities
+
+Diagnosis of the 24,539 `hidden_board_entity` packets (scratch scripts, no code change) found two causes.
+
+**Zone numbers 5 and 7 were swapped** in `hsreplay_xml_parser.ZONE_MAP`: 5 was read as `SECRET` and 7 as `REMOVEDFROMGAME`. `HearthDb.Enums.Zone` in HDT 1.59.8 has `REMOVEDFROMGAME = 5`, `SECRET = 7`. Every "friendly secret without a card" was an entity removed from the game (often an enchantment shown, then hidden). Real secrets, quests and auras were read as removed. The map is fixed. All 77 distinct `friendly_secrets` names in the rebuilt corpus have an exact SPELL match in the card database.
+
+**Bare board entities.** Every remaining rejection came from an entity in `PLAY` with no card and exactly the tags `ZONE`, `CONTROLLER`, `ENTITY_ID` (175,528 entity-packet observations in Firestone, no other tag set). The server creates enchantments on cards the viewer cannot see this way (`FullEntity` in `SETASIDE`, then `ZONE = PLAY`); `ShowEntity` names them when the host card is revealed. HDT Power.log does the same, so this is how the game logs and not a Firestone loss.
+
+| bare board entities at options packets | HDT, 1,630 games (calibration) | Firestone, rejected packets (scratch) |
+|---|---|---|
+| observations | 95,489 | 175,528 |
+| later revealed as ENCHANTMENT | 32,577 | 62,686 |
+| later revealed as anything else | 0 | 0 |
+| never revealed | 62,912 | 112,842 |
+| option source or target | 0 | 0 |
+
+`is_bare_board_entity` skips such entities in the hidden-entity check. An entity with any other tag, or one that kept `CARDTYPE` after `HideEntity`, still rejects the decision. `firestone_calibrate` counts `hidden_board:*`, and `require_calibration` refuses to build unless some are revealed as enchantments and none as anything else or as an option reference. The rerun calibration left every other count and the requirement table unchanged (same bytes).
+
+| | stage 3b | stage 3c |
+|---|---|---|
+| accepted decisions | 8,471 | 16,036 |
+| games with decisions | 1,146 | 1,385 |
+| `hidden_board_entity` | 24,539 | 0 |
+| quarantined packets | 52,600 | 45,035 |
+| candidate audit errors / replay failures | 0 / 0 | 0 / 0 |
+
+Main quarantine reasons (of 45,035 packets): `target_requirements_unverified` 17,726, `hand_visibility_or_cost_unverified` 8,628, `no_alternative` 5,713, `suboption_unverified` 4,135, `hero_power_unverified` 2,156, `attack_target_undecidable` 1,775, `card_or_dynamic_cost_unverified` 1,508.
+
+The zone fix also changes the state of decisions accepted before: on the first 150 games, records with opponent secrets went from 735 (old map) to 315, with friendly secrets from 747 to 330. Stage 3b records had removed-from-game entities counted as secrets.
+
+Project pytest: 144 passed.
+
+Not verified:
+- a never-revealed bare entity is assumed to be an enchantment; no observation contradicts it, but 62,912 HDT and 112,842 Firestone observations were never named;
+- `hsreplay_dataset_builder` uses the same parser; `train_hsreplay_actions.jsonl` and `train_master_actions.jsonl` (2026-08-28) were built with the swapped zones and were not rebuilt.
+
+## Stage 3d (2026-11-07): leave-one-game-out instead of the time holdout
+
+Diagnosis of the 17,726 `target_requirements_unverified` packets (scratch wrapper around `_selection_gate`; every targeted non-attacker option classified by its table entry):
+
+| blocking classes in a packet | packets |
+|---|---|
+| only cards absent from the HDT table | 8,243 |
+| only too-little-evidence cards | 3,779 |
+| absent + too little evidence | 3,007 |
+| only cards seen only in holdout games | 1,555 |
+| only disagreement cards | 336 |
+| other mixes | 806 |
+
+In 13,677 packets the blocking option is not the chosen one. 262 of the 376 blocking cards never appear as a targeted-play source in HDT (mostly new sets and hero-power skins); mining cannot reach them. 60 table cards with zero disagreement and ≥ 3 games were rejected only because none of their games fell in the latest 30%.
+
+**Change.** `mine_requirements` drops the time holdout. Requirements are the (code, param) failures over all of a card's games. Each option is judged twice: in-sample, and leave-one-game-out (LOGO): with the requirements mined from the card's other games. Admitted: supported codes, zero disagreement in both checks, at least 3 games whose options agree in both. A requirement whose failures all come from one game makes that game disagree under LOGO, so every admitted requirement is seen failing in at least 2 games. A card whose requirements changed between patches disagrees too. `require_target_requirements` checks `disagree`, `logo_disagree`, `unsupported`, `games`.
+
+| HDT mining (1,643 games, `calibration_hdt.json`) | time holdout (1,630 games) | LOGO |
+|---|---|---|
+| cards with targeted plays | 257 | 257 |
+| admitted | 38 | 91 |
+| rejected: disagreement | 4 | 104 (101 LOGO only) |
+| rejected: too little evidence / holdout only | 175 / 37 | 56 / – |
+| rejected: unsupported code | 3 | 6 |
+| options of admitted cards: agree / undecidable | 6,495 / 137 (+2,495 holdout agree) | 14,247 / 157 (both checks) |
+
+13 HDT games were added between the two runs, so other calibration counts moved too (`games_read` 1,630 → 1,643); every gate still passes (zero POWER INVALID, zero inference mismatches, zero attack disagreements, bare entities only enchantments).
+
+Four cards admitted before are rejected now: CORE_BRM_013, CORE_CS2_029, CS2_012, HERO_08lbp (1–7 LOGO disagreements each). Their requirement sets are the same or wider; at least one code rests on a single game. Which code was not checked. Eight admitted cards gained codes from the pooled games (for example BT_490 `NONSTEALTH_ENEMY_TARGET`, EX1_002 `MINION_TARGET`).
+
+| | stage 3c | stage 3d |
+|---|---|---|
+| accepted decisions | 16,036 | 17,051 |
+| games with decisions | 1,385 | 1,406 |
+| `target_requirements_unverified` | 17,726 | 15,473 |
+| quarantined packets | 45,035 | 44,020 |
+| candidate audit errors / replay failures | 0 / 0 | 0 / 0 |
+
+Of the 2,253 packets released by the gate, 1,015 became decisions; the rest stopped at later gates (`hand_visibility_or_cost_unverified` 8,628 → 9,338, `card_or_dynamic_cost_unverified` 1,508 → 1,675, `attack_target_undecidable` 1,775 → 1,881, others smaller).
+
+Project pytest: 143 passed (the `holdout_games` test went with the function).
+
+Not verified:
+- LOGO, like the holdout, cannot see a requirement that never failed in any HDT game;
+- the 3 in-sample disagreements (EX1_144, DAL_010, CORE_RLK_567) are not explained; the EX1_144 one is the `CARDTYPE = 5` minion from stage 3b.
+
+## Stage 3e (2026-11-07): untagged zero cost
+
+Diagnosis of the 9,338 `hand_visibility_or_cost_unverified` packets (scratch wrapper around `_selection_gate`): in every one the offending hand card is known (no hidden card at all) and has no `COST` tag, and every such card costs 0 in CardDefs (12,459 entities: coins, TLC_451, JAIL_504t, Preparation, Innervate, …). The same cause blocks all 1,675 `card_or_dynamic_cost_unverified` packets (the played card) and 2,063 of 2,223 `hero_power_unverified` packets (0-cost hero powers such as JAIL_800hp2, BE_004p; the other 160 have two hero powers in play).
+
+Firestone XML, like Power.log, omits zero-valued tags. Measured on all 1,758 Firestone games (`python scratch/firestone_untagged_cost.py <repo root>`):
+
+| reveals (`FullEntity` / `ShowEntity` / `ChangeEntity`) of cards with CardDefs cost 0 | count |
+|---|---|
+| no `COST` tag | 89,598 (17,150 / 72,025 / 423) |
+| explicit `COST` = 0 | 776 |
+| explicit nonzero `COST` (cost changed) | 275 |
+
+| plays of known cards without a `COST` tag, mana spent (`NUM_RESOURCES_SPENT_THIS_GAME` delta) | count |
+|---|---|
+| CardDefs cost 0, spent 0 | 2,857 |
+| CardDefs cost 0, spent > 0 | 1 (OG_114 Forbidden Ritual: spends all mana by its effect) |
+| CardDefs cost > 0, spent 0 | 3 |
+
+Revealed cards with a nonzero CardDefs cost and no tag are rare (12 `FullEntity`, 0 `ShowEntity`/`ChangeEntity`), and the 3 such plays spent 0, so an untagged nonzero card is not read as its CardDefs cost. The spend measure is noisy (4,728 of 35,432 tagged plays spend a different amount, e.g. costs paid in health or reduced on play), so it only backs the reveal count.
+
+**Change.** `cost_known(entity, card_db)`: a known card with a `COST` tag, or without one when its CardDefs cost is 0. The hand, played-card and hero-power checks of `_selection_gate` use it. `take_turn_snapshot` now falls back to the CardDefs cost for an untagged hero power (it wrote 2), as the hand already did.
+
+| | stage 3d | stage 3e |
+|---|---|---|
+| accepted decisions | 17,051 | 28,549 |
+| games with decisions | 1,406 | 1,703 |
+| `hand_visibility_or_cost_unverified` | 9,338 | 0 |
+| `card_or_dynamic_cost_unverified` | 1,675 | 0 |
+| `hero_power_unverified` | 2,223 | 212 |
+| quarantined packets | 44,020 | 32,522 |
+| candidate audit errors / replay failures | 0 / 0 | 0 / 0 |
+
+HDT calibration is unchanged (same `calibration_hdt.json`). Released packets that stopped at later gates: `no_alternative` 5,713 → 6,283, `tradeable_option_semantics_unproven` 517 → 1,218, `candidate_mana_cost_mismatch` 781 → 1,014. In the accepted records 15,070 hand cards with CardDefs cost 0 carry cost 0; hero-power cost equals CardDefs in 28,247 of 28,549 records, the rest are tagged live costs; no candidate has a negative mana cost.
+
+Main quarantine reasons (of 32,522 packets): `target_requirements_unverified` 15,473, `no_alternative` 6,283, `suboption_unverified` 4,135, `attack_target_undecidable` 1,881, `tradeable_option_semantics_unproven` 1,218, `candidate_mana_cost_mismatch` 1,014.
+
+Project pytest: 150 passed (7 new).
+
+Not verified:
+- the rule rests on the Firestone XML itself; HDT Power.log follows the same zero-tag convention but was not measured for it;
+- the 12 untagged reveals of nonzero-cost cards are not explained;
+- corpora built from `take_turn_snapshot` before this change (the frozen HDT split among them) may carry cost 2 for an untagged 0-cost hero power; not checked, not rebuilt.
+
+## Stage 3f (2026-11-07): target requirements from card text
+
+Diagnosis of the 15,473 `target_requirements_unverified` packets (`scratch/firestone_target_blockers.py`): 342 blocking cards. 262 never appear in HDT (they alone block 10,030 packets), 52 are rejected by LOGO (mostly cards seen in one HDT game), 24 have too few games. In 12,137 packets the blocking option is not the chosen one. HDT mining cannot reach these cards.
+
+The requirement vocabulary is small and nearly always written in the card text. `text_requirements` reads the first chosen object of the English text: "a minion" -> `MINION`, "a friendly/an enemy minion" adds `FRIENDLY`/`ENEMY`, "an enemy" -> `ENEMY` + `HERO_OR_MINION`, "a (un)damaged minion" adds `(UN)DAMAGED`, "with N or more Attack" adds `MIN_ATTACK`, bare "Deal N damage." / "Restore N Health." -> `HERO_OR_MINION`. It abstains on phrases it cannot express (races, Legendary, Taunt, Deathrattle, hand or deck targets, "or less Attack", drawn/summoned objects, `{0}` placeholders).
+
+Prerequisite fix: `clean_card_text` deleted `_`, which CardDefs uses as a layout space, so `text_en` read "acharacter", "enemyminion". It is now a space; the card cache was rebuilt by hand (its staleness check sees only XML dates).
+
+**Check.** `mine_requirements` judges every HDT option with the text rule too (`text`, `text_disagree` per entry). `target_rule` uses the text requirements unless the card's HDT errors contradict them, then an admitted mined entry, else the packet stays quarantined. Candidates get legality `firestone_minus1_card_text_requirements_hdt_checked`.
+
+| HDT check (1,643 games) | value |
+|---|---|
+| cards with targeted plays / rule applies | 257 / 171 |
+| options agree / undecidable / disagree | 13,156 / 174 / 6 |
+| contradicted cards (excluded) | 3: EX1_144, DAL_010 (1 option each, known state disagreements), DMF_515 (4) |
+| mined vs text requirement sets (non-generic codes) | equal 139, text adds an unobserved code 31, mined has a code the text lacks 1 (DMF_515) |
+
+DMF_515 is a parse miss: "Draw a spell. Combo: And a minion." has no target, the rule took "a minion" as one.
+
+| | stage 3e | stage 3f |
+|---|---|---|
+| accepted decisions | 28,549 | 37,985 |
+| games with decisions | 1,703 | 1,713 |
+| `target_requirements_unverified` | 15,473 | 4,105 |
+| quarantined packets | 32,522 | 23,086 |
+| candidate audit errors / replay failures / `selection_illegal_by_rule` | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Candidates by legality label: text 108,310, mined 11,497 (gold 2,700 / 238). Later gates grew: `attack_target_undecidable` 1,881 -> 2,504, `tradeable_option_semantics_unproven` 1,218 -> 1,846, `candidate_mana_cost_mismatch` 1,014 -> 1,396, `hero_power_unverified` 212 -> 410.
+
+Project pytest: 175 passed.
+
+Not verified:
+- the rule is checked on 171 HDT cards and missed on one (DMF_515); for cards outside HDT nothing catches such a miss except `selection_illegal_by_rule`, which sees only the chosen target;
+- requirements absent from the text are invisible to the rule;
+- texts come from the current CardDefs; text changes between patches are not tracked.
+
 ## Next stages
 
-3. More targeted plays: 60 cards are rejected only for lack of holdout evidence and 115 for fewer than 3 games; more HDT games or a weaker per-card holdout rule (decision needed) would admit more. `REQ_TARGET_WITH_RACE` needs a race tag.
+3. More targeted plays: 4,105 packets are still `target_requirements_unverified` (not broken down after stage 3f): cards where the text rule abstains (race, Legendary, Taunt, Deathrattle, hand targets, `{0}` texts) and have no admitted mined entry. `REQ_TARGET_WITH_RACE` needs a race tag.
 4. Corpora that need no option legality: mulligans and discover picks (`Choices`/`ChosenEntities`), deck and matchup statistics from `meta.json`, opponent play sequences.

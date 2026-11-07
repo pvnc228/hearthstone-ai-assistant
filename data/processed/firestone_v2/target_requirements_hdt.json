@@ -3,8 +3,13 @@
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "agree": 5
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -14,32 +19,57 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "AT_055": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "AV_259": {
   "admitted": false,
   "disagree": 0,
-  "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 1,
+  "in_sample": {
+   "agree": 30
+  },
+  "logo": {
+   "agree": 22,
+   "disagree": 8
+  },
+  "logo_disagree": 8,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -53,17 +83,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 30
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "AV_308": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 50,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 307
+  },
+  "logo": {
+   "agree": 307
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -81,17 +123,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 307
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "AV_312": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 23,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 169
+  },
+  "logo": {
+   "agree": 169
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -109,17 +156,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 169
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "AV_322": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 9,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 29
+  },
+  "logo": {
+   "agree": 29
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_DAMAGED_TARGET",
@@ -137,17 +189,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 29
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "AV_324": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 14
+  },
+  "logo": {
+   "agree": 14
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -157,17 +214,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 14
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "BAR_308": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -177,32 +239,50 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 6
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "BAR_319": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BAR_319t": {
   "admitted": false,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 21
+  },
+  "logo": {
+   "agree": 17,
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -220,19 +300,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 21
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BAR_910": {
   "admitted": true,
   "disagree": 0,
   "games": 21,
-  "holdout": {
-   "agree": 30
+  "in_sample": {
+   "agree": 169
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 169
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -250,17 +340,33 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 139
+  "text": {
+   "agree": 169
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BAR_916": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 29,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 134
+  },
+  "logo": {
+   "agree": 134
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -270,62 +376,105 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 134
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BE_094": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
    "disagree": 2
   },
-  "holdout_disagree": 2,
-  "requirements": [],
+  "logo_disagree": 2,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "BE_553t": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
-   "disagree": 9
+  "in_sample": {
+   "undecidable": 9
   },
-  "holdout_disagree": 9,
-  "requirements": [],
+  "logo": {
+   "undecidable": 9
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_RACE",
+    "17"
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
-  "unsupported": []
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": [
+   "REQ_TARGET_WITH_RACE"
+  ]
  },
  "BT_024": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "agree": 9
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 9
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "BT_252": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 29,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 142
+  },
+  "logo": {
+   "agree": 142
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -339,17 +488,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 142
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BT_253": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -359,20 +520,51 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 4
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "BT_490": {
   "admitted": true,
   "disagree": 0,
   "games": 23,
-  "holdout": {
-   "agree": 169
+  "in_sample": {
+   "agree": 173
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 173
+  },
+  "logo_disagree": 0,
   "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {
+   "agree": 173
+  },
+  "text_disagree": 0,
+  "text_requirements": [
    [
     "REQ_ENEMY_TARGET",
     ""
@@ -382,20 +574,19 @@
     ""
    ]
   ],
-  "source_types": [
-   5
-  ],
-  "train": {
-   "agree": 4
-  },
   "unsupported": []
  },
  "CATA_200": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 12,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 48
+  },
+  "logo": {
+   "agree": 48
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -409,17 +600,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 48
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CATA_306t1": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -433,17 +629,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_306t2": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "disagree": 9
+  },
+  "logo_disagree": 9,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -461,49 +673,76 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 9
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CATA_464t": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_489t": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_490": {
   "admitted": true,
   "disagree": 0,
-  "games": 328,
-  "holdout": {
-   "agree": 291
+  "games": 331,
+  "in_sample": {
+   "agree": 820
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 820
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -517,19 +756,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 518
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CATA_496": {
   "admitted": true,
   "disagree": 0,
   "games": 89,
-  "holdout": {
-   "agree": 32
+  "in_sample": {
+   "agree": 462
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 462
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -551,17 +793,33 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 430
+  "text": {
+   "agree": 462
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_585": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_DAMAGED_TARGET",
@@ -575,17 +833,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_DAMAGED_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_699": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -599,17 +873,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CATA_721": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 19
+  },
+  "logo": {
+   "agree": 19
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -623,17 +913,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 19
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CATA_785": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 16
+  },
+  "logo": {
+   "agree": 16
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -651,17 +946,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 16
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CATA_897": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 5,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 32
+  },
+  "logo": {
+   "agree": 32
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -675,17 +975,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 32
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CFM_063": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -695,17 +1000,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CFM_604": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -715,19 +1025,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CFM_630": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 2
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 2
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -737,34 +1061,49 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CORE_AT_055": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 12
+  },
+  "logo": {
+   "agree": 12
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 12
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BAR_541": {
   "admitted": true,
   "disagree": 0,
   "games": 9,
-  "holdout": {
-   "agree": 3
+  "in_sample": {
+   "agree": 46
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 46
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -782,34 +1121,61 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 43
+  "text": {
+   "agree": 46
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BAR_801": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
+  "in_sample": {
    "agree": 12
   },
-  "holdout_disagree": 0,
-  "requirements": [],
+  "logo": {
+   "agree": 12
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 12
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BOT_222": {
   "admitted": true,
   "disagree": 0,
   "games": 130,
-  "holdout": {
-   "agree": 261
+  "in_sample": {
+   "agree": 668
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 668
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -827,35 +1193,75 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 407
+  "text": {
+   "agree": 668
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BOT_576": {
   "admitted": false,
   "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 3
+  "games": 2,
+  "in_sample": {
+   "agree": 3
   },
-  "holdout_disagree": 3,
-  "requirements": [],
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {
+   "agree": 3
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BRM_013": {
-  "admitted": true,
+  "admitted": false,
   "disagree": 0,
   "games": 4,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 17
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 16,
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
    [
     "REQ_HERO_OR_MINION_TARGET",
     ""
@@ -864,17 +1270,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 16
+  "text": {
+   "agree": 17
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_BT_072": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -888,32 +1306,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 6
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CORE_BT_292": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {},
-  "unsupported": []
- },
- "CORE_BT_801": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -923,17 +1331,61 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "unsupported": []
+ },
+ "CORE_BT_801": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 3,
+  "in_sample": {
    "agree": 3
   },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {
+   "agree": 3
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CATA_009": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -943,32 +1395,65 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CFM_604": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 14
+  },
+  "logo": {
    "disagree": 14
   },
-  "holdout_disagree": 14,
-  "requirements": [],
+  "logo_disagree": 14,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 14
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS1_130": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -978,17 +1463,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_004": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 11
+  },
+  "logo": {
+   "agree": 11
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -1002,36 +1499,57 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 11
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_024": {
   "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {
-   "agree": 8
+  "in_sample": {
+   "agree": 18
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 18
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 10
+  "text": {
+   "agree": 18
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_029": {
-  "admitted": true,
+  "admitted": false,
   "disagree": 0,
-  "games": 4,
-  "holdout": {
-   "agree": 3
+  "games": 3,
+  "in_sample": {
+   "agree": 17
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 12,
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1049,62 +1567,142 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 14
+  "text": {
+   "agree": 17
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_072": {
   "admitted": false,
   "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 16
+  "games": 3,
+  "in_sample": {
+   "agree": 16
   },
-  "holdout_disagree": 16,
-  "requirements": [],
+  "logo": {
+   "agree": 15,
+   "disagree": 1
+  },
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_UNDAMAGED_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 16
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_UNDAMAGED_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_076": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
    "disagree": 2
   },
-  "holdout_disagree": 2,
-  "requirements": [],
+  "logo_disagree": 2,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 2
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_CS2_188": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_DS1_185": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_NONSTEALTH_ENEMY_TARGET",
@@ -1118,17 +1716,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_EX1_059": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -1142,17 +1752,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 6
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CORE_EX1_145": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1162,19 +1777,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CORE_EX1_278": {
   "admitted": true,
   "disagree": 0,
   "games": 59,
-  "holdout": {
-   "agree": 22
+  "in_sample": {
+   "agree": 256
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 256
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -1184,32 +1802,61 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 234
+  "text": {
+   "agree": 256
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_EX1_302": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 7
+  },
+  "logo": {
    "disagree": 7
   },
-  "holdout_disagree": 7,
-  "requirements": [],
+  "logo_disagree": 7,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 7
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_EX1_391": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 7
+  },
+  "logo": {
+   "disagree": 7
+  },
+  "logo_disagree": 7,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -1223,35 +1870,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 7
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_ICC_055": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {},
-  "unsupported": []
- },
- "CORE_RLK_567": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 3,
-  "holdout": {
-   "agree": 3,
-   "disagree": 6
-  },
-  "holdout_disagree": 6,
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1261,17 +1902,60 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 2
+  "text": {
+   "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "unsupported": []
+ },
+ "CORE_RLK_567": {
+  "admitted": false,
+  "disagree": 4,
+  "games": 1,
+  "in_sample": {
+   "agree": 7,
+   "disagree": 4
+  },
+  "logo": {
+   "agree": 1,
+   "disagree": 10
+  },
+  "logo_disagree": 10,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CORE_SCH_512": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "agree": 2
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1281,17 +1965,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_SW_066": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "disagree": 9
+  },
+  "logo_disagree": 9,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1301,19 +1997,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 9
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_SW_108": {
   "admitted": true,
   "disagree": 0,
   "games": 13,
-  "holdout": {
-   "agree": 9
+  "in_sample": {
+   "agree": 91
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 91
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1331,17 +2037,30 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 82
+  "text": {
+   "agree": 91
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_SW_442": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "agree": 7,
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -1355,19 +2074,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 9
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CORE_UNG_205": {
   "admitted": true,
   "disagree": 0,
   "games": 76,
-  "holdout": {
-   "agree": 14
+  "in_sample": {
+   "agree": 367
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 367
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -1381,17 +2110,33 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 353
+  "text": {
+   "agree": 367
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS1_129": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 10
+  },
+  "logo": {
+   "agree": 10
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1405,32 +2150,61 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 10
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS1_130": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS1h_001_H1": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 16
+  },
+  "logo": {
+   "agree": 16
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -1444,17 +2218,29 @@
   "source_types": [
    10
   ],
-  "train": {
+  "text": {
    "agree": 16
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_008": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -1464,19 +2250,30 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_012": {
-  "admitted": true,
+  "admitted": false,
   "disagree": 0,
   "games": 4,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 8
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 5,
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1494,32 +2291,65 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 7
+  "text": {
+   "agree": 8
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_029": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_038": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 8
+  },
+  "logo": {
+   "disagree": 8
+  },
+  "logo_disagree": 8,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1533,19 +2363,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 8
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CS2_039": {
   "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {
-   "agree": 3
+  "in_sample": {
+   "agree": 5
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 5
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1559,17 +2392,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 2
+  "text": {
+   "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_041": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1583,17 +2428,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 4
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_045": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -1603,17 +2460,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_072": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1623,17 +2496,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_UNDAMAGED_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "CS2_234": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1643,19 +2532,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "CS3_002": {
   "admitted": true,
   "disagree": 0,
-  "games": 42,
-  "holdout": {
-   "agree": 113
+  "games": 46,
+  "in_sample": {
+   "agree": 260
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 260
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -1664,37 +2556,74 @@
    [
     "REQ_MINION_TARGET",
     ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
    ]
   ],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 127
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DAL_010": {
   "admitted": false,
-  "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 230
+  "disagree": 1,
+  "games": 26,
+  "in_sample": {
+   "agree": 229,
+   "disagree": 1
   },
-  "holdout_disagree": 230,
-  "requirements": [],
+  "logo": {
+   "agree": 229,
+   "disagree": 1
+  },
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 229,
+   "disagree": 1
+  },
+  "text_disagree": 1,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DAL_716": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 14
+  },
+  "logo": {
+   "agree": 14
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1704,17 +2633,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 14
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DAL_723": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1724,62 +2665,89 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 4
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DED_004": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 27
+  },
+  "logo": {
+   "undecidable": 27
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    7
   ],
-  "train": {
-   "undecidable": 27
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DED_512": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 97
+  },
+  "logo": {
+   "undecidable": 97
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 97
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DED_527": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 18
+  },
+  "logo": {
+   "undecidable": 18
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    7
   ],
-  "train": {
-   "undecidable": 18
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DEEP_025": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1789,19 +2757,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DEEP_032": {
   "admitted": true,
   "disagree": 0,
   "games": 126,
-  "holdout": {
-   "agree": 197
+  "in_sample": {
+   "agree": 710
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 710
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1818,37 +2796,38 @@
    [
     "REQ_NONSTEALTH_ENEMY_TARGET",
     ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
    ]
   ],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 513
+  "text": {
+   "agree": 710
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DEEP_999t1": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {},
-  "unsupported": []
- },
- "DINO_402": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 46,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -1862,17 +2841,62 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "unsupported": []
+ },
+ "DINO_402": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 46,
+  "in_sample": {
    "agree": 68
   },
+  "logo": {
+   "agree": 68
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DINO_403": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1886,17 +2910,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DINO_414": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -1906,34 +2942,59 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DMF_515": {
   "admitted": false,
   "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 7
+  "games": 2,
+  "in_sample": {
+   "agree": 7
   },
-  "holdout_disagree": 7,
-  "requirements": [],
+  "logo": {
+   "agree": 7
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 3,
+   "disagree": 4
+  },
+  "text_disagree": 4,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "DREAM_04": {
   "admitted": true,
   "disagree": 0,
   "games": 11,
-  "holdout": {
-   "agree": 5
+  "in_sample": {
+   "agree": 46
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 46
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1951,17 +3012,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 41
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "DREAM_05": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 10,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 55
+  },
+  "logo": {
+   "agree": 55
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -1979,32 +3045,64 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 55
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_454": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "undecidable": 17
+  },
+  "logo": {
    "disagree": 17
   },
-  "holdout_disagree": 17,
-  "requirements": [],
+  "logo_disagree": 17,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_WITH_RACE",
+    "24"
+   ]
+  ],
   "source_types": [
    39
   ],
-  "train": {},
-  "unsupported": []
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": [
+   "REQ_TARGET_WITH_RACE"
+  ]
  },
  "EDR_460": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2014,17 +3112,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 4
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_460t": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2034,32 +3144,61 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_468": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_804": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 5,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 46
+  },
+  "logo": {
+   "agree": 46
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -2077,32 +3216,49 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 46
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "EDR_814": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_846": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 11
+  },
+  "logo": {
+   "agree": 11
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2116,17 +3272,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 11
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "EDR_848": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 31
+  },
+  "logo": {
+   "agree": 31
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2140,17 +3301,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 31
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_860": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2160,17 +3333,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EDR_941": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 34
+  },
+  "logo": {
+   "agree": 34
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2184,32 +3369,70 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 34
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "END_007": {
   "admitted": true,
   "disagree": 0,
   "games": 5,
-  "holdout": {
+  "in_sample": {
    "agree": 28
   },
-  "holdout_disagree": 0,
-  "requirements": [],
+  "logo": {
+   "agree": 28
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 28
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "END_014": {
   "admitted": false,
   "disagree": 0,
-  "games": 5,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 4,
+  "in_sample": {
+   "agree": 20
+  },
+  "logo": {
+   "agree": 17,
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -2223,32 +3446,65 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 20
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "END_020": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ETC_209": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 10
+  },
+  "logo": {
+   "agree": 10
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_TARGET_NOT_UNTOUCHABLE",
@@ -2258,17 +3514,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 10
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ETC_338": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 31,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 362
+  },
+  "logo": {
+   "agree": 362
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2282,17 +3550,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 362
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ETC_394": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 31
+  },
+  "logo": {
+   "agree": 31
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2306,22 +3586,38 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 31
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_002": {
   "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 9,
+   "undecidable": 14
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 9,
+   "undecidable": 14
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
     ""
    ],
    [
@@ -2332,18 +3628,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 8,
-   "undecidable": 14
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "EX1_005": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2357,19 +3657,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_MIN_ATTACK",
+    "7"
+   ]
+  ],
   "unsupported": []
  },
  "EX1_014t": {
   "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {
-   "agree": 26
+  "in_sample": {
+   "agree": 31
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 31
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2383,35 +3697,58 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 5
+  "text": {
+   "agree": 31
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_124": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_144": {
   "admitted": false,
-  "disagree": 0,
+  "disagree": 1,
   "games": 53,
-  "holdout": {
-   "agree": 217,
+  "in_sample": {
+   "agree": 466,
    "disagree": 1
   },
-  "holdout_disagree": 1,
+  "logo": {
+   "agree": 466,
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2429,17 +3766,34 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 249
+  "text": {
+   "agree": 466,
+   "disagree": 1
   },
+  "text_disagree": 1,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_173": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -2449,17 +3803,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_194": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2469,17 +3835,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_198": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2489,17 +3867,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_279": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_NONSTEALTH_ENEMY_TARGET",
@@ -2509,17 +3899,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_303": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "agree": 9
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -2533,19 +3935,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 9
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_308": {
   "admitted": true,
   "disagree": 0,
   "games": 249,
-  "holdout": {
-   "agree": 219
+  "in_sample": {
+   "agree": 1228
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 1228
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2571,32 +3987,61 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1009
+  "text": {
+   "agree": 1228
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_309": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_334": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -2610,17 +4055,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "EX1_410": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 12
+  },
+  "logo": {
+   "disagree": 12
+  },
+  "logo_disagree": 12,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2630,17 +4080,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 12
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_537": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 7
+  },
+  "logo": {
+   "disagree": 7
+  },
+  "logo_disagree": 7,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2650,17 +4112,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 7
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "EX1_564": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2670,17 +4137,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_581": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "disagree": 5
+  },
+  "logo_disagree": 5,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -2698,17 +4177,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_587": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -2722,19 +4217,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_607": {
   "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 18
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 18
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2744,17 +4253,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 17
+  "text": {
+   "agree": 18
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "EX1_622": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2768,17 +4289,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_MIN_ATTACK",
+    "5"
+   ]
+  ],
   "unsupported": []
  },
  "FIR_954": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 8,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 36
+  },
+  "logo": {
+   "agree": 36
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2788,47 +4325,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 36
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "FP1_025": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 12
+  },
+  "logo": {
    "disagree": 12
   },
-  "holdout_disagree": 12,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {},
-  "unsupported": []
- },
- "GDB_125": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {
-   "undecidable": 276
-  },
-  "unsupported": []
- },
- "GDB_439": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "logo_disagree": 12,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2838,17 +4350,67 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": []
+ },
+ "GDB_125": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "undecidable": 276
+  },
+  "logo": {
+   "undecidable": 276
+  },
+  "logo_disagree": 0,
+  "requirements": [],
+  "source_types": [
+   5
+  ],
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": []
+ },
+ "GDB_439": {
+  "admitted": false,
+  "disagree": 0,
+  "games": 0,
+  "in_sample": {
    "agree": 3
   },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "GDB_902": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 5,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 26
+  },
+  "logo": {
+   "agree": 26
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -2866,17 +4428,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 26
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "GVG_010": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 16
+  },
+  "logo": {
+   "disagree": 16
+  },
+  "logo_disagree": 16,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -2886,17 +4453,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 16
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "GVG_108": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 49,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 412
+  },
+  "logo": {
+   "agree": 412
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -2914,19 +4493,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 412
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "HERO_08cehp": {
   "admitted": true,
   "disagree": 0,
   "games": 9,
-  "holdout": {
-   "agree": 3
+  "in_sample": {
+   "agree": 37
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 37
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_NONSTEALTH_ENEMY_TARGET",
@@ -2936,19 +4529,30 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 34
+  "text": {
+   "agree": 37
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "HERO_08lbp": {
-  "admitted": true,
+  "admitted": false,
   "disagree": 0,
-  "games": 8,
-  "holdout": {
-   "agree": 11
+  "games": 7,
+  "in_sample": {
+   "agree": 69
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 62,
+   "disagree": 7
+  },
+  "logo_disagree": 7,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_HERO_POWERS",
@@ -2966,17 +4570,29 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 58
+  "text": {
+   "agree": 69
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "HERO_09dbp": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 38,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 524
+  },
+  "logo": {
+   "agree": 524
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -2990,19 +4606,29 @@
   "source_types": [
    10
   ],
-  "train": {
+  "text": {
    "agree": 524
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ICC_903": {
   "admitted": true,
   "disagree": 0,
   "games": 16,
-  "holdout": {
-   "agree": 2
+  "in_sample": {
+   "agree": 101
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 101
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3020,62 +4646,132 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 99
+  "text": {
+   "agree": 101
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAIL_101": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
-   "disagree": 4
+  "in_sample": {
+   "undecidable": 4
   },
-  "holdout_disagree": 4,
-  "requirements": [],
+  "logo": {
+   "undecidable": 4
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_HAS_BONUS_EFFECT",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
-  "unsupported": []
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": [
+   "REQ_TARGET_HAS_BONUS_EFFECT"
+  ]
  },
  "JAIL_225": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 11
+  "games": 3,
+  "in_sample": {
+   "agree": 11
   },
-  "holdout_disagree": 11,
-  "requirements": [],
+  "logo": {
+   "agree": 11
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 11
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAIL_441": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAIL_515": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 11
+  },
+  "logo": {
+   "agree": 11
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -3093,39 +4789,69 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 11
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAIL_891": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
-   "agree": 7
+  "in_sample": {
+   "agree": 8
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 8
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
     ""
    ]
   ],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1
+  "text": {
+   "agree": 8
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAIL_997": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 27,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 235
+  },
+  "logo": {
+   "agree": 235
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -3143,32 +4869,67 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 235
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "JAIL_998": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
    "disagree": 4
   },
-  "holdout_disagree": 4,
-  "requirements": [],
+  "logo_disagree": 4,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_TARGET_NOT_UNTOUCHABLE",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {
+   "agree": 4
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAM_005": {
   "admitted": false,
   "disagree": 0,
-  "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 2,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 2,
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3186,17 +4947,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "JAM_013": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 33,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 99
+  },
+  "logo": {
+   "agree": 99
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3210,17 +4976,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 99
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "JAM_017": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "agree": 2
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3230,32 +5001,54 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAM_020": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "JAM_022": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 66,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 302
+  },
+  "logo": {
+   "agree": 302
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3273,49 +5066,76 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 302
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "JAM_034": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 98
+  },
+  "logo": {
+   "undecidable": 98
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    4
   ],
-  "train": {
-   "undecidable": 98
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "KAR_076": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "LOOT_017": {
   "admitted": true,
   "disagree": 0,
-  "games": 100,
-  "holdout": {
-   "agree": 184
+  "games": 101,
+  "in_sample": {
+   "agree": 472
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 472
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3333,32 +5153,33 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 287
+  "text": {
+   "agree": 472
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "LOOT_214": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
-  "source_types": [
-   5
-  ],
-  "train": {},
-  "unsupported": []
- },
- "MAW_001": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 6,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3368,17 +5189,54 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
+  "unsupported": []
+ },
+ "MAW_001": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 6,
+  "in_sample": {
    "agree": 53
   },
+  "logo": {
+   "agree": 53
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {
+   "agree": 53
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "MAW_033": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 11
+  },
+  "logo": {
+   "agree": 11
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -3396,17 +5254,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 11
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "MAW_033t": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -3420,19 +5294,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "MIS_027": {
   "admitted": true,
   "disagree": 0,
-  "games": 164,
-  "holdout": {
-   "agree": 244
+  "games": 168,
+  "in_sample": {
+   "agree": 1612
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 1612
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -3458,17 +5346,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1361
+  "text": {
+   "agree": 1612
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "MIS_100": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3478,17 +5378,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 2
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "MIS_709": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3498,17 +5403,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "NEW1_003": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3522,9 +5439,9 @@
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 2
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": [
    "REQ_TARGET_WITH_RACE"
   ]
@@ -3533,8 +5450,13 @@
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_TARGET_WITH_RACE",
@@ -3544,9 +5466,9 @@
   "source_types": [
    4
   ],
-  "train": {
-   "undecidable": 2
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": [
    "REQ_TARGET_WITH_RACE"
   ]
@@ -3555,38 +5477,67 @@
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ONY_032": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 14
+  },
+  "logo": {
+   "agree": 14
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 14
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "PART_006": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3596,17 +5547,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 2
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "PVPDR_YOP_RogueP1": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 7
+  },
+  "logo": {
+   "disagree": 7
+  },
+  "logo_disagree": 7,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -3620,17 +5576,29 @@
   "source_types": [
    10
   ],
-  "train": {
+  "text": {
    "agree": 7
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "REV_249": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 8
+  },
+  "logo": {
+   "agree": 8
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3640,17 +5608,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 8
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "REV_307": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 26
+  },
+  "logo": {
+   "agree": 26
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -3660,17 +5640,30 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 26
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "REV_364": {
   "admitted": false,
   "disagree": 0,
-  "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 3,
+  "in_sample": {
+   "agree": 9
+  },
+  "logo": {
+   "agree": 7,
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -3688,19 +5681,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 9
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "REV_939": {
   "admitted": true,
   "disagree": 0,
   "games": 48,
-  "holdout": {
-   "agree": 228
+  "in_sample": {
+   "agree": 285
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 285
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -3711,6 +5714,10 @@
     ""
    ],
    [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ],
+   [
     "REQ_TARGET_NOT_UNTOUCHABLE",
     ""
    ]
@@ -3718,17 +5725,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 57
+  "text": {
+   "agree": 285
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "RLK_018": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 49
+  },
+  "logo": {
+   "agree": 49
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -3746,17 +5765,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 49
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "RLK_222": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 12,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 67
+  },
+  "logo": {
+   "agree": 67
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -3770,17 +5801,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 67
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "RLK_536": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3798,17 +5834,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 4
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "RLK_573": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 84,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 571
+  },
+  "logo": {
+   "agree": 571
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -3818,17 +5859,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 571
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "RLK_867": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -3842,17 +5895,23 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 4
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "RLK_915": {
   "admitted": false,
   "disagree": 0,
-  "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 3,
+  "in_sample": {
+   "agree": 10
+  },
+  "logo": {
+   "agree": 4,
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -3862,19 +5921,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 10
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "SCH_248": {
   "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {
-   "agree": 3
+  "in_sample": {
+   "agree": 10
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 10
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3888,17 +5950,29 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 7
+  "text": {
+   "agree": 10
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "SCH_524": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 18,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 48
+  },
+  "logo": {
+   "agree": 48
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_DAMAGED_TARGET",
@@ -3912,17 +5986,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 48
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_DAMAGED_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "SW_090": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -3932,17 +6022,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "SW_108t": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 36
+  },
+  "logo": {
+   "agree": 36
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -3960,63 +6062,112 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 36
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "SW_412": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
-  "games": 1,
-  "holdout": {
-   "agree": 1,
-   "disagree": 12
+  "games": 3,
+  "in_sample": {
+   "agree": 13
   },
-  "holdout_disagree": 12,
-  "requirements": [],
+  "logo": {
+   "agree": 13
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_UNDAMAGED_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 13
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_UNDAMAGED_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "SW_441": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 170
+  },
+  "logo": {
+   "undecidable": 170
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 170
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "SW_442": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 13
+  },
+  "logo": {
+   "agree": 13
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 13
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TID_001": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 10
+  },
+  "logo": {
+   "disagree": 10
+  },
+  "logo_disagree": 10,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -4030,17 +6181,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 10
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TID_920": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -4054,17 +6221,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 2
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TIME_211t2": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4078,17 +6261,22 @@
   "source_types": [
    39
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TIME_218": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4098,32 +6286,49 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TIME_447": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "agree": 5
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 5
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TIME_600": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 26
+  },
+  "logo": {
+   "agree": 26
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -4137,32 +6342,57 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 26
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TIME_611": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 8
+  },
+  "logo": {
+   "agree": 8
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 8
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TIME_702": {
   "admitted": false,
   "disagree": 0,
-  "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 1,
+  "in_sample": {
+   "agree": 11
+  },
+  "logo": {
+   "agree": 3,
+   "disagree": 8
+  },
+  "logo_disagree": 8,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -4180,17 +6410,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 11
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TIME_712": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4200,32 +6442,49 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TLC_255": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 24
+  },
+  "logo": {
+   "undecidable": 24
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    4
   ],
-  "train": {
-   "undecidable": 24
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TLC_365": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4239,32 +6498,73 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TLC_606": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
-  "games": 0,
-  "holdout": {
-   "disagree": 16
+  "games": 3,
+  "in_sample": {
+   "agree": 16
   },
-  "holdout_disagree": 16,
-  "requirements": [],
+  "logo": {
+   "agree": 16
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ],
+   [
+    "REQ_NONSTEALTH_ENEMY_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {
+   "agree": 16
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TLC_630t": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 61
+  },
+  "logo": {
+   "agree": 61
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -4274,19 +6574,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 61
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TLC_813": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
-   "agree": 2
+  "in_sample": {
+   "agree": 5
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 5
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4296,17 +6606,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
+  "text": {
+   "agree": 5
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TLC_901": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 13
+  },
+  "logo": {
+   "agree": 13
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -4324,32 +6646,58 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 13
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TOY_510": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TOY_519": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4363,17 +6711,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 6
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TOY_644": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4383,17 +6736,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TOY_829hp": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 52
+  },
+  "logo": {
+   "agree": 52
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_TARGET_NOT_UNTOUCHABLE",
@@ -4403,17 +6768,22 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 52
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TOY_894": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4423,17 +6793,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TRL_097": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 13
+  },
+  "logo": {
+   "disagree": 13
+  },
+  "logo_disagree": 13,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4443,32 +6818,49 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 13
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TSC_052t": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TSC_069": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4482,17 +6874,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TSC_211": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4506,17 +6903,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 4
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TSC_916": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4530,17 +6943,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TSC_933": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -4558,92 +6976,152 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_079": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_430": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 99
+  },
+  "logo": {
+   "undecidable": 99
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 99
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TTN_454": {
   "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {
+  "in_sample": {
    "agree": 25
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 25
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 25
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_457": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
+  "in_sample": {
    "agree": 8
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 8
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TTN_457t": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {
+  "in_sample": {
    "agree": 13
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 13
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    4
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TTN_742": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 44
+  },
+  "logo": {
+   "agree": 44
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4657,53 +7135,62 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 44
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_745": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 1
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_753": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {},
-  "holdout_disagree": 0,
-  "requirements": [
-   [
-    "REQ_MINION_TARGET",
-    ""
-   ]
-  ],
-  "source_types": [
-   5
-  ],
-  "train": {
+  "in_sample": {
    "agree": 11,
    "undecidable": 20
   },
-  "unsupported": []
- },
- "TTN_753t": {
-  "admitted": false,
-  "disagree": 0,
-  "games": 9,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 11,
+   "undecidable": 20
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4713,17 +7200,62 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
+   "agree": 11,
+   "undecidable": 20
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "unsupported": []
+ },
+ "TTN_753t": {
+  "admitted": true,
+  "disagree": 0,
+  "games": 9,
+  "in_sample": {
    "agree": 33
   },
+  "logo": {
+   "agree": 33
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
+  "source_types": [
+   5
+  ],
+  "text": {
+   "agree": 33
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "TTN_922": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
+   "disagree": 2
+  },
+  "logo_disagree": 2,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4737,19 +7269,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 2
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "TTN_932": {
   "admitted": true,
   "disagree": 0,
   "games": 33,
-  "holdout": {
-   "agree": 9
+  "in_sample": {
+   "agree": 121
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 121
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4767,17 +7302,33 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 112
+  "text": {
+   "agree": 121
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "ULD_714": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4787,17 +7338,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "UNG_030": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "agree": 6
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4807,17 +7370,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "UNG_064": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 3
+  },
+  "logo": {
+   "agree": 3
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4831,17 +7406,29 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 3
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "UNG_955": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
+   "disagree": 1
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4851,17 +7438,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "VAC_404": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 26,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 101
+  },
+  "logo": {
+   "agree": 101
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4875,17 +7467,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 101
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_404t1": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 24,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 116
+  },
+  "logo": {
+   "agree": 116
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4895,17 +7499,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 116
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_404t2": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 20,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 84
+  },
+  "logo": {
+   "agree": 84
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -4919,32 +7535,49 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 84
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_523t": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {
+  "in_sample": {
    "agree": 4
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 4
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "VAC_939": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 13,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 50
+  },
+  "logo": {
+   "agree": 50
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -4958,19 +7591,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 50
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_951": {
   "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {
-   "agree": 8
+  "in_sample": {
+   "agree": 22
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 22
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -4984,19 +7631,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 14
+  "text": {
+   "agree": 22
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_951t": {
   "admitted": true,
   "disagree": 0,
   "games": 4,
-  "holdout": {
-   "agree": 4
+  "in_sample": {
+   "agree": 7
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 7
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -5010,17 +7667,29 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 3
+  "text": {
+   "agree": 7
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "VAC_951t2": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 8
+  },
+  "logo": {
+   "disagree": 8
+  },
+  "logo_disagree": 8,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -5030,47 +7699,83 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 8
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WC_016": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 1
+  },
+  "logo": {
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WC_017": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {
+  "in_sample": {
+   "agree": 2
+  },
+  "logo": {
    "disagree": 2
   },
-  "holdout_disagree": 2,
-  "requirements": [],
+  "logo_disagree": 2,
+  "requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WON_095": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 75,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 505
+  },
+  "logo": {
+   "agree": 505
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -5096,17 +7801,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 505
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WORK_009": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 11,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 80
+  },
+  "logo": {
+   "agree": 80
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -5120,17 +7837,33 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 80
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WORK_014": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 12
+  },
+  "logo": {
+   "agree": 12
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -5144,64 +7877,112 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 12
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_001t": {
   "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {
+  "in_sample": {
    "agree": 27
   },
-  "holdout_disagree": 0,
-  "requirements": [],
+  "logo": {
+   "agree": 27
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 27
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_001t2": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {
+  "in_sample": {
    "agree": 1
   },
-  "holdout_disagree": 0,
-  "requirements": [],
+  "logo": {
+   "agree": 1
+  },
+  "logo_disagree": 0,
+  "requirements": [
+   [
+    "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ]
+  ],
   "source_types": [
    5
   ],
-  "train": {},
+  "text": {
+   "agree": 1
+  },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_0700p1": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "agree": 4,
    "disagree": 1
   },
-  "holdout_disagree": 1,
-  "requirements": [],
+  "logo_disagree": 1,
+  "requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 4
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p2": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 17
+  },
+  "logo": {
+   "agree": 17
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -5219,39 +8000,53 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 17
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p3": {
   "admitted": false,
   "disagree": 0,
   "games": 1,
-  "holdout": {
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "agree": 1,
    "disagree": 4
   },
-  "holdout_disagree": 4,
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
+    ""
+   ],
+   [
+    "REQ_HERO_OR_MINION_TARGET",
     ""
    ]
   ],
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 1
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p4": {
   "admitted": false,
   "disagree": 0,
-  "games": 5,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 4,
+  "in_sample": {
+   "agree": 19
+  },
+  "logo": {
+   "agree": 16,
+   "disagree": 3
+  },
+  "logo_disagree": 3,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -5265,17 +8060,22 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 19
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p5": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 3,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 12
+  },
+  "logo": {
+   "agree": 12
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -5285,19 +8085,22 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 12
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p6": {
   "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {
-   "agree": 1
+  "in_sample": {
+   "agree": 21
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 21
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -5315,19 +8118,22 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 20
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_0700p7": {
   "admitted": true,
   "disagree": 0,
   "games": 7,
-  "holdout": {
-   "agree": 5
+  "in_sample": {
+   "agree": 33
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 33
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
@@ -5345,20 +8151,29 @@
   "source_types": [
    10
   ],
-  "train": {
-   "agree": 28
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_331t": {
   "admitted": true,
   "disagree": 0,
   "games": 79,
-  "holdout": {
-   "agree": 262
+  "in_sample": {
+   "agree": 654,
+   "undecidable": 123
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 654,
+   "undecidable": 123
+  },
+  "logo_disagree": 0,
   "requirements": [
+   [
+    "REQ_CAN_BE_TARGETED_BY_SPELLS",
+    ""
+   ],
    [
     "REQ_ENEMY_TARGET_NOT_IMMUNE",
     ""
@@ -5375,18 +8190,30 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 392,
+  "text": {
+   "agree": 654,
    "undecidable": 123
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_393": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 6
+  },
+  "logo": {
+   "disagree": 6
+  },
+  "logo_disagree": 6,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -5400,17 +8227,33 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 6
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_410": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 13,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 31
+  },
+  "logo": {
+   "agree": 31
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_CAN_BE_TARGETED_BY_SPELLS",
@@ -5424,17 +8267,29 @@
   "source_types": [
    5
   ],
-  "train": {
+  "text": {
    "agree": 31
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_423": {
   "admitted": false,
   "disagree": 0,
-  "games": 1,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 0,
+  "in_sample": {
+   "agree": 22
+  },
+  "logo": {
+   "disagree": 22
+  },
+  "logo_disagree": 22,
   "requirements": [
    [
     "REQ_FRIENDLY_TARGET",
@@ -5452,17 +8307,36 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 22
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_FRIENDLY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_434": {
   "admitted": false,
   "disagree": 0,
-  "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "games": 1,
+  "in_sample": {
+   "agree": 2,
+   "undecidable": 31
+  },
+  "logo": {
+   "agree": 1,
+   "disagree": 1,
+   "undecidable": 31
+  },
+  "logo_disagree": 1,
   "requirements": [
    [
     "REQ_HERO_OR_MINION_TARGET",
@@ -5472,18 +8346,30 @@
   "source_types": [
    4
   ],
-  "train": {
+  "text": {
    "agree": 2,
    "undecidable": 31
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_HERO_OR_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  },
  "WW_810": {
   "admitted": false,
   "disagree": 0,
   "games": 2,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 5
+  },
+  "logo": {
+   "agree": 5
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -5493,17 +8379,22 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 5
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "WW_820": {
-  "admitted": false,
+  "admitted": true,
   "disagree": 0,
   "games": 6,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "agree": 15
+  },
+  "logo": {
+   "agree": 15
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -5517,17 +8408,22 @@
   "source_types": [
    4
   ],
-  "train": {
-   "agree": 15
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "YOD_005ts": {
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 4
+  },
+  "logo": {
+   "disagree": 4
+  },
+  "logo_disagree": 4,
   "requirements": [
    [
     "REQ_MINION_TARGET",
@@ -5541,9 +8437,9 @@
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 4
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": [
    "REQ_TARGET_WITH_RACE"
   ]
@@ -5552,25 +8448,33 @@
   "admitted": false,
   "disagree": 0,
   "games": 0,
-  "holdout": {},
-  "holdout_disagree": 0,
+  "in_sample": {
+   "undecidable": 46
+  },
+  "logo": {
+   "undecidable": 46
+  },
+  "logo_disagree": 0,
   "requirements": [],
   "source_types": [
    5
   ],
-  "train": {
-   "undecidable": 46
-  },
+  "text": {},
+  "text_disagree": 0,
+  "text_requirements": null,
   "unsupported": []
  },
  "YOP_006": {
   "admitted": true,
   "disagree": 0,
   "games": 22,
-  "holdout": {
-   "agree": 42
+  "in_sample": {
+   "agree": 86
   },
-  "holdout_disagree": 0,
+  "logo": {
+   "agree": 86
+  },
+  "logo_disagree": 0,
   "requirements": [
    [
     "REQ_ENEMY_TARGET",
@@ -5592,9 +8496,20 @@
   "source_types": [
    5
   ],
-  "train": {
-   "agree": 44
+  "text": {
+   "agree": 86
   },
+  "text_disagree": 0,
+  "text_requirements": [
+   [
+    "REQ_ENEMY_TARGET",
+    ""
+   ],
+   [
+    "REQ_MINION_TARGET",
+    ""
+   ]
+  ],
   "unsupported": []
  }
 }
