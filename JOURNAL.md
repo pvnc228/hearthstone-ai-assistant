@@ -608,3 +608,13 @@ chosen_candidate_id = candidates[best_opt_idx]["id"]
 - **Результат** (`python -m src.parser.firestone_adapter`): решений 28 549 → 37 985, игр 1 703 → 1 713, карантин 32 522 → 23 086; `target_requirements_unverified` 15 473 → 4 105; ошибок аудита 0, сбоев 0, `selection_illegal_by_rule` 0. Следующие гейты выросли: `attack_target_undecidable` 1 881 → 2 504, `tradeable_option_semantics_unproven` 1 218 → 1 846, `candidate_mana_cost_mismatch` 1 014 → 1 396, `hero_power_unverified` 212 → 410. Кандидаты по метке: текст 108 310, майнинг 11 497 (gold: 2 700 / 238).
 - **Тесты**: `pytest tests` — 175 passed (было 150).
 - **Риски**: правило проверено на 171 карте HDT, и на одной из них (DMF_515) разбор промахнулся. У карт вне HDT такой промах ловить нечем, на Firestone остаётся только проверка выбранной цели (`selection_illegal_by_rule`), она ловит лишь запрет выбранной цели. Требований, которых нет в тексте, правило не видит. Тексты взяты из текущих CardDefs; изменения текста между патчами не учитываются. Остаток 4 105 пакетов не разобран.
+
+## 2026-12-16 — Синтетические решения Lab
+
+Добавлены src/parser/lab_build.py, lab_dataset.py и tests/test_lab_dataset.py.
+Отдельный формат sabberstone.lab.v2, сборка по плану и проверка до выдачи данных.
+Функция batches разделяет ботов и выборки. В модель передавать только features.
+Путь к планам и отчёту — D:/AI/SabberStone/reports/lab10/REPORT.md.
+10 игр дали 367 решений, 100 игр дали 6 544. С LAB_FIXTURE=путь к pilot10
+прошли 188 тестов, на pilot100 повторно 9 профильных. Обучение не запускалось.
+Внешняя оценка качества решений открыта.
