@@ -211,6 +211,32 @@ def test_validate_option_decision_quarantines_unreliable_mana_on_any_candidate()
     assert result.reason == "candidate_mana_cost_mismatch"
 
 
+@pytest.mark.parametrize("resource, amount, accepted", [
+    (1, 5, False), (1, 6, True), (2, 4, False), (2, 5, True),
+    (3, 4, False), (3, 5, True), (99, 99, False),
+])
+def test_alternate_cost_requires_the_correct_resource(resource, amount, accepted):
+    # CARD_ALTERNATE_COST: the card is paid with Health, Armor or Corpses instead of mana.
+    corpse_card = candidate(
+        candidate_id=2,
+        option_id=2,
+        option_type="POWER",
+        action_type="PLAY",
+        entity_id=20,
+        entity_name="Corpse card",
+        entity_card_id="TEST_CORPSES",
+        controller_id=1,
+        mana_cost=5,
+        alternate_cost=resource,
+    )
+
+    state = snapshot(mana=10)
+    state.friendly_hero.update(health=amount, armor=amount)
+    state.friendly_corpses = amount
+    result = validate_option_decision(decision([candidate(candidate_id=1), corpse_card], snapshot=state))
+    assert result.accepted is accepted
+
+
 def test_validate_option_decision_quarantines_unproven_tradeable_option():
     tradeable = candidate(
         candidate_id=1,
@@ -303,3 +329,301 @@ def test_build_rejects_an_artifact_path_that_collides_with_a_lock(tmp_path):
             report_path=tmp_path / "report.json",
             max_replays=0,
         )
+
+
+def test_losses_cannot_overwrite_default_wins():
+    with pytest.raises(ValueError, match="separate"):
+        build_next_action_dataset(ranked_result="Loss")
+
+
+def hdt_decision(tags, options, selection, mana=3):
+    from src.parser import GameStateTracker, PowerEvent, parse_power_log_lines
+    from types import SimpleNamespace
+
+    tracker = GameStateTracker(card_db=SimpleNamespace(get_by_id=lambda _: None))
+    for player in (1, 2):
+        tracker.process_event(
+            PowerEvent("PLAYER_ENTITY", {"entity_id": player + 1, "player_id": player})
+        )
+    tracker.current_turn = 1
+    tracker.players[1].resources = mana
+    ent = tracker.get_or_create_entity(8)
+    ent.card_id, ent.name = "TEST", "Test"
+    ent.tags.update({"ZONE": "HAND", "CONTROLLER": 1, "CARDTYPE": 4, "COST": 4, **tags})
+    lines = [
+        "GameState.DebugPrintOptions() - " + line
+        for line in [
+            "id=23",
+            "  option 0 type=END_TURN mainEntity= error=INVALID errorParam=",
+            *options,
+        ]
+    ]
+    lines.append("GameState.SendOption() - " + selection)
+    for event in parse_power_log_lines(lines):
+        tracker.process_event(event)
+    return tracker.option_decisions[0]
+
+
+def test_suboptions_keep_their_own_targets_and_errors():
+    d = hdt_decision(
+        {"ZONE": "PLAY"},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+            "    subOption 0 entity=[entityName=A id=20 cardId=A] error=NONE errorParam=",
+            "    subOption 1 entity=[entityName=B id=21 cardId=B] error=NONE errorParam=",
+            "      target 0 entity=[entityName=X id=31 cardId=X] error=NONE errorParam=",
+            "      target 1 entity=[entityName=Y id=32 cardId=Y] error=REQ_MINION_TARGET errorParam=",
+            "    subOption 2 entity=[entityName=C id=22 cardId=C] error=REQ_TARGET_TO_PLAY errorParam=",
+            "      target 0 entity=[entityName=Z id=33 cardId=Z] error=NONE errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=0 selectedTarget=0 selectedPosition=0",
+    )
+    assert [(c.sub_option_id, c.target_entity_id) for c in d.candidates[1:]] == [
+        (0, None),
+        (1, 31),
+    ]
+    assert validate_option_decision(d).accepted
+    d.selected_target = 31
+    assert not validate_option_decision(d).accepted
+
+
+@pytest.mark.parametrize(
+    "tag,kind,cost",
+    [("TRADEABLE", "TRADE", 1), ("FORGE", "FORGE", 2), ("PREPARE", "PREPARE", 1)],
+)
+def test_deck_action_does_not_inherit_minion_cost_or_position(tag, kind, cost):
+    d = hdt_decision(
+        {tag: 1, "DECK_ACTION_COST": cost},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+            "  option 2 type=POWER mainEntity=8 error=REQ_ENOUGH_MANA errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=-1 selectedTarget=0 selectedPosition=0",
+    )
+    assert [(c.action_type, c.mana_cost, c.position) for c in d.candidates[1:]] == [
+        (kind, cost, 0)
+    ]
+    assert validate_option_decision(d).accepted
+    d.snapshot.friendly_mana = 0
+    assert not validate_option_decision(d).accepted
+
+
+def test_tradeable_play_and_exchange_are_distinct():
+    d = hdt_decision(
+        {"TRADEABLE": 1, "DECK_ACTION_COST": 1},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+            "  option 2 type=POWER mainEntity=8 error=NONE errorParam=",
+            "    target 0 entity=8 error=NONE errorParam=",
+        ],
+        "selectedOption=2 selectedSubOption=-1 selectedTarget=8 selectedPosition=0",
+        mana=4,
+    )
+    assert [(c.action_type, c.mana_cost, c.position) for c in d.candidates[1:]] == [
+        ("PLAY", 4, 1),
+        ("TRADE", 1, 0),
+    ]
+    assert validate_option_decision(d).accepted
+
+
+def test_rejected_play_with_available_trade():
+    d = hdt_decision(
+        {"TRADEABLE": 1, "DECK_ACTION_COST": 1, "CARDTYPE": 5, "COST": 0},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+            "  option 2 type=POWER mainEntity=8 error=REQ_LITERALLY_UNPLAYABLE errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=-1 selectedTarget=0 selectedPosition=0",
+    )
+    assert validate_option_decision(d).accepted
+    assert (d.candidates[1].action_type, d.candidates[1].mana_cost) == ("TRADE", 1)
+
+
+def test_card_identity_conflict_is_quarantined():
+    d = hdt_decision(
+        {"COST": 1},
+        [
+            "  option 1 type=POWER mainEntity=[entityName=Other id=8 zone=HAND cardId=OTHER player=1] error=NONE errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=-1 selectedTarget=0 selectedPosition=1",
+    )
+    assert validate_option_decision(d).reason == "hand_option_card_mismatch"
+
+
+def test_reconnect_does_not_drop_or_reuse_an_old_packet():
+    from src.parser import GameStateTracker, PowerEvent
+
+    tracker = GameStateTracker(card_db=object())
+    tracker.process_event(PowerEvent("OPTIONS_START", {"options_id": 46}))
+    tracker.process_event(PowerEvent("CREATE_GAME"))
+    tracker.current_turn = 14
+    tracker.process_event(PowerEvent("SEND_OPTION", {"selected_option": 1}))
+    (d,) = tracker.option_decisions
+    assert not d.candidates and d.options_id == 0
+    assert validate_option_decision(d).reason == "missing_option_packet"
+
+
+def test_flat_targets_under_suboptions_fail_closed():
+    d = hdt_decision(
+        {"ZONE": "PLAY"},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+            "    subOption 0 entity=[entityName=A id=20 cardId=A] error=NONE errorParam=",
+            "    target 0 entity=[entityName=X id=31 cardId=X] error=NONE errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=0 selectedTarget=31 selectedPosition=0",
+    )
+    assert validate_option_decision(d).reason == "suboption_target_scope_unknown"
+
+
+def test_stale_tag_reference_does_not_undo_forge_discount():
+    from types import SimpleNamespace
+    from src.parser import GameStateTracker, PowerEvent
+
+    t = GameStateTracker(card_db=SimpleNamespace(get_by_id=lambda _: None))
+    ent = t.get_or_create_entity(120)
+    ent.card_id = "TTN_430"
+    ent.tags.update(COST=1, FORGE=1, DECK_ACTION_COST=2, CARD_ALTERNATE_COST=1)
+    old = {"id": 120, "cardId": "TTN_430"}
+    t.process_event(PowerEvent("CHANGE_ENTITY", {"entity": old, "card_id": "TTN_430t"}))
+    t.process_event(PowerEvent("TAG", {"entity_id": 120, "tag": "COST", "value": "2"}))
+    t.process_event(
+        PowerEvent("TAG_CHANGE", {"entity": old, "tag": "COST", "value": "1"})
+    )
+    t.process_event(
+        PowerEvent(
+            "TAG_CHANGE",
+            {
+                "entity": {"id": 120, "cardId": "TTN_430t"},
+                "tag": "ZONE_POSITION",
+                "value": "3",
+            },
+        )
+    )
+    assert ent.card_id == "TTN_430t" and ent.cost == 1
+    assert not any(
+        ent.get_tag(k) for k in ("FORGE", "DECK_ACTION_COST", "CARD_ALTERNATE_COST")
+    )
+
+
+def test_later_block_can_only_veto_not_rewrite_the_selection():
+    from src.parser.replay_reader import _check_selected_block
+
+    d = hdt_decision(
+        {"COST": 1},
+        [
+            "  option 1 type=POWER mainEntity=8 error=NONE errorParam=",
+        ],
+        "selectedOption=1 selectedSubOption=-1 selectedTarget=0 selectedPosition=1",
+    )
+    assert validate_option_decision(d).accepted
+    _check_selected_block(
+        d, {"block_type": "PLAY", "entity": {"id": 8, "cardId": "OTHER"}}
+    )
+    assert validate_option_decision(d).reason == "selected_block_mismatch"
+    assert (
+        d.candidates[1].entity_card_id
+        == d.snapshot.friendly_hand[0]["card_id"]
+        == "TEST"
+    )
+
+
+def test_serialized_alternate_cost_is_checked_even_when_mana_is_sufficient(tmp_path):
+    from src.parser.next_action_dataset import _candidate_dict, _gold_dict, _state_dict
+
+    state = snapshot(mana=10)
+    state.friendly_hero["health"] = 4
+    play = candidate(
+        candidate_id=1,
+        option_id=1,
+        action_type="PLAY",
+        option_type="POWER",
+        entity_id=8,
+        entity_card_id="TEST",
+        entity_name="Test",
+        controller_id=1,
+        alternate_cost=1,
+        mana_cost=4,
+    )
+    state.friendly_hand = [{"entity_id": 8, "card_id": "TEST"}]
+    d = decision([candidate(), play], snapshot=state)
+    row = dict(
+        decision_id="sample",
+        state=_state_dict(d),
+        chosen_candidate_id=0,
+        candidates=[_candidate_dict(c) for c in d.candidates],
+        gold_action=_gold_dict(d, d.candidates[0]),
+    )
+    path = tmp_path / "test.jsonl"
+    path.write_text(json.dumps(row), encoding="utf-8")
+    assert _audit_written_dataset(path) == {"insufficient_alternate_resource": 1}
+
+
+def test_main_action_preserves_start_of_turn_spending():
+    from src.parser import GameStateTracker, PowerEvent
+
+    t = GameStateTracker(card_db=object())
+    t.process_event(PowerEvent("PLAYER_ENTITY", {"entity_id": 2, "player_id": 1}))
+    for entity, tag, value in [
+        (1, "TURN", "11"),
+        (2, "RESOURCES", "6"),
+        (2, "RESOURCES_USED", "0"),
+        (2, "RESOURCES_USED", "2"),
+        (1, "STEP", "MAIN_ACTION"),
+    ]:
+        t.process_event(
+            PowerEvent(
+                "TAG_CHANGE", {"entity": {"id": entity}, "tag": tag, "value": value}
+            )
+        )
+    assert t.turn_snapshots[-1].friendly_mana == 4
+    assert t.take_turn_snapshot().friendly_mana == 4
+
+
+def test_bloodbloom_applies_only_to_spells_while_the_player_tag_is_set():
+    from types import SimpleNamespace
+    from src.parser import GameStateTracker, PowerEvent
+
+    tracker = GameStateTracker(card_db=SimpleNamespace(get_by_id=lambda _: None))
+    tracker.process_event(PowerEvent("PLAYER_ENTITY", {"entity_id": 2, "player_id": 1}))
+    tracker.current_turn = 1
+    tracker.players[1].resources = 1
+    tracker.players[1].hero_entity_id = 80
+    tracker.get_or_create_entity(80).tags.update(HEALTH=30, DAMAGE=9, CARDTYPE=3)
+    for eid, kind in [(8, 5), (9, 4)]:
+        ent = tracker.get_or_create_entity(eid)
+        ent.name = ent.card_id = f"CARD_{eid}"
+        ent.tags.update(
+            ZONE="HAND", CONTROLLER=1, CARDTYPE=kind, COST=8 if kind == 5 else 1
+        )
+    for value in ("1", "0"):
+        tracker.process_event(
+            PowerEvent(
+                "TAG_CHANGE",
+                {
+                    "entity": {"id": 2},
+                    "tag": "SPELLS_COST_HEALTH",
+                    "value": value,
+                },
+            )
+        )
+        tracker.process_event(PowerEvent("OPTIONS_START", {"options_id": 4}))
+        for eid in (8, 9):
+            tracker.process_event(
+                PowerEvent(
+                    "OPTION",
+                    {
+                        "option_id": eid,
+                        "option_type": "POWER",
+                        "main_entity": {"id": eid},
+                        "error": "NONE",
+                        "hdt": True,
+                    },
+                )
+            )
+        tracker.process_event(PowerEvent("SEND_OPTION", {"selected_option": 8}))
+    first, second = tracker.option_decisions
+    assert [c.alternate_cost for c in first.candidates] == [1, 0]
+    assert validate_option_decision(first).accepted
+    assert [c.alternate_cost for c in second.candidates] == [0, 0]
+    assert validate_option_decision(second).reason == "candidate_mana_cost_mismatch"

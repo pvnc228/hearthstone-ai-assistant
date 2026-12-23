@@ -717,7 +717,8 @@ def audit_candidates(dataset, source):
                     errors['action_identity'] += 1
                 if any(action.get(k) != r['gold_action'].get(k) for k in ('option_id', 'sub_option_id', 'target_id', 'position', 'type')):
                     errors['gold_mismatch'] += 1
-                if any(c['mana_cost'] > r['state']['mana'] or c['is_tradeable'] for c in candidates):
+                if any((c['mana_cost'] > r['state']['mana'] and not c.get('alternate_cost')) or c['is_tradeable']
+                       for c in candidates):
                     errors['mana_or_tradeable'] += 1
                 with zipfile.ZipFile(source / r['replay_file']) as archive:
                     game = ET.fromstring(archive.read('replay.xml')).find('Game')

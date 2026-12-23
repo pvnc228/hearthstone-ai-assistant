@@ -686,6 +686,14 @@ def test_audit_checks_full_candidate_option_set(tmp_path):
     assert _audit(tmp_path, xml, [END, chosen], 2) == {'source_selection_mismatch': 1}
 
 
+def test_audit_exempts_alternate_cost_from_mana_check(tmp_path):
+    xml = '<HSReplay><Game><Player playerID="1" isMainPlayer="true"/>' + OPTIONS3 + '<Block type="7" entity="30"/></Game></HSReplay>'
+    chosen = {**BASE, 'id': 2, 'option_id': 1, 'type': 'PLAY', 'entity_id': 30}
+    other = {**BASE, 'id': 3, 'option_id': 2, 'type': 'PLAY', 'entity_id': 31, 'mana_cost': 5}
+    assert _audit(tmp_path, xml, [END, chosen, other], 2) == {'mana_or_tradeable': 1}
+    assert _audit(tmp_path, xml, [END, chosen, {**other, 'alternate_cost': 3}], 2) == {}
+
+
 def test_audit_checks_attack_targets_against_source(tmp_path):
     xml = ('<HSReplay><Game><Player id="2" playerID="1" isMainPlayer="true"/>' + ATTACK_OPTIONS.replace(' id="1"', '') +
            '<TagChange entity="50" tag="267" value="64"/><Block type="1" entity="50" target="64"/></Game></HSReplay>')

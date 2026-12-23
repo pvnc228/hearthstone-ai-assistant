@@ -15,7 +15,7 @@ from .state_tracker import GameStateTracker
 
 # HearthSim / Blizzard GameTag Integer to String Name Mapping
 # Source of truth: HearthSim python-hearthstone hearthstone.enums.GameTag (verified 2026-08);
-# 7, 217, 240-1211, 1635 added 2026-11-07 from HDT HearthDb.dll 1.59.8 (names match Power.log).
+# 7, 217, 240-1211, 1635, 2837 added 2026-11-07 from HDT HearthDb.dll 1.59.8 (names match Power.log).
 GAME_TAG_MAP: Dict[int, str] = {
     7: "TIMEOUT",
     17: "PLAYSTATE",
@@ -68,6 +68,7 @@ GAME_TAG_MAP: Dict[int, str] = {
     1635: "SPELL_SCHOOL",
     1646: "HERO_POWER_ENTITY",
     2353: "LOCATION_COOLDOWN",
+    2837: "CARD_ALTERNATE_COST",
 }
 
 # CardType mapping (HearthSim CardType enum)

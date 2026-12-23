@@ -35,6 +35,7 @@ htmlcov/
 
 # Local cache & Credentials (protect sensitive cookies and generated binary cache)
 data/cache/*.db
+data/cache/d1-20261223/
 data/cache/hsreplay_session.json
 data/replays_hsreplay/
 # Models & Weights
@@ -47,3 +48,4 @@ data/processed/modernce_ranker/**/*.log
 .vscode/
 .idea/
 *.swp
+data/cache/d2-20261223/

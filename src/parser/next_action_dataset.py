@@ -82,21 +82,43 @@ def _candidate_is_resolved(candidate: ReplayOptionCandidate) -> bool:
     return True
 
 
+def _resource_error(cost, alternate, mana, hero, corpses):
+    if cost < 0:
+        return "unknown_resource_cost"
+    if not alternate:
+        return "candidate_mana_cost_mismatch" if cost > mana else ""
+    if alternate == 1:
+        # Keep a positive health balance. Armor cannot fund a health cost.
+        enough = hero.get("entity_id") and hero.get("health", 0) > cost
+    elif alternate == 2:
+        enough = hero.get("armor", 0) >= cost
+    elif alternate == 3:
+        enough = corpses >= cost
+    else:
+        return "unknown_alternate_cost"
+    return "" if enough else "insufficient_alternate_resource"
+
+
 def validate_option_decision(decision: OptionDecision) -> OptionValidation:
     """Admits only selections proven legal by the replay's latest option set."""
     if not decision.snapshot.is_friendly_turn:
         return OptionValidation(False, "not_friendly_turn")
+    if decision.option_error:
+        return OptionValidation(False, decision.option_error)
     if not decision.candidates:
         return OptionValidation(False, "no_legal_candidates")
     if any(
-        candidate.sub_option_id >= 0 and candidate.target_entity_id
+        candidate.sub_option_id >= 0 and candidate.target_entity_id and not candidate.scoped_target
         for candidate in decision.candidates
     ):
         return OptionValidation(False, "suboption_target_cross_product_unproven")
     if any(not _candidate_is_resolved(candidate) for candidate in decision.candidates):
         return OptionValidation(False, "unresolved_legal_candidate")
-    if any(candidate.is_tradeable for candidate in decision.candidates):
+    if any(c.is_tradeable and c.deck_evidence not in ("play", "deck") for c in decision.candidates):
         return OptionValidation(False, "tradeable_option_semantics_unproven")
+
+    if any(c.deck_evidence == "unknown" for c in decision.candidates):
+        return OptionValidation(False, "deck_action_unverified")
 
     signatures = {
         (candidate.option_id, candidate.sub_option_id, candidate.target_entity_id, candidate.position)
@@ -104,8 +126,12 @@ def validate_option_decision(decision: OptionDecision) -> OptionValidation:
     }
     if len(signatures) != len(decision.candidates):
         return OptionValidation(False, "duplicate_legal_candidate")
-    if any(candidate.mana_cost > decision.snapshot.friendly_mana for candidate in decision.candidates):
-        return OptionValidation(False, "candidate_mana_cost_mismatch")
+    snapshot = decision.snapshot
+    for candidate in decision.candidates:
+        reason = _resource_error(candidate.mana_cost, candidate.alternate_cost, snapshot.friendly_mana,
+                                 snapshot.friendly_hero, snapshot.friendly_corpses)
+        if reason:
+            return OptionValidation(False, reason)
 
     matches = [candidate for candidate in decision.candidates if _candidate_matches_selection(decision, candidate)]
     if not matches:
@@ -135,6 +161,7 @@ def _state_dict(decision: OptionDecision) -> Dict[str, Any]:
         "active_player_id": snapshot.active_player_id,
         "mana": snapshot.friendly_mana,
         "max_mana": snapshot.friendly_max_mana,
+        "corpses": snapshot.friendly_corpses,
         "friendly_hero": snapshot.friendly_hero,
         "opponent_hero": snapshot.opponent_hero,
         "hand": snapshot.friendly_hand,
@@ -167,7 +194,10 @@ def _candidate_dict(candidate: ReplayOptionCandidate) -> Dict[str, Any]:
         "sub_card_id": candidate.sub_entity_card_id or None,
         "position": candidate.position,
         "mana_cost": candidate.mana_cost,
-        "mana_cost_source": "tracked_entity_or_carddefs_hint",
+        "mana_cost_source": "DECK_ACTION_COST" if candidate.deck_evidence == "deck" else "tracked_entity_or_carddefs_hint",
+        **({"deck_role": candidate.deck_evidence} if candidate.deck_evidence else {}),
+        **({"target_scope": "sub_option"} if candidate.scoped_target else {}),
+        "alternate_cost": candidate.alternate_cost,
         "is_tradeable": candidate.is_tradeable,
         "description": candidate.description,
         "legality": legality,
@@ -228,10 +258,23 @@ def _audit_written_dataset(path: Path) -> Dict[str, int]:
                 violations["action_type_mismatch"] += 1
             if chosen.get("type") != "END_TURN" and chosen.get("controller_id") != state.get("active_player_id"):
                 violations["owner_mismatch"] += 1
-            if any(candidate.get("mana_cost", 0) > state.get("mana", 0) for candidate in candidates):
-                violations["candidate_mana_violation"] += 1
-            if any(candidate.get("is_tradeable") for candidate in candidates):
-                violations["unproven_tradeable_option"] += 1
+            hand = {card["entity_id"]: card["card_id"] for card in state.get("hand", [])}
+            for candidate in candidates:
+                if ("hand" in state and candidate.get("type") in ("PLAY", "TRADE", "FORGE", "PREPARE")
+                        and hand.get(candidate.get("entity_id")) != candidate.get("card_id")):
+                    violations["hand_option_card_mismatch"] += 1
+                reason = _resource_error(candidate.get("mana_cost", 0), candidate.get("alternate_cost", 0),
+                                         state.get("mana", 0), state.get("friendly_hero", {}), state.get("corpses", 0))
+                if reason:
+                    violations["candidate_mana_violation" if reason == "candidate_mana_cost_mismatch" else reason] += 1
+                role = candidate.get("deck_role")
+                if candidate.get("is_tradeable") and role not in ("play", "deck"):
+                    violations["unproven_tradeable_option"] += 1
+                if role not in (None, "play", "deck") or (role == "deck") != (candidate.get("type") in ("TRADE", "FORGE", "PREPARE")):
+                    violations["unproven_deck_action"] += 1
+                if (candidate.get("sub_option_id", -1) >= 0 and candidate.get("target_id")
+                        and candidate.get("target_scope") != "sub_option"):
+                    violations["unproven_target_scope"] += 1
             if chosen.get("type") != "END_TURN" and (
                 not chosen.get("entity_id") or not chosen.get("card_id") or _is_unknown(chosen.get("description"))
             ):
@@ -272,6 +315,7 @@ def _build_next_action_dataset_unlocked(
     quarantine_path: Path | str = DEFAULT_QUARANTINE_FILE,
     report_path: Path | str = DEFAULT_REPORT_FILE,
     max_replays: Optional[int] = None,
+    ranked_result: str = "Win",
 ) -> Dict[str, Any]:
     """Builds local-only Stage C artifacts and returns the validation report."""
     output = Path(output_path)
@@ -302,7 +346,7 @@ def _build_next_action_dataset_unlocked(
             "w", encoding="utf-8", newline="\n"
         ) as quarantine_file:
             for replay in iterate_replays(
-                filter_ranked_wins=True,
+                ranked_result=ranked_result,
                 max_count=max_replays,
                 card_db=card_db,
             ):
@@ -383,7 +427,7 @@ def _build_next_action_dataset_unlocked(
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {
             "replay_directory": str(DEFAULT_REPLAY_DIR),
-            "filter": "Ranked wins; local HDT only",
+            "filter": "Ranked wins; local HDT only" if ranked_result == "Win" else "Ranked losses; local HDT only",
             "games": games,
             "games_with_option_decisions": games_with_options,
             "legality_source": "GameState.DebugPrintOptions error=NONE + GameState.SendOption selection",
@@ -419,7 +463,7 @@ def _build_next_action_dataset_unlocked(
             "windfury_attack_budget": True,
             "target_legality_from_replay_options": True,
             "all_candidate_mana_gate": True,
-            "tradeable_options_quarantined": True,
+            "ambiguous_deck_actions_quarantined": True,
             "single_writer_lock": True,
             "report_manifest_published_last": True,
             "carddefs_target_requirements_complete": requirements_available,
@@ -451,11 +495,18 @@ def build_next_action_dataset(
     quarantine_path: Path | str = DEFAULT_QUARANTINE_FILE,
     report_path: Path | str = DEFAULT_REPORT_FILE,
     max_replays: Optional[int] = None,
+    ranked_result: str = "Win",
 ) -> Dict[str, Any]:
     """Runs one isolated build; the report is published last as the artifact manifest."""
     artifact_paths = tuple(
         Path(path).resolve() for path in (output_path, quarantine_path, report_path)
     )
+    if ranked_result not in ("Win", "Loss"):
+        raise ValueError("Expected Win or Loss")
+    if ranked_result == "Loss" and set(artifact_paths).intersection(
+        path.resolve() for path in (DEFAULT_DATASET_FILE, DEFAULT_QUARANTINE_FILE, DEFAULT_REPORT_FILE)
+    ):
+        raise ValueError("Losses require separate output, quarantine and report paths")
     normalized_paths = {os.path.normcase(str(path)) for path in artifact_paths}
     if len(normalized_paths) != len(artifact_paths):
         raise ValueError("Dataset, quarantine, and report paths must be distinct")
@@ -492,6 +543,7 @@ def build_next_action_dataset(
             quarantine_path=artifact_paths[1],
             report_path=artifact_paths[2],
             max_replays=max_replays,
+            ranked_result=ranked_result,
         )
     finally:
         for lock_path, lock_fd in reversed(acquired_locks):
@@ -505,10 +557,12 @@ if __name__ == "__main__":
     parser.add_argument("--quarantine", default=str(DEFAULT_QUARANTINE_FILE))
     parser.add_argument("--report", default=str(DEFAULT_REPORT_FILE))
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--ranked-result", choices=("Win", "Loss"), default="Win")
     args = parser.parse_args()
     build_next_action_dataset(
         output_path=args.output,
         quarantine_path=args.quarantine,
         report_path=args.report,
         max_replays=args.limit,
+        ranked_result=args.ranked_result,
     )

@@ -116,6 +116,29 @@ def _iter_decoded_log_lines(raw_lines: Iterable[bytes]) -> Generator[str, None, 
             yield text
 
 
+def _check_selected_block(decision: OptionDecision, block: dict) -> None:
+    """Reject contradictions only. Never infer features or labels from later events."""
+    if decision.option_error:
+        return
+    ref = block["entity"]
+    for c in decision.candidates:
+        if (c.option_id, c.sub_option_id, c.target_entity_id, c.position) != (
+            decision.selected_option, decision.selected_sub_option,
+            decision.selected_target, decision.selected_position
+        ):
+            continue
+        if c.action_type == "END_TURN":
+            return
+        expected = "DECK_ACTION" if c.deck_evidence == "deck" else (
+            "ATTACK" if c.action_type == "ATTACK" else "PLAY"
+        )
+        if (block["block_type"] != expected
+                or (ref.get("id") and ref["id"] != c.entity_id)
+                or (ref.get("cardId") and ref["cardId"] != c.entity_card_id)):
+            decision.option_error = "selected_block_mismatch"
+        return
+
+
 def parse_replay_file(
     replay_path: Path | str,
     card_db: Optional[CardDatabase] = None,
@@ -146,8 +169,17 @@ def parse_replay_file(
 
         with zf.open("output_log.txt", "r") as log_file:
 
+            pending = None
             for event in parse_power_log_lines(_iter_decoded_log_lines(log_file)):
                 tracker.process_event(event)
+                if event.event_type in ("CREATE_GAME", "OPTIONS_START"):
+                    pending = None
+                elif event.event_type == "SEND_OPTION":
+                    pending = tracker.option_decisions[-1] if tracker.option_decisions else None
+                elif (pending and event.event_type == "BLOCK_START"
+                      and event.data["block_type"] in ("PLAY", "DECK_ACTION", "ATTACK")):
+                    _check_selected_block(pending, event.data)
+                    pending = None
 
     tracker.finalize()
 
@@ -165,10 +197,15 @@ def iterate_replays(
     card_db: Optional[CardDatabase] = None,
     filter_ranked_wins: bool = False,
     max_count: Optional[int] = None,
+    ranked_result: Optional[str] = None,
 ) -> Generator[GameReplay, None, None]:
     """
     Yields parsed GameReplay instances across the HDT replays directory.
     """
+    if filter_ranked_wins:
+        if ranked_result not in (None, "Win"):
+            raise ValueError("Conflicting Ranked filters")
+        ranked_result = "Win"
     r_dir = Path(replay_dir) if replay_dir else DEFAULT_REPLAY_DIR
     deck_stats = load_deck_stats_index(deck_stats_path)
     db = card_db or CardDatabase(auto_load=True)
@@ -176,9 +213,8 @@ def iterate_replays(
     count = 0
     for file_path in sorted(r_dir.glob("*.hdtreplay"), key=lambda path: path.name.casefold()):
         meta = deck_stats.get(file_path.name)
-        if filter_ranked_wins:
-            if not meta or meta.result != "Win" or meta.game_mode != "Ranked":
-                continue
+        if ranked_result and (not meta or meta.result != ranked_result or meta.game_mode != "Ranked"):
+            continue
 
         try:
             replay = parse_replay_file(

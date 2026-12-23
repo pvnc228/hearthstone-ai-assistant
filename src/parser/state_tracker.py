@@ -221,6 +221,7 @@ class TurnSnapshot:
     hero_power: Dict[str, Any] = field(default_factory=dict)
     game_ended: bool = False
     actions: List[PlayerAction] = field(default_factory=list)
+    friendly_corpses: int = 0
 
 
 @dataclass
@@ -254,8 +255,12 @@ class ReplayOptionCandidate:
     sub_entity_card_id: Optional[str] = None
     position: int = 0
     mana_cost: int = 0
+    # CARD_ALTERNATE_COST != 0: paid with Health, Armor or Corpses instead of mana.
+    alternate_cost: int = 0
     is_tradeable: bool = False
     description: str = ""
+    scoped_target: bool = False
+    deck_evidence: str = ""
 
 
 @dataclass
@@ -270,6 +275,7 @@ class OptionDecision:
     selected_sub_option: int
     selected_target: Optional[int]
     selected_position: int
+    option_error: str = ""
 
 
 class GameStateTracker:
@@ -435,6 +441,11 @@ class GameStateTracker:
             eid = self._resolve_entity_id(ent_ref)
             if eid:
                 ent = self.get_or_create_entity(eid)
+                # A replacement has its own cost and keyword tags. Zero-valued
+                # tags may be omitted from the replacement's tag block.
+                if data.get("card_id") and ent.card_id != data["card_id"]:
+                    for tag in ("CARD_ALTERNATE_COST", "TRADEABLE", "FORGE", "PREPARE", "DECK_ACTION_COST"):
+                        ent.tags.pop(tag, None)
                 self._set_entity_card(ent, data.get("card_id", ""))
                 self._refresh_unresolved_actions(eid, ent)
 
@@ -465,7 +476,9 @@ class GameStateTracker:
 
             if eid:
                 ent = self.get_or_create_entity(eid)
-                if ent_ref.get("cardId") and ent_ref["cardId"] != ent.card_id:
+                # Display references can still name the pre-CHANGE_ENTITY card.
+                # Only a reveal/replacement establishes a new known identity.
+                if ent_ref.get("cardId") and not ent.card_id:
                     self._set_entity_card(ent, ent_ref["cardId"])
                 if "entityName" in ent_ref and ent_ref["entityName"] and not ent.name:
                     ent.name = ent_ref["entityName"]
@@ -494,10 +507,17 @@ class GameStateTracker:
             self._current_option_id = option_id
 
         elif etype == "OPTION_TARGET" and self._current_option_id in self._current_options:
-            self._current_options[self._current_option_id]["targets"].append(data)
+            option = self._current_options[self._current_option_id]
+            if data.get("nested"):
+                if not option["sub_options"]:
+                    option["invalid_scope"] = True
+                else:
+                    option["sub_options"][-1]["targets"].append(data)
+            else:
+                option["targets"].append(data)
 
         elif etype == "OPTION_SUB_OPTION" and self._current_option_id in self._current_options:
-            self._current_options[self._current_option_id]["sub_options"].append(data)
+            self._current_options[self._current_option_id]["sub_options"].append({**data, "targets": []})
 
         elif etype == "SEND_OPTION":
             self._record_option_decision(data)
@@ -530,6 +550,11 @@ class GameStateTracker:
                     if p.entity_id == ent.entity_id:
                         p.playstate = ps_val
                 self.game_over = True
+
+        elif tag == "CORPSES":
+            for player in self.players.values():
+                if player.entity_id == ent.entity_id:
+                    player.corpses = ent.get_tag("CORPSES")
 
         elif tag == "RESOURCES":
             for p in self.players.values():
@@ -603,10 +628,8 @@ class GameStateTracker:
         if self._current_snapshot and self._actions_this_turn:
             self._current_snapshot.actions = list(self._actions_this_turn)
 
-        # Reset resources used for new turn
-        for p in self.players.values():
-            p.resources_used = 0
-
+        # RESOURCES_USED is reset by the log. Start-of-turn effects can spend
+        # mana before MAIN_ACTION, so taking a snapshot must not reset it again.
         self._actions_this_turn.clear()
         self._current_snapshot = self.take_turn_snapshot()
         self.turn_snapshots.append(self._current_snapshot)
@@ -753,8 +776,35 @@ class GameStateTracker:
             return "ATTACK"
         return option_type
 
+    def _deck_option_role(self, option, peers, kind, deck_cost, play_cost, target):
+        """HDT lists legal options first. Never infer the role from SendOption."""
+        if not kind or deck_cost < 0 or len(peers) != 2 or option["sub_options"]:
+            return "unknown"
+        other = next(o for o in peers if o is not option)
+        if target == option["main_entity"]["id"]:
+            return "deck"
+        if kind == "TRADEABLE" and other["error"] in ("REQ_LITERALLY_UNPLAYABLE", "REQ_TARGET_TO_PLAY") and not target:
+            return "deck"
+        if target or other["error"] == "REQ_" + kind:
+            return "play"
+        if other["error"] == "NONE":
+            return "play" if option is peers[0] else "deck"
+        if other["error"] == "REQ_ENOUGH_MANA":
+            player = self.players.get(self.active_player_id)
+            if player is None:
+                return "unknown"
+            mana = player.mana_available
+            if deck_cost <= mana < play_cost:
+                return "deck"
+            if play_cost <= mana < deck_cost:
+                return "play"
+        return "unknown"
+
     def _build_option_candidates(self) -> List[ReplayOptionCandidate]:
         candidates: List[ReplayOptionCandidate] = []
+        player = self.players.get(self.active_player_id)
+        owner = self.entities.get(player.entity_id) if player else None
+        spells_cost_health = owner and owner.get_tag("SPELLS_COST_HEALTH") == 1
         board_slots = 0
         for board_entity in self.entities.values():
             board_card_type = board_entity.card_type
@@ -768,6 +818,10 @@ class GameStateTracker:
             ):
                 board_slots += 1
 
+        hand_options = {}
+        for opt in self._current_options.values():
+            if opt.get("hdt") and opt["option_type"] == "POWER":
+                hand_options.setdefault(opt["main_entity"].get("id"), []).append(opt)
         for option in self._current_options.values():
             option_type = option.get("option_type", "")
             if option_type != "END_TURN" and option.get("error") != "NONE":
@@ -782,10 +836,6 @@ class GameStateTracker:
                 entity_card_type = int(card.card_type) if card else 0
             if not entity_card_type and entity:
                 entity_card_type = entity.card_type
-            legal_targets = [target for target in option.get("targets", []) if target.get("error") == "NONE"]
-            if option.get("targets") and not legal_targets:
-                continue
-            target_variants = legal_targets or [None]
 
             legal_sub_options = [sub for sub in option.get("sub_options", []) if sub.get("error") == "NONE"]
             if option.get("sub_options") and not legal_sub_options:
@@ -802,7 +852,10 @@ class GameStateTracker:
                         sub_option.get("entity", {})
                     )
 
-                for target in target_variants:
+                targets = sub_option["targets"] if sub_option else option["targets"]
+                for target in targets or [None]:
+                    if target and target.get("error") != "NONE":
+                        continue
                     target_entity_id: Optional[int] = None
                     target_name: Optional[str] = None
                     target_card_id: Optional[str] = None
@@ -836,6 +889,30 @@ class GameStateTracker:
                             card = self.card_db.get_by_id(entity_card_id)
                             mana_cost = card.cost if card else 0
 
+                    deck_evidence = ""
+                    tradeable = bool(card and "Tradeable" in card.mechanics)
+                    if option.get("hdt"):
+                        # ReferencedTag in CardDefs can describe a generated card.
+                        tradeable = bool(entity and action_type == "PLAY" and entity.get_tag("TRADEABLE"))
+                        if entity and action_type == "PLAY":
+                            kinds = [tag for tag in ("TRADEABLE", "FORGE", "PREPARE") if entity.get_tag(tag)]
+                            peers = hand_options.get(entity_id, [])
+                            if kinds or len(peers) > 1:
+                                kind = kinds[0] if len(kinds) == 1 else ""
+                                deck_cost = entity.get_tag("DECK_ACTION_COST", -1)
+                                role = self._deck_option_role(option, peers, kind, deck_cost, mana_cost, target_entity_id)
+                                if role == "deck":
+                                    action_type = "TRADE" if tradeable else kind
+                                    mana_cost = deck_cost
+                                    description = f"{action_type} {entity_name}"
+                                deck_evidence = role
+
+                    alternate_cost = 0
+                    if entity and action_type == "PLAY":
+                        alternate_cost = entity.get_tag("CARD_ALTERNATE_COST")
+                        # Bloodbloom sets a player tag, not a tag on each spell.
+                        if not alternate_cost and entity_card_type == int(CardType.SPELL) and spells_cost_health:
+                            alternate_cost = 1
                     position_variants = [0]
                     if action_type == "PLAY" and entity_card_type in (
                         int(CardType.MINION),
@@ -864,15 +941,26 @@ class GameStateTracker:
                                 sub_entity_card_id=sub_entity_card_id,
                                 position=position,
                                 mana_cost=mana_cost,
-                                is_tradeable=bool(card and "Tradeable" in card.mechanics),
+                                alternate_cost=alternate_cost,
+                                is_tradeable=tradeable,
+                                deck_evidence=deck_evidence,
+                                scoped_target=bool(sub_option and target),
                                 description=description,
                             )
                         )
         return candidates
 
     def _record_option_decision(self, data: Dict[str, Any]) -> None:
-        if self.current_turn < 1 or not self._current_options:
+        if self.current_turn < 1:
             return
+        option_error = ""
+        if not self._current_options:
+            # A reconnect may put CREATE_GAME between Options and SendOption.
+            # Count the selection, but never reuse a pre-reset option packet.
+            option_error = "missing_option_packet"
+        elif any(o.get("invalid_scope") or (o["sub_options"] and o["targets"])
+                 for o in self._current_options.values() if o.get("error") == "NONE"):
+            option_error = "suboption_target_scope_unknown"
         # A few HDT exports contain a complete option oracle but omit the
         # turn-transition marker that normally creates _current_snapshot.
         # The option set itself is a pre-action boundary, so capture a lazy
@@ -880,16 +968,24 @@ class GameStateTracker:
         if self._current_snapshot is None:
             self._current_snapshot = self.take_turn_snapshot()
         selected_target = data.get("selected_target", 0) or None
+        snapshot = self.take_turn_snapshot()
+        candidates = self._build_option_candidates()
+        if not option_error and any(o.get("hdt") for o in self._current_options.values()):
+            hand = {card["entity_id"]: card["card_id"] for card in snapshot.friendly_hand}
+            if any(c.action_type in ("PLAY", "TRADE", "FORGE", "PREPARE")
+                   and hand.get(c.entity_id) != c.entity_card_id for c in candidates):
+                option_error = "hand_option_card_mismatch"
         self.option_decisions.append(
             OptionDecision(
                 sequence=len(self.option_decisions) + 1,
-                options_id=self._current_options_id,
-                snapshot=self.take_turn_snapshot(),
-                candidates=self._build_option_candidates(),
+                options_id=self._current_options_id if self._current_options else 0,
+                snapshot=snapshot,
+                candidates=candidates,
                 selected_option=data.get("selected_option", -1),
                 selected_sub_option=data.get("selected_sub_option", -1),
                 selected_target=selected_target,
                 selected_position=data.get("selected_position", 0),
+                option_error=option_error,
             )
         )
         self._current_options = {}
@@ -1095,6 +1191,7 @@ class GameStateTracker:
             active_player_name=active_name,
             is_friendly_turn=(self.active_player_id == f_pid),
             friendly_mana=f_avail,
+            friendly_corpses=f_player.corpses,
             friendly_max_mana=f_max,
             friendly_hero=f_hero_info,
             opponent_hero=o_hero_info,

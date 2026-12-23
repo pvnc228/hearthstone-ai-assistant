@@ -323,7 +323,34 @@ Not verified:
 - requirements absent from the text are invisible to the rule;
 - texts come from the current CardDefs; text changes between patches are not tracked.
 
+## Stage 3g (2026-11-07): alternate cost and the other quarantine reasons
+
+**Breakdown** (`python scratch/firestone_quarantine_breakdown.py . <out.json>`, `python scratch/firestone_mana_mismatch.py . <out.json>`, Firestone, 1,758 games, diagnostic only):
+- `attack_target_undecidable` 2,504: every packet has an enemy location among an attacker's targets; no other cause.
+- `suboption_unverified` 4,135: the chosen PLAY block has a sub-option 1,741; a sub-option source elsewhere in the packet 2,394 (2,316 with targeted sub-options). Sources: board minions 2,270 (BE_017, BE_009, BE_784, GDB_100t*, titans), spells in hand 1,159 (EDR_813, CORE_AT_037...), hero power AV_205p 293.
+- `tradeable_option_semantics_unproven` 1,846: the chosen option is the tradeable card in 134. Tradeable cards (CORE_SW_066, CORE_SW_072, JAM_034, CATA_203...) are legal options while their cost exceeds the mana: the option covers playing and trading.
+- `candidate_mana_cost_mismatch` 1,396: the over-cost legal candidate has `CARD_ALTERNATE_COST` (tag 2837, HearthDb 1.59.8) in 555 packets: TLC_436 (value 3, "Costs Corpses instead of Mana"), value 1 on cards under a "costs Health" effect, value 2 on BE_042. The other 841 hold `PREPARE` (4354) cards (JAIL_912, JAIL_321, JAIL_444...), legal at any mana; their semantics are not established.
+
+**HDT check** (`python scratch/hdt_mana_over_cost.py . <out.json>`, 1,652 games, Power.log errors): over-cost NONE candidates: `CARD_ALTERNATE_COST=1` 566, tradeable 1,013, `PREPARE` 100, no flag 4,110 (hero powers HERO_07bp/HERO_01bp, CATA_490, RLK_532...). The unflagged ones point at a mana tracking gap on the HDT stream; not investigated.
+
+**Change.** Tag 2837 `CARD_ALTERNATE_COST` is mapped; `ReplayOptionCandidate.alternate_cost` takes it for PLAY candidates and is serialized as `alternate_cost`. `validate_option_decision` and both written-dataset audits skip the mana check for such candidates; tradeable and `PREPARE` cards still fail it.
+
+| build | before | after |
+|---|---|---|
+| decisions | 37,985 | 38,523 |
+| quarantined packets | 23,086 | 22,548 |
+| `candidate_mana_cost_mismatch` | 1,396 | 841 |
+| `candidate_action_type_unverified` | 109 | 126 |
+| records with an alternate-cost candidate (gold) | - | 849 (237) |
+
+Candidate audit errors 0, replay failures 0. Project pytest: 179 passed.
+
+Not verified: `mana_cost` of an alternate-cost candidate is still its card cost; the Health, Armor or Corpses it spends are not checked against the hero or the corpse count.
+
 ## Next stages
 
 3. More targeted plays: 4,105 packets are still `target_requirements_unverified` (not broken down after stage 3f): cards where the text rule abstains (race, Legendary, Taunt, Deathrattle, hand targets, `{0}` texts) and have no admitted mined entry. `REQ_TARGET_WITH_RACE` needs a race tag.
 4. Corpora that need no option legality: mulligans and discover picks (`Choices`/`ChosenEntities`), deck and matchup statistics from `meta.json`, opponent play sequences.
+5. Attacks on enemy locations (2,504 packets): which attackers may hit a location is not identified.
+6. Tradeable and `PREPARE` cards (1,846 + 841 packets, plus 742 `DECK_ACTION` trades): need trade/prepare candidates in the schema and their cost rules.
+7. Sub-options (4,135 packets): candidates per sub-option, with sub-option targets judged like targeted plays.

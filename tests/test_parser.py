@@ -556,6 +556,31 @@ def test_option_candidate_marks_tradeable_card_semantics_unproven():
     assert all(candidate.is_tradeable for candidate in candidates)
 
 
+def test_option_candidate_carries_alternate_cost_tag():
+    def ev(etype, **data):
+        return type("E", (), {"event_type": etype, "data": data, "raw_line": ""})()
+
+    tracker = GameStateTracker(card_db=CardDatabase(auto_load=True))
+    tracker.process_event(ev("FULL_ENTITY", entity_id=20, card_id="TLC_436"))
+    tracker.process_event(ev("TAG", entity_id=20, tag="ZONE", value="HAND"))
+    tracker.process_event(ev("TAG", entity_id=20, tag="CARD_ALTERNATE_COST", value="3"))
+    tracker.process_event(ev("OPTIONS_START", options_id=1))
+    tracker.process_event(
+        ev("OPTION", option_id=1, option_type="POWER",
+           main_entity={"id": 20, "cardId": "TLC_436", "zone": "HAND"}, error="NONE", error_param="")
+    )
+
+    candidates = tracker._build_option_candidates()
+
+    assert candidates and all(candidate.alternate_cost == 3 for candidate in candidates)
+
+
+def test_xml_tag_map_names_card_alternate_cost():
+    from src.parser.hsreplay_xml_parser import _normalize_tag_name_and_val
+
+    assert _normalize_tag_name_and_val("2837", "3") == ("CARD_ALTERNATE_COST", "3")
+
+
 def test_entity_attack_budget_supports_windfury_and_mega_windfury():
     windfury = Entity(
         entity_id=10,

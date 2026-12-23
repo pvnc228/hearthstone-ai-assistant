@@ -118,7 +118,8 @@ def parse_power_log_lines(lines: Iterable[str]) -> Generator[PowerEvent, None, N
         payload = m_prefix.group(1).strip() if m_prefix else stripped
 
         if is_options_line:
-            payload = stripped.split("GameState.DebugPrintOptions() -", 1)[-1].strip()
+            raw_option = stripped.split("GameState.DebugPrintOptions() -", 1)[-1]
+            payload = raw_option.strip()
             m_options_start = RE_OPTIONS_START.match(payload)
             if m_options_start:
                 yield PowerEvent(
@@ -137,6 +138,7 @@ def parse_power_log_lines(lines: Iterable[str]) -> Generator[PowerEvent, None, N
                         "option_id": int(option_id),
                         "option_type": option_type,
                         "main_entity": parse_entity_ref(main_entity),
+                        "hdt": True,
                         "error": error,
                         "error_param": error_param,
                     },
@@ -151,6 +153,7 @@ def parse_power_log_lines(lines: Iterable[str]) -> Generator[PowerEvent, None, N
                     event_type="OPTION_TARGET",
                     data={
                         "target_index": int(target_id),
+                        "nested": len(raw_option) - len(raw_option.lstrip()) == 7,
                         "entity": parse_entity_ref(entity),
                         "error": error,
                         "error_param": error_param,
